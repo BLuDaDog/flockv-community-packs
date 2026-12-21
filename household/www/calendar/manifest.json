@@ -1,0 +1,9 @@
+{
+  "name": "FlockV Family Whiteboard",
+  "short_name": "Family Board",
+  "description": "Zero-friction drag-and-drop Family Calendar & Whiteboard backed by FlockV Workflows",
+  "start_url": "/apps/calendar/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#6366f1"
+}

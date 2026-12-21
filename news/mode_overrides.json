@@ -1,0 +1,26 @@
+[
+  {
+    "field_name": "value",
+    "mode_class_path": "system.mode.afterburner",
+    "override_id": "mov_e18efa4448c44572a336e96c8b7f824e",
+    "override_value": 12,
+    "target_class_path": "news.max_stories_per_run",
+    "target_kind": "setting"
+  },
+  {
+    "field_name": "cron_expression",
+    "mode_class_path": "system.mode.afterburner",
+    "override_id": "mov_f877d165fc0d48f2a2f89536e770c692",
+    "override_value": "52 */1 * * *",
+    "target_class_path": "news.pipeline.sync",
+    "target_kind": "workflow"
+  },
+  {
+    "field_name": "cron_expression",
+    "mode_class_path": "system.mode.glide",
+    "override_id": "mov_1d35721fce3d41eabc99bca6668adc79",
+    "override_value": "paused",
+    "target_class_path": "news.pipeline.sync",
+    "target_kind": "workflow"
+  }
+]

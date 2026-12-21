@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "packs": [
+    {
+      "pack_id": "gameserver",
+      "title": "Gameserver Orchestrator",
+      "version": "1.0.0",
+      "pack_seq": 1,
+      "tier": "community",
+      "sealed": false,
+      "publisher_id": "flockv-community",
+      "description": "Declarative game server engine contracts, lifecycle workflows, and 7 Days to Die (Undead Legacy) diagnostic skill.",
+      "bundle_url": "https://raw.githubusercontent.com/BLuDaDog/flockv-community-packs/main/gameserver/gameserver.flock.json",
+      "sha256": "9a9c4c097e8f5e40ea38021567c7ecd1ca9fc9ce70e8e0d3968ed3cd573dfb01",
+      "requires_core_min": "0.13.0",
+      "docs_url": "https://github.com/BLuDaDog/flockv-community-packs/tree/main/gameserver"
+    },
+    {
+      "pack_id": "household",
+      "title": "Household Hub (Calendar & Credits)",
+      "version": "1.0.0",
+      "pack_seq": 1,
+      "tier": "community",
+      "sealed": false,
+      "publisher_id": "flockv-community",
+      "description": "Family calendar board, chore/credit ledger workflows, and standalone lightweight household portal UI.",
+      "bundle_url": "https://raw.githubusercontent.com/BLuDaDog/flockv-community-packs/main/household/household.flock.json",
+      "sha256": "a2c4a9cea1a650f71d86aaa1fd9296df6bd4614e95b8f395abcd3e62cb028e99",
+      "requires_core_min": "0.13.0",
+      "docs_url": "https://github.com/BLuDaDog/flockv-community-packs/tree/main/household"
+    },
+    {
+      "pack_id": "news",
+      "title": "News Intelligence & Digest Pipeline",
+      "version": "1.0.0",
+      "pack_seq": 1,
+      "tier": "community",
+      "sealed": false,
+      "publisher_id": "flockv-community",
+      "description": "Automated feed ingestion, clustering, AI summarization workflows, and standalone News reader portal.",
+      "bundle_url": "https://raw.githubusercontent.com/BLuDaDog/flockv-community-packs/main/news/news.flock.json",
+      "sha256": "efb9817f0864d7f7ea7fab8ce3026215f24965459f27c8e143b2ed3d5b19fa93",
+      "requires_core_min": "0.13.0",
+      "docs_url": "https://github.com/BLuDaDog/flockv-community-packs/tree/main/news"
+    }
+  ]
+}

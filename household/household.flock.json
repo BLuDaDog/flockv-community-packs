@@ -1,0 +1,2980 @@
+{
+  "auth_providers": [],
+  "bundle_version": "2.0",
+  "counts": {
+    "auth_providers": 0,
+    "engines": 0,
+    "modes": 0,
+    "nodes": 25,
+    "profiles": 0,
+    "seed_skills": 0,
+    "settings": 2,
+    "workpools": 0
+  },
+  "domains": [
+    "household"
+  ],
+  "engines": [],
+  "include_settings": true,
+  "modes": [],
+  "nodes": [
+    {
+      "allowed_surfaces": [],
+      "class_path": "household",
+      "data": {
+        "color": "#14b8a6",
+        "description": "Household Credits & Calendar domain",
+        "domain": "household",
+        "icon": "\ud83c\udfe0",
+        "is_locked": true,
+        "package_handlers": [],
+        "ring_tier": 2,
+        "title": "Household Credits & Calendar"
+      },
+      "description": "Household Credits & Calendar domain",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "domain",
+      "node_id": "dom_household",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "$INSTANCE",
+      "tier": "system",
+      "title": "Household Credits & Calendar"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "household.apps",
+      "data": {
+        "auto_created": true,
+        "segment": "apps"
+      },
+      "description": "Hierarchical class node household.apps",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "class",
+      "node_id": "cls_household_apps",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household",
+      "tier": "system",
+      "title": "Apps"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "household.reports",
+      "data": {
+        "auto_created": true,
+        "segment": "reports"
+      },
+      "description": "Hierarchical class node household.reports",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "class",
+      "node_id": "cls_household_reports",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household",
+      "tier": "system",
+      "title": "Reports"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "household.calendar",
+      "data": {
+        "allowed_surfaces": [
+          "http",
+          "edge",
+          "uds"
+        ],
+        "category": "household",
+        "component_class": "HouseholdCalendarPortal",
+        "default_slot": "main",
+        "icon": "\ud83d\udcc5",
+        "legacy_id": "portal_household_calendar",
+        "order_idx": 10,
+        "required_cap": "household.calendar.*",
+        "script_url": "/apps/calendar/index.html",
+        "slot": "main",
+        "surfaces": [
+          "http",
+          "edge",
+          "uds"
+        ]
+      },
+      "description": "Interactive monthly family whiteboard calendar with markers, stamps, and completable chores.",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "portal",
+      "node_id": "portal_household_calendar",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household",
+      "tier": "user",
+      "title": "Family Whiteboard Calendar"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "household.credits",
+      "data": {
+        "allowed_surfaces": [
+          "http",
+          "edge",
+          "uds"
+        ],
+        "category": "household",
+        "component_class": "HouseholdCreditsPortal",
+        "default_slot": "main",
+        "icon": "\ud83e\ude99",
+        "legacy_id": "portal_household_credits",
+        "order_idx": 20,
+        "required_cap": "household.credits.*",
+        "script_url": "/apps/credits/index.html",
+        "slot": "main",
+        "surfaces": [
+          "http",
+          "edge",
+          "uds"
+        ]
+      },
+      "description": "NFC smart-card chore reward & redemption portal for kids and family members.",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "portal",
+      "node_id": "portal_household_credits",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household",
+      "tier": "user",
+      "title": "House Credits & NFC Chore Ledger"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "household.gateway",
+      "data": {
+        "allowed_class_paths": [
+          "household.*",
+          "identity.*"
+        ],
+        "color": "#14b8a6",
+        "container": "lan_household",
+        "container_suffix": "lan_household",
+        "enable_oidc_auth": false,
+        "extends": "http.lan",
+        "icon": "\ud83c\udfe0",
+        "port": 8090,
+        "site_slug": "household",
+        "slug": "household",
+        "tls": {
+          "cert_path": "/run/tls/cert.pem",
+          "enabled": true,
+          "key_path": "/run/tls/key.pem"
+        },
+        "tls_port": 8443,
+        "www_path": "packs/household/www"
+      },
+      "description": "LAN Household micro-app gateway worker (EKV air-gapped)",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "worker",
+      "node_id": "wrk_household_gateway",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "household",
+      "tier": "primitive",
+      "title": "Household Micro-UI Gateway"
+    },
+    {
+      "allowed_surfaces": [
+        "edge",
+        "http",
+        "uds"
+      ],
+      "class_path": "household.list_chores",
+      "data": {
+        "ai_invokable": true,
+        "aliases": [
+          "chores"
+        ],
+        "category": "list_chores",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "database.query",
+            "depends_on": [],
+            "id": "validate_inputs",
+            "params": {
+              "params": [
+                "{{ 'true' if ((run.context.include_completed is defined and ((run.context.include_completed is boolean and run.context.include_completed) or (run.context.include_completed is string and (run.context.include_completed | string | lower | trim) == 'true')))) else ('false' if ((run.context.include_completed is defined and ((run.context.include_completed is boolean and not run.context.include_completed) or (run.context.include_completed is string and (run.context.include_completed | string | lower | trim) == 'false')))) else ('' if (run.context.include_completed is not defined or run.context.include_completed is none or ((run.context.include_completed | string | trim) == '')) else '__INVALID__')) }}"
+              ],
+              "query": "WITH inp AS (\n    SELECT lower(btrim($1::text)) AS raw_inc\n)\nSELECT\n    CASE WHEN raw_inc NOT IN ('', 'true', 'false') THEN 1004 ELSE 0 END AS error_code,\n    CASE WHEN raw_inc NOT IN ('', 'true', 'false') THEN '[1004] Parameter ''include_completed'' must be a boolean (true or false).' ELSE '' END AS error_msg,\n    (raw_inc <> 'false') AS include_completed\nFROM inp;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) == 0 or steps.validate_inputs.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "query_chore_records",
+            "depends_on": [
+              "validate_inputs"
+            ],
+            "flow": "break",
+            "id": "route_validate",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if (steps.validate_inputs is defined and (steps.validate_inputs.output | length) > 0) else '[1004] Invalid parameters.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "context": {
+              "class_path": "household.calendar.event",
+              "limit": 200,
+              "offset": 0,
+              "sort_by": "observed_at",
+              "sort_dir": "asc",
+              "tags": [
+                "chore"
+              ]
+            },
+            "depends_on": [
+              "route_validate"
+            ],
+            "id": "query_chore_records",
+            "tag_or_id": "system.data.query",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "query_chore_records"
+            ],
+            "id": "format_chores",
+            "mapping": "{%- set recs = steps.query_chore_records.output.result.records -%}{%- set inc = steps.validate_inputs.output[0].include_completed -%}{%- set out = [] -%}{%- for r in recs -%}{%- set d = r.data -%}{%- set done = True if d.completed else False -%}{%- if inc or (not done) -%}{%- set item = {'record_id': r.record_id, 'class_path': r.class_path, 'external_key': r.external_key, 'title': d.title, 'lca_class_path': 'household', 'rel_type': 'chore', 'data': d, 'edge_metadata': {'shared_by': ['household.calendar', 'household.credits'], 'credit_delta': d.credit_delta}} -%}{%- set _ = out.append(item) -%}{%- endif -%}{%- endfor -%}{{ {'count': (out | length), 'chores': out, 'lca_class_path': 'household'} | tojson }}",
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "household.list_chores",
+        "tags": [
+          "component",
+          "command"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_household_list_chores"
+      },
+      "description": "Lists active household chores with assignees and due dates",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "include_completed": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "is_locked": false,
+      "kind": "workflow",
+      "node_id": "wf_household_list_chores",
+      "output_schema": {
+        "properties": {
+          "chores": {
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household",
+      "tier": "primitive",
+      "title": "Household Chores Lister"
+    },
+    {
+      "allowed_surfaces": [
+        "boot",
+        "uds",
+        "http"
+      ],
+      "class_path": "household.apps.gateway_launch",
+      "data": {
+        "ai_invokable": false,
+        "category": "apps",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "id": "delegate_gateway_launch",
+            "output_key": "result",
+            "params": {
+              "worker_class_path": "household.gateway"
+            },
+            "tag_or_id": "http.gateway.launch",
+            "type": "workflow_call"
+          }
+        ],
+        "tag": "gateway_launch",
+        "tags": [
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_household_apps_gateway_launch"
+      },
+      "description": "Spawns the lightweight HTTP/HTTPS Micro-UI & PWA gateway container for the household domain on boot.",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "http_port": {
+            "type": "integer"
+          },
+          "https_port": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_household_apps_gateway_launch",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household.apps",
+      "tier": "primitive",
+      "title": "Launch Household Micro-UI Gateway"
+    },
+    {
+      "allowed_surfaces": [
+        "http",
+        "uds"
+      ],
+      "class_path": "household.calendar.delete_event",
+      "data": {
+        "ai_invokable": true,
+        "category": "calendar",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "database.query",
+            "depends_on": [],
+            "id": "validate_inputs",
+            "params": {
+              "params": [
+                "{{ run.context.event_id if (run.context.event_id is defined and run.context.event_id is string) else '' }}"
+              ],
+              "query": "WITH inp AS (\n    SELECT NULLIF(btrim($1::text), '') AS eid\n)\nSELECT\n    CASE WHEN eid IS NULL THEN 1004 ELSE 0 END AS error_code,\n    CASE WHEN eid IS NULL THEN '[1004] Parameter ''event_id'' is required.' ELSE '' END AS error_msg,\n    COALESCE(eid, '') AS event_id\nFROM inp;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) == 0 or steps.validate_inputs.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "delete_event_rec",
+            "depends_on": [
+              "validate_inputs"
+            ],
+            "flow": "break",
+            "id": "route_validate",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if (steps.validate_inputs is defined and (steps.validate_inputs.output | length) > 0) else '[1004] Invalid parameters.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "context": {
+              "class_path": "household.calendar.event",
+              "external_key": "{{ 'event:' ~ steps.validate_inputs.output[0].event_id }}"
+            },
+            "depends_on": [
+              "route_validate"
+            ],
+            "id": "delete_event_rec",
+            "tag_or_id": "system.data.delete",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "delete_event_rec"
+            ],
+            "id": "finalize_delete",
+            "mapping": {
+              "event_id": "{{ steps.validate_inputs.output[0].event_id }}",
+              "status": "deleted"
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "delete_event",
+        "tags": [
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_household_calendar_delete"
+      },
+      "description": "Deletes an event from the household calendar by event_id.",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "event_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_id"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_household_calendar_delete",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household.calendar",
+      "tier": "primitive",
+      "title": "Delete Household Calendar Event"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "household.calendar.event",
+      "data": {
+        "embed_fields": [
+          "title",
+          "start_date",
+          "time_str"
+        ],
+        "external_key_pattern": "event:<event_id>"
+      },
+      "description": "Family whiteboard calendar event, completable chore (+credits), or scheduled reward (-credits).",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "assigned_card_uid": {
+            "description": "Assigned kid NFC card UID for credit/debit on completion, or ''",
+            "type": "string"
+          },
+          "color": {
+            "description": "Marker color slug (blue, pink, purple, green, amber, cyan, red, slate)",
+            "type": "string"
+          },
+          "completed": {
+            "description": "Whether this chore/reward/event has been checked off",
+            "type": "boolean"
+          },
+          "credit_delta": {
+            "description": "0 for regular events, >0 for completable chores, <0 for scheduled rewards",
+            "type": "integer"
+          },
+          "end_date": {
+            "description": "End date in YYYY-MM-DD format",
+            "type": "string"
+          },
+          "event_id": {
+            "description": "Unique calendar event or chore identifier",
+            "type": "string"
+          },
+          "start_date": {
+            "description": "Start date in YYYY-MM-DD format",
+            "type": "string"
+          },
+          "time_str": {
+            "description": "Optional display time string (e.g. '5:30p', '9am', or '')",
+            "type": "string"
+          },
+          "title": {
+            "description": "Display title on the family whiteboard",
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_id",
+          "title",
+          "start_date",
+          "end_date",
+          "color",
+          "credit_delta",
+          "completed"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "entity",
+      "node_id": "ent_household_calendar_event",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "household.calendar",
+      "tier": "user",
+      "title": "Household Calendar Event & Chore"
+    },
+    {
+      "allowed_surfaces": [
+        "http",
+        "uds"
+      ],
+      "class_path": "household.calendar.get_config",
+      "data": {
+        "ai_invokable": true,
+        "category": "calendar",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "context": {
+              "class_path": "household.calendar_board"
+            },
+            "depends_on": [],
+            "id": "read_board_setting",
+            "tag_or_id": "system.settings.get",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "read_board_setting"
+            ],
+            "id": "format_config",
+            "mapping": {
+              "markers": "{{ steps.read_board_setting.output.result.value.markers }}",
+              "stamps": "{{ steps.read_board_setting.output.result.value.stamps }}"
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "get_config",
+        "tags": [
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_household_calendar_get_config"
+      },
+      "description": "Retrieves customizable marker pens (family members/categories) and reusable event stamps for the family whiteboard.",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {
+        "properties": {},
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_household_calendar_get_config",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household.calendar",
+      "tier": "primitive",
+      "title": "Get Household Calendar Markers & Stamps"
+    },
+    {
+      "allowed_surfaces": [
+        "http",
+        "uds"
+      ],
+      "class_path": "household.calendar.list_events",
+      "data": {
+        "ai_invokable": true,
+        "category": "calendar",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "database.query",
+            "depends_on": [],
+            "id": "validate_inputs",
+            "params": {
+              "params": [
+                "{{ run.context.year_month if (run.context.year_month is defined and run.context.year_month is string) else '' }}"
+              ],
+              "query": "WITH inp AS (\n    SELECT NULLIF(btrim($1::text), '') AS ym\n)\nSELECT\n    CASE\n        WHEN ym IS NULL OR ym !~ '^[0-9]{4}-(0[1-9]|1[0-2])$' THEN 1004\n        ELSE 0\n    END AS error_code,\n    CASE\n        WHEN ym IS NULL THEN '[1004] Parameter ''year_month'' is required (YYYY-MM).'\n        WHEN ym !~ '^[0-9]{4}-(0[1-9]|1[0-2])$' THEN '[1004] Parameter ''year_month'' must match YYYY-MM (e.g. ''2026-10'').'\n        ELSE ''\n    END AS error_msg,\n    COALESCE(ym, '') AS year_month,\n    COALESCE(ym, '') || '-01' AS ym_start,\n    COALESCE(ym, '') || '-31' AS ym_end\nFROM inp;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) == 0 or steps.validate_inputs.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "query_events",
+            "depends_on": [
+              "validate_inputs"
+            ],
+            "flow": "break",
+            "id": "route_validate",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if (steps.validate_inputs is defined and (steps.validate_inputs.output | length) > 0) else '[1004] Invalid parameters.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "context": {
+              "class_path": "household.calendar.event",
+              "limit": 500,
+              "offset": 0,
+              "sort_by": "observed_at",
+              "sort_dir": "asc"
+            },
+            "depends_on": [
+              "route_validate"
+            ],
+            "id": "query_events",
+            "tag_or_id": "system.data.query",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "query_events"
+            ],
+            "id": "format_events",
+            "mapping": "{%- set recs = steps.query_events.output.result.records -%}{%- set ym = steps.validate_inputs.output[0].year_month -%}{%- set ym_s = steps.validate_inputs.output[0].ym_start -%}{%- set ym_e = steps.validate_inputs.output[0].ym_end -%}{%- set evts = [] -%}{%- for r in recs -%}{%- set d = r.data -%}{%- set sd = d.start_date if (d.start_date is defined and d.start_date) else '' -%}{%- set ed = d.end_date if (d.end_date is defined and d.end_date) else sd -%}{%- if sd != '' and sd <= ym_e and ed >= ym_s -%}{%- set _ = evts.append(d) -%}{%- endif -%}{%- endfor -%}{{ {'events': evts, 'year_month': ym} | tojson }}",
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "list_events",
+        "tags": [
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_household_calendar_list"
+      },
+      "description": "Lists all household whiteboard calendar events for a target YYYY-MM month (e.g. '2026-10'). Agent-invokable.",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "year_month": {
+            "description": "Target month in YYYY-MM format (e.g. '2026-10')",
+            "type": "string"
+          }
+        },
+        "required": [
+          "year_month"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_household_calendar_list",
+      "output_schema": {
+        "properties": {
+          "events": {
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household.calendar",
+      "tier": "primitive",
+      "title": "List Household Calendar Events"
+    },
+    {
+      "allowed_surfaces": [
+        "http",
+        "uds"
+      ],
+      "class_path": "household.calendar.move_event",
+      "data": {
+        "ai_invokable": true,
+        "category": "calendar",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "database.query",
+            "depends_on": [],
+            "id": "validate_inputs",
+            "params": {
+              "params": [
+                "{{ run.context.event_id if (run.context.event_id is defined and run.context.event_id is string) else '' }}",
+                "{{ run.context.new_start_date if (run.context.new_start_date is defined and run.context.new_start_date is string) else '' }}",
+                "{{ run.context.new_end_date if (run.context.new_end_date is defined and run.context.new_end_date is string) else '' }}"
+              ],
+              "query": "WITH inp AS (\n    SELECT\n        NULLIF(btrim($1::text), '') AS eid,\n        NULLIF(btrim($2::text), '') AS sdate,\n        NULLIF(btrim($3::text), '') AS edate\n)\nSELECT\n    CASE\n        WHEN eid IS NULL OR sdate IS NULL OR sdate !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' OR edate IS NULL OR edate !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' OR edate < sdate THEN 1004\n        ELSE 0\n    END AS error_code,\n    CASE\n        WHEN eid IS NULL THEN '[1004] Parameter ''event_id'' is required.'\n        WHEN sdate IS NULL OR sdate !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' THEN '[1004] Parameter ''new_start_date'' is required (YYYY-MM-DD).'\n        ELSE '[1004] Parameter ''new_end_date'' is required (YYYY-MM-DD >= new_start_date).'\n    END AS error_msg,\n    COALESCE(eid, '') AS event_id,\n    COALESCE(sdate, '') AS new_start_date,\n    COALESCE(edate, '') AS new_end_date,\n    COALESCE(sdate, '') || 'T00:00:00Z' AS observed_at\nFROM inp;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) == 0 or steps.validate_inputs.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "fetch_event",
+            "depends_on": [
+              "validate_inputs"
+            ],
+            "flow": "break",
+            "id": "route_validate",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if (steps.validate_inputs is defined and (steps.validate_inputs.output | length) > 0) else '[1004] Invalid parameters.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "context": {
+              "class_path": "household.calendar.event",
+              "external_key": "{{ 'event:' ~ steps.validate_inputs.output[0].event_id }}"
+            },
+            "depends_on": [
+              "route_validate"
+            ],
+            "id": "fetch_event",
+            "tag_or_id": "system.data.get",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "fetch_event"
+            ],
+            "expression": "{{ True if (steps.fetch_event.output.result.found) else False }}",
+            "id": "check_found",
+            "on_false": "fail_not_found",
+            "on_true": "build_moved_data",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "check_found"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ '[1004] Calendar event ''' ~ steps.validate_inputs.output[0].event_id ~ ''' not found.' }}",
+            "id": "fail_not_found",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "check_found"
+            ],
+            "id": "build_moved_data",
+            "mapping": "{%- set rec = steps.fetch_event.output.result.record -%}{%- set d = rec.data -%}{%- set updated = {'event_id': d.event_id, 'title': d.title, 'start_date': steps.validate_inputs.output[0].new_start_date, 'end_date': steps.validate_inputs.output[0].new_end_date, 'time_str': d.time_str, 'color': d.color, 'credit_delta': d.credit_delta, 'assigned_card_uid': d.assigned_card_uid, 'completed': d.completed} -%}{{ {'data': updated, 'tags': rec.tags, 'observed_at': steps.validate_inputs.output[0].observed_at} | tojson }}",
+            "output_key": "moved_payload",
+            "type": "transform"
+          },
+          {
+            "context": {
+              "class_path": "household.calendar.event",
+              "data": "{{ steps.build_moved_data.output.data }}",
+              "external_key": "{{ 'event:' ~ steps.validate_inputs.output[0].event_id }}",
+              "observed_at": "{{ steps.build_moved_data.output.observed_at }}",
+              "tags": "{{ steps.build_moved_data.output.tags }}"
+            },
+            "depends_on": [
+              "build_moved_data"
+            ],
+            "id": "upsert_moved",
+            "tag_or_id": "system.data.upsert",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "upsert_moved"
+            ],
+            "id": "finalize_move",
+            "mapping": {
+              "event": "{{ steps.upsert_moved.output.result.record.data }}",
+              "status": "moved"
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "move_event",
+        "tags": [
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_household_calendar_move"
+      },
+      "description": "Moves an existing household calendar event to a new start_date and end_date.",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "event_id": {
+            "type": "string"
+          },
+          "new_end_date": {
+            "type": "string"
+          },
+          "new_start_date": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_id",
+          "new_start_date",
+          "new_end_date"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_household_calendar_move",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household.calendar",
+      "tier": "primitive",
+      "title": "Move Household Calendar Event"
+    },
+    {
+      "allowed_surfaces": [
+        "http",
+        "uds"
+      ],
+      "class_path": "household.calendar.save_config",
+      "data": {
+        "ai_invokable": true,
+        "category": "calendar",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "database.query",
+            "depends_on": [],
+            "id": "validate_inputs",
+            "params": {
+              "params": [
+                "{{ 'true' if (run.context.markers is defined and run.context.markers is iterable and run.context.markers is not string and run.context.markers is not mapping) else 'false' }}",
+                "{{ (run.context.markers | tojson) if (run.context.markers is defined and run.context.markers is not none) else 'null' }}",
+                "{{ 'true' if (run.context.stamps is defined and run.context.stamps is iterable and run.context.stamps is not string and run.context.stamps is not mapping) else 'false' }}",
+                "{{ (run.context.stamps | tojson) if (run.context.stamps is defined and run.context.stamps is not none) else 'null' }}"
+              ],
+              "query": "WITH inp AS (\n    SELECT\n        ($1::text = 'true') AS m_flag,\n        $2::text AS m_raw,\n        ($3::text = 'true') AS s_flag,\n        $4::text AS s_raw\n),\nchk AS (\n    SELECT\n        m_flag AND pg_input_is_valid(m_raw, 'jsonb') AND jsonb_typeof(m_raw::jsonb) = 'array' AS m_ok,\n        s_flag AND pg_input_is_valid(s_raw, 'jsonb') AND jsonb_typeof(s_raw::jsonb) = 'array' AS s_ok,\n        m_raw,\n        s_raw\n    FROM inp\n)\nSELECT\n    CASE WHEN NOT m_ok OR NOT s_ok THEN 1004 ELSE 0 END AS error_code,\n    CASE\n        WHEN NOT m_ok THEN '[1004] Parameter ''markers'' is required and must be a JSON array.'\n        WHEN NOT s_ok THEN '[1004] Parameter ''stamps'' is required and must be a JSON array.'\n        ELSE ''\n    END AS error_msg,\n    CASE\n        WHEN m_ok AND s_ok THEN jsonb_build_object('markers', m_raw::jsonb, 'stamps', s_raw::jsonb)\n        ELSE '{}'::jsonb\n    END AS val_obj\nFROM chk;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) == 0 or steps.validate_inputs.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "persist_cfg",
+            "depends_on": [
+              "validate_inputs"
+            ],
+            "flow": "break",
+            "id": "route_validate",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if (steps.validate_inputs is defined and (steps.validate_inputs.output | length) > 0) else '[1004] Invalid parameters.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "context": {
+              "class_path": "household.calendar_board",
+              "value": "{{ steps.validate_inputs.output[0].val_obj }}"
+            },
+            "depends_on": [
+              "route_validate"
+            ],
+            "id": "persist_cfg",
+            "tag_or_id": "system.settings.set",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "persist_cfg"
+            ],
+            "id": "finalize_cfg",
+            "mapping": {
+              "markers": "{{ steps.persist_cfg.output.result.value.markers }}",
+              "stamps": "{{ steps.persist_cfg.output.result.value.stamps }}",
+              "status": "saved"
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "save_config",
+        "tags": [
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_household_calendar_save_config"
+      },
+      "description": "Saves customizable marker pens and quick-stamps for the family whiteboard.",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "markers": {
+            "type": "array"
+          },
+          "stamps": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "markers",
+          "stamps"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_household_calendar_save_config",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household.calendar",
+      "tier": "primitive",
+      "title": "Save Household Calendar Markers & Stamps"
+    },
+    {
+      "allowed_surfaces": [
+        "http",
+        "uds"
+      ],
+      "class_path": "household.calendar.save_event",
+      "data": {
+        "ai_invokable": true,
+        "category": "calendar",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "database.query",
+            "depends_on": [],
+            "id": "validate_inputs",
+            "params": {
+              "params": [
+                "{{ run.context.event_id if (run.context.event_id is defined and run.context.event_id is string) else '' }}",
+                "{{ run.context.title if (run.context.title is defined and run.context.title is string) else '' }}",
+                "{{ run.context.start_date if (run.context.start_date is defined and run.context.start_date is string) else '' }}",
+                "{{ run.context.end_date if (run.context.end_date is defined and run.context.end_date is string) else '' }}",
+                "{{ run.context.color if (run.context.color is defined and run.context.color is string) else '' }}",
+                "{{ 'true' if (run.context.time_str is defined and run.context.time_str is string) else 'false' }}",
+                "{{ run.context.time_str if (run.context.time_str is defined and run.context.time_str is string) else '' }}",
+                "{{ (run.context.credit_delta | string) if (run.context.credit_delta is defined and run.context.credit_delta is number and run.context.credit_delta is not boolean and (run.context.credit_delta | int) == run.context.credit_delta) else '__INVALID__' }}",
+                "{{ 'true' if (run.context.assigned_card_uid is defined and run.context.assigned_card_uid is string) else 'false' }}",
+                "{{ run.context.assigned_card_uid if (run.context.assigned_card_uid is defined and run.context.assigned_card_uid is string) else '' }}",
+                "{{ 'true' if (run.context.completed is defined and run.context.completed is boolean and run.context.completed) else ('false' if (run.context.completed is defined and run.context.completed is boolean and not run.context.completed) else '__INVALID__') }}"
+              ],
+              "query": "WITH inp AS (\n    SELECT\n        NULLIF(btrim($1::text), '') AS event_id,\n        NULLIF(btrim($2::text), '') AS title,\n        NULLIF(btrim($3::text), '') AS start_date,\n        NULLIF(btrim($4::text), '') AS end_date,\n        NULLIF(lower(btrim($5::text)), '') AS color,\n        ($6::text = 'true') AS time_str_is_str,\n        btrim($7::text) AS time_str,\n        btrim($8::text) AS raw_credit_delta,\n        ($9::text = 'true') AS card_is_str,\n        lower(btrim($10::text)) AS assigned_card_uid,\n        lower(btrim($11::text)) AS raw_completed\n),\nchk AS (\n    SELECT\n        i.*,\n        (i.start_date IS NOT NULL AND i.start_date ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') AS sdate_ok,\n        (i.end_date IS NOT NULL AND i.end_date ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') AS edate_ok,\n        pg_input_is_valid(i.raw_credit_delta, 'integer') AS delta_ok,\n        (i.raw_completed IN ('true', 'false')) AS comp_ok,\n        CASE WHEN pg_input_is_valid(i.raw_credit_delta, 'integer') THEN i.raw_credit_delta::int ELSE 0 END AS delta_int,\n        (i.raw_completed = 'true') AS comp_bool\n    FROM inp i\n)\nSELECT\n    CASE\n        WHEN event_id IS NULL OR title IS NULL OR NOT sdate_ok OR NOT edate_ok OR end_date < start_date OR color IS NULL OR NOT time_str_is_str OR NOT delta_ok OR NOT card_is_str OR NOT comp_ok THEN 1004\n        ELSE 0\n    END AS error_code,\n    CASE\n        WHEN event_id IS NULL THEN '[1004] Parameter ''event_id'' is required.'\n        WHEN title IS NULL THEN '[1004] Parameter ''title'' is required.'\n        WHEN NOT sdate_ok THEN '[1004] Parameter ''start_date'' is required (YYYY-MM-DD).'\n        WHEN NOT edate_ok OR end_date < start_date THEN '[1004] Parameter ''end_date'' is required (YYYY-MM-DD >= start_date).'\n        WHEN color IS NULL THEN '[1004] Parameter ''color'' is required.'\n        WHEN NOT time_str_is_str THEN '[1004] Parameter ''time_str'' must be explicitly provided as a string (empty '''' allowed).'\n        WHEN NOT delta_ok THEN '[1004] Parameter ''credit_delta'' is required and must be an integer.'\n        WHEN NOT card_is_str THEN '[1004] Parameter ''assigned_card_uid'' must be explicitly provided as a string (empty '''' allowed).'\n        WHEN NOT comp_ok THEN '[1004] Parameter ''completed'' is required and must be an explicit boolean.'\n        ELSE ''\n    END AS error_msg,\n    COALESCE(event_id, '') AS event_id,\n    COALESCE(title, '') AS title,\n    COALESCE(start_date, '') AS start_date,\n    COALESCE(end_date, '') AS end_date,\n    COALESCE(color, '') AS color,\n    time_str,\n    delta_int AS credit_delta,\n    CASE WHEN delta_int <> 0 THEN assigned_card_uid ELSE '' END AS assigned_card_uid,\n    comp_bool AS completed,\n    COALESCE(start_date, '') || 'T00:00:00Z' AS observed_at,\n    CASE\n        WHEN delta_int > 0 THEN jsonb_build_array('event', 'chore', COALESCE(color, 'blue'))\n        WHEN delta_int < 0 THEN jsonb_build_array('event', 'reward', COALESCE(color, 'blue'))\n        ELSE jsonb_build_array('event', COALESCE(color, 'blue'))\n    END AS event_tags\nFROM chk;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) == 0 or steps.validate_inputs.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "build_event",
+            "depends_on": [
+              "validate_inputs"
+            ],
+            "flow": "break",
+            "id": "route_validate",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if (steps.validate_inputs is defined and (steps.validate_inputs.output | length) > 0) else '[1004] Invalid parameters.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "id": "build_event",
+            "mapping": {
+              "assigned_card_uid": "{{ steps.validate_inputs.output[0].assigned_card_uid }}",
+              "color": "{{ steps.validate_inputs.output[0].color }}",
+              "completed": "{{ steps.validate_inputs.output[0].completed }}",
+              "credit_delta": "{{ steps.validate_inputs.output[0].credit_delta }}",
+              "end_date": "{{ steps.validate_inputs.output[0].end_date }}",
+              "event_id": "{{ steps.validate_inputs.output[0].event_id }}",
+              "start_date": "{{ steps.validate_inputs.output[0].start_date }}",
+              "time_str": "{{ steps.validate_inputs.output[0].time_str }}",
+              "title": "{{ steps.validate_inputs.output[0].title }}"
+            },
+            "output_key": "event_obj",
+            "type": "transform"
+          },
+          {
+            "context": {
+              "class_path": "household.calendar.event",
+              "data": "{{ steps.build_event.output }}",
+              "external_key": "{{ 'event:' ~ steps.validate_inputs.output[0].event_id }}",
+              "observed_at": "{{ steps.validate_inputs.output[0].observed_at }}",
+              "tags": "{{ steps.validate_inputs.output[0].event_tags }}"
+            },
+            "depends_on": [
+              "build_event"
+            ],
+            "id": "upsert_event",
+            "tag_or_id": "system.data.upsert",
+            "type": "workflow_call"
+          },
+          {
+            "context": {
+              "direction": "outgoing",
+              "limit": 20,
+              "record_id": "{{ steps.upsert_event.output.result.record.record_id }}",
+              "relation_type": "assigned_to_card"
+            },
+            "depends_on": [
+              "upsert_event"
+            ],
+            "id": "fetch_existing_edges",
+            "tag_or_id": "system.data.links",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "fetch_existing_edges"
+            ],
+            "expression": "{{ True if ((steps.validate_inputs.output[0].credit_delta | int) != 0 and (steps.validate_inputs.output[0].assigned_card_uid | length) > 0) else False }}",
+            "id": "check_has_card_uid",
+            "on_false": "skip_lookup_card",
+            "on_true": "lookup_card",
+            "type": "condition"
+          },
+          {
+            "context": {
+              "class_path": "household.credits.card",
+              "external_key": "{{ 'card:' ~ steps.validate_inputs.output[0].assigned_card_uid }}"
+            },
+            "depends_on": [
+              "check_has_card_uid"
+            ],
+            "id": "lookup_card",
+            "tag_or_id": "system.data.get",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "check_has_card_uid"
+            ],
+            "id": "skip_lookup_card",
+            "mapping": {
+              "found": false
+            },
+            "output_key": "skipped_lookup",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "lookup_card",
+              "skip_lookup_card"
+            ],
+            "id": "plan_edge_sync",
+            "mapping": "{%- set has_card_lookup = (steps.lookup_card is defined and steps.lookup_card.output is defined and steps.lookup_card.output.result is defined and steps.lookup_card.output.result.found) -%}{%- set new_tid = steps.lookup_card.output.result.record.record_id if has_card_lookup else '' -%}{%- set existing = steps.fetch_existing_edges.output.result.edges if (steps.fetch_existing_edges is defined and steps.fetch_existing_edges.output is defined and steps.fetch_existing_edges.output.result is defined and steps.fetch_existing_edges.output.result.edges is sequence) else [] -%}{%- set stale = [] -%}{%- for e in existing -%}{%- if e.target_record_id != new_tid -%}{%- set _ = stale.append(e.target_record_id) -%}{%- endif -%}{%- endfor -%}{{ {'new_target_id': new_tid, 'stale_targets': stale} | tojson }}",
+            "output_key": "edge_plan",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "plan_edge_sync"
+            ],
+            "id": "delete_stale_edges",
+            "item_var": "stale_tid",
+            "items": "{{ steps.plan_edge_sync.output.stale_targets }}",
+            "steps": [
+              {
+                "context": {
+                  "action": "delete",
+                  "relation_type": "assigned_to_card",
+                  "source_record_id": "{{ steps.upsert_event.output.result.record.record_id }}",
+                  "target_record_id": "{{ stale_tid }}"
+                },
+                "depends_on": [],
+                "id": "unlink_one",
+                "tag_or_id": "system.data.link",
+                "type": "workflow_call"
+              }
+            ],
+            "type": "loop"
+          },
+          {
+            "depends_on": [
+              "delete_stale_edges"
+            ],
+            "expression": "{{ True if (steps.plan_edge_sync.output.new_target_id | length) > 0 else False }}",
+            "id": "check_need_upsert_link",
+            "on_false": "finalize_save",
+            "on_true": "upsert_card_link",
+            "type": "condition"
+          },
+          {
+            "context": {
+              "action": "upsert",
+              "metadata": {
+                "completed": "{{ steps.validate_inputs.output[0].completed }}",
+                "credit_delta": "{{ steps.validate_inputs.output[0].credit_delta }}"
+              },
+              "relation_type": "assigned_to_card",
+              "source_record_id": "{{ steps.upsert_event.output.result.record.record_id }}",
+              "target_record_id": "{{ steps.plan_edge_sync.output.new_target_id }}"
+            },
+            "depends_on": [
+              "check_need_upsert_link"
+            ],
+            "id": "upsert_card_link",
+            "tag_or_id": "system.data.link",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "upsert_card_link"
+            ],
+            "id": "finalize_save_with_link",
+            "mapping": {
+              "event": "{{ steps.upsert_event.output.result.record.data }}",
+              "status": "saved"
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "check_need_upsert_link"
+            ],
+            "id": "finalize_save",
+            "mapping": {
+              "event": "{{ steps.upsert_event.output.result.record.data }}",
+              "status": "saved"
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "save_event",
+        "tags": [
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_household_calendar_save"
+      },
+      "description": "Creates or updates an event on the family whiteboard calendar. Supports single-day or multi-day spanning events and marker color tags (blue, pink, green, amber, purple, slate).",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "assigned_card_uid": {
+            "description": "Card UID of the kid who earns the credit when completed, or empty string",
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "completed": {
+            "description": "Whether this chore/event has been checked off",
+            "type": "boolean"
+          },
+          "credit_delta": {
+            "description": "0 for regular events, >0 for completable chores that award House Credits",
+            "type": "integer"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "event_id": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "time_str": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_id",
+          "title",
+          "start_date",
+          "end_date",
+          "color",
+          "time_str",
+          "credit_delta",
+          "assigned_card_uid",
+          "completed"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_household_calendar_save",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household.calendar",
+      "tier": "primitive",
+      "title": "Save Household Calendar Event"
+    },
+    {
+      "allowed_surfaces": [
+        "http",
+        "uds"
+      ],
+      "class_path": "household.calendar.toggle_complete",
+      "data": {
+        "ai_invokable": true,
+        "category": "calendar",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "database.query",
+            "depends_on": [],
+            "id": "validate_inputs",
+            "params": {
+              "params": [
+                "{{ run.context.event_id if (run.context.event_id is defined and run.context.event_id is string) else '' }}"
+              ],
+              "query": "WITH inp AS (\n    SELECT NULLIF(btrim($1::text), '') AS eid\n)\nSELECT\n    CASE WHEN eid IS NULL THEN 1004 ELSE 0 END AS error_code,\n    CASE WHEN eid IS NULL THEN '[1004] Parameter ''event_id'' is required.' ELSE '' END AS error_msg,\n    COALESCE(eid, '') AS event_id\nFROM inp;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) == 0 or steps.validate_inputs.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "fetch_event",
+            "depends_on": [
+              "validate_inputs"
+            ],
+            "flow": "break",
+            "id": "route_validate",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if (steps.validate_inputs is defined and (steps.validate_inputs.output | length) > 0) else '[1004] Invalid parameters.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "context": {
+              "class_path": "household.calendar.event",
+              "external_key": "{{ 'event:' ~ steps.validate_inputs.output[0].event_id }}"
+            },
+            "depends_on": [
+              "route_validate"
+            ],
+            "id": "fetch_event",
+            "tag_or_id": "system.data.get",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "fetch_event"
+            ],
+            "expression": "{{ True if (steps.fetch_event.output.result.found) else False }}",
+            "id": "check_exists",
+            "on_false": "fail_missing",
+            "on_true": "build_toggled_data",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "check_exists"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ '[1004] Calendar event ''' ~ steps.validate_inputs.output[0].event_id ~ ''' not found.' }}",
+            "id": "fail_missing",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "check_exists"
+            ],
+            "id": "build_toggled_data",
+            "mapping": "{%- set rec = steps.fetch_event.output.result.record -%}{%- set d = rec.data -%}{%- set next_done = False if d.completed else True -%}{%- set updated = {'event_id': d.event_id, 'title': d.title, 'start_date': d.start_date, 'end_date': d.end_date, 'time_str': d.time_str, 'color': d.color, 'credit_delta': d.credit_delta, 'assigned_card_uid': d.assigned_card_uid, 'completed': next_done} -%}{{ {'data': updated, 'tags': rec.tags, 'observed_at': rec.observed_at} | tojson }}",
+            "output_key": "toggled_payload",
+            "type": "transform"
+          },
+          {
+            "context": {
+              "class_path": "household.calendar.event",
+              "data": "{{ steps.build_toggled_data.output.data }}",
+              "external_key": "{{ 'event:' ~ steps.validate_inputs.output[0].event_id }}",
+              "observed_at": "{{ steps.build_toggled_data.output.observed_at }}",
+              "tags": "{{ steps.build_toggled_data.output.tags }}"
+            },
+            "depends_on": [
+              "build_toggled_data"
+            ],
+            "id": "persist_toggled",
+            "tag_or_id": "system.data.upsert",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "persist_toggled"
+            ],
+            "id": "extract_toggled",
+            "mapping": {
+              "assigned_card_uid": "{{ steps.persist_toggled.output.result.record.data.assigned_card_uid | trim }}",
+              "completed": "{{ True if steps.persist_toggled.output.result.record.data.completed else False }}",
+              "credit_delta": "{{ steps.persist_toggled.output.result.record.data.credit_delta | int }}",
+              "event": "{{ steps.persist_toggled.output.result.record.data }}",
+              "record_id": "{{ steps.persist_toggled.output.result.record.record_id }}",
+              "start_date": "{{ steps.persist_toggled.output.result.record.data.start_date }}",
+              "title": "{{ steps.persist_toggled.output.result.record.data.title }}"
+            },
+            "output_key": "toggled_evt",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "extract_toggled"
+            ],
+            "expression": "{{ True if ((steps.extract_toggled.output.credit_delta | int) != 0 and (steps.extract_toggled.output.assigned_card_uid | length) > 0) else False }}",
+            "id": "check_should_credit",
+            "on_false": "finalize_no_credit",
+            "on_true": "apply_credit_tx",
+            "type": "condition"
+          },
+          {
+            "context": {
+              "card_uid": "{{ steps.extract_toggled.output.assigned_card_uid }}",
+              "delta": "{{ (steps.extract_toggled.output.credit_delta | int) if steps.extract_toggled.output.completed else (0 - (steps.extract_toggled.output.credit_delta | int)) }}",
+              "reason": "{{ ('\u2705 Board: ' if steps.extract_toggled.output.completed else '\u21a9\ufe0f Unchecked: ') ~ steps.extract_toggled.output.title ~ ' (' ~ steps.extract_toggled.output.start_date ~ ')' }}",
+              "sandbox": false
+            },
+            "depends_on": [
+              "check_should_credit"
+            ],
+            "id": "apply_credit_tx",
+            "tag_or_id": "household.credits.transaction",
+            "type": "workflow_call"
+          },
+          {
+            "context": {
+              "class_path": "household.credits.card",
+              "external_key": "{{ 'card:' ~ (steps.extract_toggled.output.assigned_card_uid | lower) }}"
+            },
+            "depends_on": [
+              "apply_credit_tx"
+            ],
+            "id": "lookup_card_for_edge",
+            "tag_or_id": "system.data.get",
+            "type": "workflow_call"
+          },
+          {
+            "context": {
+              "action": "upsert",
+              "metadata": {
+                "completed": "{{ steps.extract_toggled.output.completed }}",
+                "credit_delta": "{{ steps.extract_toggled.output.credit_delta }}"
+              },
+              "relation_type": "assigned_to_card",
+              "source_record_id": "{{ steps.extract_toggled.output.record_id }}",
+              "target_record_id": "{{ steps.lookup_card_for_edge.output.result.record.record_id }}"
+            },
+            "depends_on": [
+              "lookup_card_for_edge"
+            ],
+            "id": "sync_edge_completed",
+            "tag_or_id": "system.data.link",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "sync_edge_completed"
+            ],
+            "id": "finalize_with_credit",
+            "mapping": {
+              "credit_tx": "{{ steps.apply_credit_tx.output.result }}",
+              "event": "{{ steps.extract_toggled.output.event }}",
+              "status": "toggled_and_credited"
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "check_should_credit"
+            ],
+            "id": "finalize_no_credit",
+            "mapping": {
+              "credit_tx": null,
+              "event": "{{ steps.extract_toggled.output.event }}",
+              "status": "toggled"
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "toggle_complete",
+        "tags": [
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_household_calendar_toggle_complete"
+      },
+      "description": "Toggles the completed state of a calendar chore/event and automatically credits or debits the assigned kid's House Credits card.",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "event_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_id"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_household_calendar_toggle_complete",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household.calendar",
+      "tier": "primitive",
+      "title": "Toggle Chore / Event Completion & Auto-Credit"
+    },
+    {
+      "allowed_surfaces": [
+        "http",
+        "uds"
+      ],
+      "class_path": "household.credits.balance",
+      "data": {
+        "ai_invokable": true,
+        "category": "credits",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "database.query",
+            "depends_on": [],
+            "id": "validate_inputs",
+            "params": {
+              "params": [
+                "{{ run.context.card_uid if (run.context.card_uid is defined and run.context.card_uid is string) else '' }}",
+                "{{ 'true' if (run.context.sandbox is defined and run.context.sandbox is boolean and run.context.sandbox) else ('false' if (run.context.sandbox is defined and run.context.sandbox is boolean and not run.context.sandbox) else '__INVALID__') }}"
+              ],
+              "query": "WITH inp AS (\n    SELECT\n        NULLIF(lower(btrim($1::text)), '') AS uid,\n        lower(btrim($2::text)) AS raw_sb\n)\nSELECT\n    CASE WHEN uid IS NULL OR raw_sb NOT IN ('true', 'false') THEN 1004 ELSE 0 END AS error_code,\n    CASE\n        WHEN uid IS NULL THEN '[1004] Parameter ''card_uid'' is required.'\n        WHEN raw_sb NOT IN ('true', 'false') THEN '[1004] Parameter ''sandbox'' is required and must be an explicit boolean.'\n        ELSE ''\n    END AS error_msg,\n    COALESCE(uid, '') AS card_uid,\n    (raw_sb = 'true') AS sandbox_bool\nFROM inp;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) == 0 or steps.validate_inputs.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "route_mode",
+            "depends_on": [
+              "validate_inputs"
+            ],
+            "flow": "break",
+            "id": "route_validate",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if (steps.validate_inputs is defined and (steps.validate_inputs.output | length) > 0) else '[1004] Invalid parameters.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "expression": "{{ True if steps.validate_inputs.output[0].sandbox_bool else False }}",
+            "id": "route_mode",
+            "on_false": "read_live_card",
+            "on_true": "read_sandbox_card",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "route_mode"
+            ],
+            "field": "{{ steps.validate_inputs.output[0].card_uid }}",
+            "id": "read_sandbox_card",
+            "key": "household:credits:sandbox:cards",
+            "op": "hget",
+            "output_key": "sandbox_card",
+            "type": "ephemeral_state"
+          },
+          {
+            "depends_on": [
+              "read_sandbox_card"
+            ],
+            "id": "format_sandbox_balance",
+            "mapping": {
+              "card": "{{ steps.read_sandbox_card.output if (steps.read_sandbox_card.output is mapping and steps.read_sandbox_card.output.get('card_uid')) else None }}",
+              "found": "{{ True if (steps.read_sandbox_card.output is mapping and steps.read_sandbox_card.output.get('card_uid')) else False }}",
+              "sandbox": true
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "context": {
+              "class_path": "household.credits.card",
+              "external_key": "{{ 'card:' ~ steps.validate_inputs.output[0].card_uid }}"
+            },
+            "depends_on": [
+              "route_mode"
+            ],
+            "id": "read_live_card",
+            "tag_or_id": "system.data.get",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "read_live_card"
+            ],
+            "id": "format_live_balance",
+            "mapping": {
+              "card": "{{ steps.read_live_card.output.result.record.data if steps.read_live_card.output.result.found else None }}",
+              "found": "{{ True if steps.read_live_card.output.result.found else False }}",
+              "sandbox": false
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "balance",
+        "tags": [
+          "component",
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_household_credits_balance"
+      },
+      "description": "Retrieves the current balance and transaction history for an NFC card UID from EKV (sandbox) or Postgres (live).",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "card_uid": {
+            "type": "string"
+          },
+          "sandbox": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "card_uid",
+          "sandbox"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_household_credits_balance",
+      "output_schema": {
+        "properties": {
+          "balance": {
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household.credits",
+      "tier": "primitive",
+      "title": "Get House Credit Card Balance"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "household.credits.card",
+      "data": {
+        "embed_fields": [
+          "holder_name",
+          "card_uid"
+        ],
+        "external_key_pattern": "card:<card_uid>"
+      },
+      "description": "NFC-backed family credit ledger card with star balance and transaction history.",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "avatar_emoji": {
+            "description": "Avatar emoji for the card holder",
+            "type": "string"
+          },
+          "balance": {
+            "description": "Current star credit balance",
+            "type": "integer"
+          },
+          "card_uid": {
+            "description": "Lowercase NFC serial UID or card identifier",
+            "type": "string"
+          },
+          "history": {
+            "description": "Recent transaction log entries (up to 25 items)",
+            "type": "array"
+          },
+          "holder_name": {
+            "description": "Child or card holder display name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "card_uid",
+          "holder_name",
+          "avatar_emoji",
+          "balance",
+          "history"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "entity",
+      "node_id": "ent_household_credits_card",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "household.credits",
+      "tier": "user",
+      "title": "Household NFC Credit Card"
+    },
+    {
+      "allowed_surfaces": [
+        "http",
+        "uds"
+      ],
+      "class_path": "household.credits.delete_card",
+      "data": {
+        "ai_invokable": true,
+        "category": "credits",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "database.query",
+            "depends_on": [],
+            "id": "validate_inputs",
+            "params": {
+              "params": [
+                "{{ run.context.card_uid if (run.context.card_uid is defined and run.context.card_uid is string) else '' }}",
+                "{{ 'true' if (run.context.sandbox is defined and run.context.sandbox is boolean and run.context.sandbox) else ('false' if (run.context.sandbox is defined and run.context.sandbox is boolean and not run.context.sandbox) else '__INVALID__') }}"
+              ],
+              "query": "WITH inp AS (\n    SELECT\n        NULLIF(lower(btrim($1::text)), '') AS uid,\n        lower(btrim($2::text)) AS raw_sb\n)\nSELECT\n    CASE WHEN uid IS NULL OR raw_sb NOT IN ('true', 'false') THEN 1004 ELSE 0 END AS error_code,\n    CASE\n        WHEN uid IS NULL THEN '[1004] Parameter ''card_uid'' is required.'\n        WHEN raw_sb NOT IN ('true', 'false') THEN '[1004] Parameter ''sandbox'' is required and must be an explicit boolean.'\n        ELSE ''\n    END AS error_msg,\n    COALESCE(uid, '') AS card_uid,\n    (raw_sb = 'true') AS sandbox_bool\nFROM inp;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) == 0 or steps.validate_inputs.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "route_mode",
+            "depends_on": [
+              "validate_inputs"
+            ],
+            "flow": "break",
+            "id": "route_validate",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if (steps.validate_inputs is defined and (steps.validate_inputs.output | length) > 0) else '[1004] Invalid parameters.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "expression": "{{ True if steps.validate_inputs.output[0].sandbox_bool else False }}",
+            "id": "route_mode",
+            "on_false": "delete_live_card",
+            "on_true": "delete_sandbox_card",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "route_mode"
+            ],
+            "field": "{{ steps.validate_inputs.output[0].card_uid }}",
+            "id": "delete_sandbox_card",
+            "key": "household:credits:sandbox:cards",
+            "op": "hdel",
+            "output_key": "ekv_deleted",
+            "type": "ephemeral_state"
+          },
+          {
+            "depends_on": [
+              "delete_sandbox_card"
+            ],
+            "id": "format_sandbox_delete",
+            "mapping": {
+              "card_uid": "{{ steps.validate_inputs.output[0].card_uid }}",
+              "sandbox": true,
+              "status": "deleted"
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "context": {
+              "class_path": "household.credits.card",
+              "external_key": "{{ 'card:' ~ steps.validate_inputs.output[0].card_uid }}"
+            },
+            "depends_on": [
+              "route_mode"
+            ],
+            "id": "delete_live_card",
+            "tag_or_id": "system.data.delete",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "delete_live_card"
+            ],
+            "id": "format_live_delete",
+            "mapping": {
+              "card_uid": "{{ steps.validate_inputs.output[0].card_uid }}",
+              "sandbox": false,
+              "status": "deleted"
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "delete_card",
+        "tags": [
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_household_credits_delete"
+      },
+      "description": "Deletes a provisioned NFC card from either the Toy Mode EKV sandbox or the Live Postgres entities ledger.",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "card_uid": {
+            "type": "string"
+          },
+          "sandbox": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "card_uid",
+          "sandbox"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_household_credits_delete",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household.credits",
+      "tier": "primitive",
+      "title": "Delete House Credit Card"
+    },
+    {
+      "allowed_surfaces": [
+        "http",
+        "uds"
+      ],
+      "class_path": "household.credits.get_presets",
+      "data": {
+        "ai_invokable": true,
+        "category": "credits",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "database.query",
+            "depends_on": [],
+            "id": "validate_inputs",
+            "params": {
+              "params": [
+                "{{ 'true' if (run.context.sandbox is defined and run.context.sandbox is boolean and run.context.sandbox) else ('false' if (run.context.sandbox is defined and run.context.sandbox is boolean and not run.context.sandbox) else '__INVALID__') }}"
+              ],
+              "query": "WITH inp AS (\n    SELECT lower(btrim($1::text)) AS raw_sb\n)\nSELECT\n    CASE WHEN raw_sb NOT IN ('true', 'false') THEN 1004 ELSE 0 END AS error_code,\n    CASE WHEN raw_sb NOT IN ('true', 'false') THEN '[1004] Parameter ''sandbox'' is required and must be an explicit boolean.' ELSE '' END AS error_msg,\n    (raw_sb = 'true') AS sandbox_bool\nFROM inp;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) == 0 or steps.validate_inputs.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "read_live_setting",
+            "depends_on": [
+              "validate_inputs"
+            ],
+            "flow": "break",
+            "id": "route_validate",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if (steps.validate_inputs is defined and (steps.validate_inputs.output | length) > 0) else '[1004] Invalid parameters.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "context": {
+              "class_path": "household.credit_presets"
+            },
+            "depends_on": [
+              "route_validate"
+            ],
+            "id": "read_live_setting",
+            "tag_or_id": "system.settings.get",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "read_live_setting"
+            ],
+            "expression": "{{ True if steps.validate_inputs.output[0].sandbox_bool else False }}",
+            "id": "route_mode",
+            "on_false": "format_live_presets",
+            "on_true": "read_sandbox_presets",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "route_mode"
+            ],
+            "id": "read_sandbox_presets",
+            "key": "household:credits:sandbox:presets",
+            "op": "get",
+            "output_key": "sandbox_presets",
+            "type": "ephemeral_state"
+          },
+          {
+            "depends_on": [
+              "read_sandbox_presets"
+            ],
+            "id": "format_sandbox_presets",
+            "mapping": {
+              "presets": "{{ steps.read_sandbox_presets.output.presets if (steps.read_sandbox_presets.output is mapping and steps.read_sandbox_presets.output.get('presets') is sequence) else steps.read_live_setting.output.result.value.presets }}",
+              "sandbox": true
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "route_mode"
+            ],
+            "id": "format_live_presets",
+            "mapping": {
+              "presets": "{{ steps.read_live_setting.output.result.value.presets }}",
+              "sandbox": false
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "get_presets",
+        "tags": [
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_household_credits_get_presets"
+      },
+      "description": "Retrieves customizable Earn (+) and Redeem (-) preset buttons from EKV (sandbox) or Postgres (live).",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "sandbox": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "sandbox"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_household_credits_get_presets",
+      "output_schema": {
+        "properties": {
+          "presets": {
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household.credits",
+      "tier": "primitive",
+      "title": "Get House Credit Action Presets"
+    },
+    {
+      "allowed_surfaces": [
+        "http",
+        "uds"
+      ],
+      "class_path": "household.credits.list_cards",
+      "data": {
+        "ai_invokable": true,
+        "category": "credits",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "database.query",
+            "depends_on": [],
+            "id": "validate_inputs",
+            "params": {
+              "params": [
+                "{{ 'true' if (run.context.sandbox is defined and run.context.sandbox is boolean and run.context.sandbox) else ('false' if (run.context.sandbox is defined and run.context.sandbox is boolean and not run.context.sandbox) else '__INVALID__') }}"
+              ],
+              "query": "WITH inp AS (\n    SELECT lower(btrim($1::text)) AS raw_sb\n)\nSELECT\n    CASE WHEN raw_sb NOT IN ('true', 'false') THEN 1004 ELSE 0 END AS error_code,\n    CASE WHEN raw_sb NOT IN ('true', 'false') THEN '[1004] Parameter ''sandbox'' is required and must be an explicit boolean.' ELSE '' END AS error_msg,\n    (raw_sb = 'true') AS sandbox_bool\nFROM inp;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) == 0 or steps.validate_inputs.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "route_mode",
+            "depends_on": [
+              "validate_inputs"
+            ],
+            "flow": "break",
+            "id": "route_validate",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if (steps.validate_inputs is defined and (steps.validate_inputs.output | length) > 0) else '[1004] Invalid parameters.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "expression": "{{ True if steps.validate_inputs.output[0].sandbox_bool else False }}",
+            "id": "route_mode",
+            "on_false": "read_live_all",
+            "on_true": "read_sandbox_all",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "route_mode"
+            ],
+            "id": "read_sandbox_all",
+            "key": "household:credits:sandbox:cards",
+            "op": "hgetall",
+            "output_key": "raw_sandbox_map",
+            "type": "ephemeral_state"
+          },
+          {
+            "depends_on": [
+              "read_sandbox_all"
+            ],
+            "id": "format_sandbox_list",
+            "mapping": {
+              "cards": "{{ (steps.read_sandbox_all.output.values() | list) | map('from_json') | list if steps.read_sandbox_all.output is mapping else [] }}",
+              "sandbox": true
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "context": {
+              "class_path": "household.credits.card",
+              "limit": 100,
+              "offset": 0,
+              "sort_by": "updated_at",
+              "sort_dir": "desc"
+            },
+            "depends_on": [
+              "route_mode"
+            ],
+            "id": "read_live_all",
+            "tag_or_id": "system.data.query",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "read_live_all"
+            ],
+            "id": "format_live_list",
+            "mapping": "{%- set recs = steps.read_live_all.output.result.records -%}{%- set out = [] -%}{%- for r in recs -%}{%- set _ = out.append(r.data) -%}{%- endfor -%}{{ {'cards': out, 'sandbox': False} | tojson }}",
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "list_cards",
+        "tags": [
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_household_credits_list"
+      },
+      "description": "Lists all provisioned NFC cards in either the Live Postgres ledger or the Toy Mode EKV sandbox.",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "sandbox": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "sandbox"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_household_credits_list",
+      "output_schema": {
+        "properties": {
+          "cards": {
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household.credits",
+      "tier": "primitive",
+      "title": "List House Credit Cards"
+    },
+    {
+      "allowed_surfaces": [
+        "http",
+        "uds"
+      ],
+      "class_path": "household.credits.provision",
+      "data": {
+        "ai_invokable": true,
+        "category": "credits",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "database.query",
+            "depends_on": [],
+            "id": "validate_inputs",
+            "params": {
+              "params": [
+                "{{ run.context.card_uid if (run.context.card_uid is defined and run.context.card_uid is string) else '' }}",
+                "{{ run.context.holder_name if (run.context.holder_name is defined and run.context.holder_name is string) else '' }}",
+                "{{ run.context.avatar_emoji if (run.context.avatar_emoji is defined and run.context.avatar_emoji is string) else '' }}",
+                "{{ (run.context.balance | string) if (run.context.balance is defined and run.context.balance is number and run.context.balance is not boolean and (run.context.balance | int) == run.context.balance) else '__INVALID__' }}",
+                "{{ 'true' if (run.context.sandbox is defined and run.context.sandbox is boolean and run.context.sandbox) else ('false' if (run.context.sandbox is defined and run.context.sandbox is boolean and not run.context.sandbox) else '__INVALID__') }}"
+              ],
+              "query": "WITH inp AS (\n    SELECT\n        NULLIF(lower(btrim($1::text)), '') AS card_uid,\n        NULLIF(btrim($2::text), '') AS holder_name,\n        NULLIF(btrim($3::text), '') AS avatar_emoji,\n        btrim($4::text) AS raw_bal,\n        lower(btrim($5::text)) AS raw_sb\n),\nchk AS (\n    SELECT\n        i.*,\n        pg_input_is_valid(i.raw_bal, 'integer') AS bal_ok,\n        (i.raw_sb IN ('true', 'false')) AS sb_ok\n    FROM inp i\n)\nSELECT\n    CASE\n        WHEN card_uid IS NULL OR holder_name IS NULL OR avatar_emoji IS NULL OR NOT bal_ok OR NOT sb_ok THEN 1004\n        ELSE 0\n    END AS error_code,\n    CASE\n        WHEN card_uid IS NULL THEN '[1004] Parameter ''card_uid'' is required.'\n        WHEN holder_name IS NULL THEN '[1004] Parameter ''holder_name'' is required.'\n        WHEN avatar_emoji IS NULL THEN '[1004] Parameter ''avatar_emoji'' is required.'\n        WHEN NOT bal_ok THEN '[1004] Parameter ''balance'' is required and must be an integer.'\n        WHEN NOT sb_ok THEN '[1004] Parameter ''sandbox'' is required and must be an explicit boolean.'\n        ELSE ''\n    END AS error_msg,\n    COALESCE(card_uid, '') AS card_uid,\n    COALESCE(holder_name, '') AS holder_name,\n    COALESCE(avatar_emoji, '') AS avatar_emoji,\n    CASE WHEN bal_ok THEN raw_bal::int ELSE 0 END AS balance,\n    (raw_sb = 'true') AS sandbox_bool\nFROM chk;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) == 0 or steps.validate_inputs.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "build_card_payload",
+            "depends_on": [
+              "validate_inputs"
+            ],
+            "flow": "break",
+            "id": "route_validate",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if (steps.validate_inputs is defined and (steps.validate_inputs.output | length) > 0) else '[1004] Invalid parameters.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "id": "build_card_payload",
+            "mapping": {
+              "avatar_emoji": "{{ steps.validate_inputs.output[0].avatar_emoji }}",
+              "balance": "{{ steps.validate_inputs.output[0].balance | int }}",
+              "card_uid": "{{ steps.validate_inputs.output[0].card_uid }}",
+              "history": [
+                {
+                  "balance_after": "{{ steps.validate_inputs.output[0].balance | int }}",
+                  "delta": "{{ steps.validate_inputs.output[0].balance | int }}",
+                  "reason": "Card Provisioned \u2b50"
+                }
+              ],
+              "holder_name": "{{ steps.validate_inputs.output[0].holder_name }}"
+            },
+            "output_key": "card_obj",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "build_card_payload"
+            ],
+            "expression": "{{ True if steps.validate_inputs.output[0].sandbox_bool else False }}",
+            "id": "route_mode",
+            "on_false": "save_live_card",
+            "on_true": "save_sandbox_card",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "route_mode"
+            ],
+            "field": "{{ steps.validate_inputs.output[0].card_uid }}",
+            "id": "save_sandbox_card",
+            "key": "household:credits:sandbox:cards",
+            "op": "hset",
+            "output_key": "ekv_saved",
+            "type": "ephemeral_state",
+            "value": "{{ steps.build_card_payload.output }}"
+          },
+          {
+            "depends_on": [
+              "save_sandbox_card"
+            ],
+            "id": "format_sandbox_provision",
+            "mapping": {
+              "card": "{{ steps.build_card_payload.output }}",
+              "sandbox": true,
+              "status": "provisioned"
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "context": {
+              "class_path": "household.credits.card",
+              "data": "{{ steps.build_card_payload.output }}",
+              "external_key": "{{ 'card:' ~ steps.validate_inputs.output[0].card_uid }}",
+              "tags": [
+                "card",
+                "{{ steps.validate_inputs.output[0].holder_name | lower }}"
+              ]
+            },
+            "depends_on": [
+              "route_mode"
+            ],
+            "id": "save_live_card",
+            "tag_or_id": "system.data.upsert",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "save_live_card"
+            ],
+            "id": "format_live_provision",
+            "mapping": {
+              "card": "{{ steps.save_live_card.output.result.record.data }}",
+              "sandbox": false,
+              "status": "provisioned"
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "provision",
+        "tags": [
+          "component",
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_household_credits_provision"
+      },
+      "description": "Provisions or updates an NFC card UID with a holder name, emoji avatar, and starting balance in EKV (sandbox) or Postgres (live).",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "avatar_emoji": {
+            "type": "string"
+          },
+          "balance": {
+            "type": "integer"
+          },
+          "card_uid": {
+            "type": "string"
+          },
+          "holder_name": {
+            "type": "string"
+          },
+          "sandbox": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "card_uid",
+          "holder_name",
+          "avatar_emoji",
+          "balance",
+          "sandbox"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_household_credits_provision",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household.credits",
+      "tier": "primitive",
+      "title": "Provision NFC House Credit Card"
+    },
+    {
+      "allowed_surfaces": [
+        "http",
+        "uds"
+      ],
+      "class_path": "household.credits.save_presets",
+      "data": {
+        "ai_invokable": true,
+        "category": "credits",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "database.query",
+            "depends_on": [],
+            "id": "validate_inputs",
+            "params": {
+              "params": [
+                "{{ 'true' if (run.context.presets is defined and run.context.presets is iterable and run.context.presets is not string and run.context.presets is not mapping) else 'false' }}",
+                "{{ (run.context.presets | tojson) if (run.context.presets is defined and run.context.presets is not none) else 'null' }}",
+                "{{ 'true' if (run.context.sandbox is defined and run.context.sandbox is boolean and run.context.sandbox) else ('false' if (run.context.sandbox is defined and run.context.sandbox is boolean and not run.context.sandbox) else '__INVALID__') }}"
+              ],
+              "query": "WITH inp AS (\n    SELECT\n        ($1::text = 'true') AS pr_flag,\n        $2::text AS pr_raw,\n        lower(btrim($3::text)) AS raw_sb\n),\nchk AS (\n    SELECT\n        pr_flag AND pg_input_is_valid(pr_raw, 'jsonb') AND jsonb_typeof(pr_raw::jsonb) = 'array' AS pr_ok,\n        raw_sb IN ('true', 'false') AS sb_ok,\n        pr_raw,\n        raw_sb\n    FROM inp\n)\nSELECT\n    CASE WHEN NOT pr_ok OR NOT sb_ok THEN 1004 ELSE 0 END AS error_code,\n    CASE\n        WHEN NOT pr_ok THEN '[1004] Parameter ''presets'' is required and must be a JSON array.'\n        WHEN NOT sb_ok THEN '[1004] Parameter ''sandbox'' is required and must be an explicit boolean.'\n        ELSE ''\n    END AS error_msg,\n    (raw_sb = 'true') AS sandbox_bool,\n    CASE WHEN pr_ok THEN pr_raw::jsonb ELSE '[]'::jsonb END AS presets_arr,\n    CASE WHEN pr_ok THEN jsonb_build_object('presets', pr_raw::jsonb) ELSE '{\"presets\": []}'::jsonb END AS setting_val\nFROM chk;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) == 0 or steps.validate_inputs.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "route_mode",
+            "depends_on": [
+              "validate_inputs"
+            ],
+            "flow": "break",
+            "id": "route_validate",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if (steps.validate_inputs is defined and (steps.validate_inputs.output | length) > 0) else '[1004] Invalid parameters.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "expression": "{{ True if steps.validate_inputs.output[0].sandbox_bool else False }}",
+            "id": "route_mode",
+            "on_false": "save_live_presets",
+            "on_true": "save_sandbox_presets",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "route_mode"
+            ],
+            "id": "save_sandbox_presets",
+            "key": "household:credits:sandbox:presets",
+            "op": "set",
+            "output_key": "ekv_saved",
+            "type": "ephemeral_state",
+            "value": "{{ steps.validate_inputs.output[0].setting_val }}"
+          },
+          {
+            "depends_on": [
+              "save_sandbox_presets"
+            ],
+            "id": "format_sandbox_save",
+            "mapping": {
+              "presets": "{{ steps.validate_inputs.output[0].presets_arr }}",
+              "sandbox": true,
+              "status": "saved"
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "context": {
+              "class_path": "household.credit_presets",
+              "value": "{{ steps.validate_inputs.output[0].setting_val }}"
+            },
+            "depends_on": [
+              "route_mode"
+            ],
+            "id": "save_live_presets",
+            "tag_or_id": "system.settings.set",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "save_live_presets"
+            ],
+            "id": "format_live_save",
+            "mapping": {
+              "presets": "{{ steps.save_live_presets.output.result.value.presets }}",
+              "sandbox": false,
+              "status": "saved"
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "save_presets",
+        "tags": [
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_household_credits_save_presets"
+      },
+      "description": "Persists customizable Earn (+) and Redeem (-) preset buttons to EKV (sandbox) or Postgres (live).",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "presets": {
+            "type": "array"
+          },
+          "sandbox": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "presets",
+          "sandbox"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_household_credits_save_presets",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household.credits",
+      "tier": "primitive",
+      "title": "Save House Credit Action Presets"
+    },
+    {
+      "allowed_surfaces": [
+        "http",
+        "uds"
+      ],
+      "class_path": "household.credits.transaction",
+      "data": {
+        "ai_invokable": true,
+        "category": "credits",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "database.query",
+            "depends_on": [],
+            "id": "validate_inputs",
+            "params": {
+              "params": [
+                "{{ run.context.card_uid if (run.context.card_uid is defined and run.context.card_uid is string) else '' }}",
+                "{{ (run.context.delta | string) if (run.context.delta is defined and run.context.delta is number and run.context.delta is not boolean and (run.context.delta | int) == run.context.delta) else '__INVALID__' }}",
+                "{{ run.context.reason if (run.context.reason is defined and run.context.reason is string) else '' }}",
+                "{{ 'true' if (run.context.sandbox is defined and run.context.sandbox is boolean and run.context.sandbox) else ('false' if (run.context.sandbox is defined and run.context.sandbox is boolean and not run.context.sandbox) else '__INVALID__') }}"
+              ],
+              "query": "WITH inp AS (\n    SELECT\n        NULLIF(lower(btrim($1::text)), '') AS card_uid,\n        btrim($2::text) AS raw_delta,\n        NULLIF(btrim($3::text), '') AS reason,\n        lower(btrim($4::text)) AS raw_sb\n),\nchk AS (\n    SELECT\n        i.*,\n        pg_input_is_valid(i.raw_delta, 'integer') AS delta_ok,\n        (i.raw_sb IN ('true', 'false')) AS sb_ok\n    FROM inp i\n)\nSELECT\n    CASE\n        WHEN card_uid IS NULL OR NOT delta_ok OR reason IS NULL OR NOT sb_ok THEN 1004\n        ELSE 0\n    END AS error_code,\n    CASE\n        WHEN card_uid IS NULL THEN '[1004] Parameter ''card_uid'' is required.'\n        WHEN NOT delta_ok THEN '[1004] Parameter ''delta'' is required and must be an integer.'\n        WHEN reason IS NULL THEN '[1004] Parameter ''reason'' is required.'\n        WHEN NOT sb_ok THEN '[1004] Parameter ''sandbox'' is required and must be an explicit boolean.'\n        ELSE ''\n    END AS error_msg,\n    COALESCE(card_uid, '') AS card_uid,\n    CASE WHEN delta_ok THEN raw_delta::int ELSE 0 END AS delta,\n    COALESCE(reason, '') AS reason,\n    (raw_sb = 'true') AS sandbox_bool\nFROM chk;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) == 0 or steps.validate_inputs.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "fetch_current",
+            "depends_on": [
+              "validate_inputs"
+            ],
+            "flow": "break",
+            "id": "route_validate",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_validate"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if (steps.validate_inputs is defined and (steps.validate_inputs.output | length) > 0) else '[1004] Invalid parameters.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "context": {
+              "card_uid": "{{ steps.validate_inputs.output[0].card_uid }}",
+              "sandbox": "{{ steps.validate_inputs.output[0].sandbox_bool }}"
+            },
+            "depends_on": [
+              "route_validate"
+            ],
+            "id": "fetch_current",
+            "tag_or_id": "household.credits.balance",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "fetch_current"
+            ],
+            "expression": "{{ steps.fetch_current.output.result.found }}",
+            "id": "check_card_exists",
+            "on_false": "fail_missing_card",
+            "on_true": "compute_updated_card",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "check_card_exists"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ '[1004] Card UID ''' ~ steps.validate_inputs.output[0].card_uid ~ ''' is not provisioned in this ledger mode.' }}",
+            "id": "fail_missing_card",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "check_card_exists"
+            ],
+            "id": "compute_updated_card",
+            "mapping": "{%- set cur = steps.fetch_current.output.result.card -%}{%- set dlt = steps.validate_inputs.output[0].delta | int -%}{%- set new_bal = (cur.balance | int) + dlt -%}{%- set hist = cur.history if (cur.history is defined and cur.history is sequence) else [] -%}{%- set entry = {'delta': dlt, 'reason': steps.validate_inputs.output[0].reason, 'balance_after': new_bal} -%}{%- set next_hist = ([entry] + hist)[:25] -%}{{ {'card_uid': cur.card_uid, 'holder_name': cur.holder_name, 'avatar_emoji': cur.avatar_emoji, 'balance': new_bal, 'history': next_hist} | tojson }}",
+            "output_key": "updated_card",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "compute_updated_card"
+            ],
+            "expression": "{{ True if steps.validate_inputs.output[0].sandbox_bool else False }}",
+            "id": "route_persist_mode",
+            "on_false": "persist_live_tx",
+            "on_true": "persist_sandbox_tx",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "route_persist_mode"
+            ],
+            "field": "{{ steps.compute_updated_card.output.card_uid }}",
+            "id": "persist_sandbox_tx",
+            "key": "household:credits:sandbox:cards",
+            "op": "hset",
+            "output_key": "ekv_tx_saved",
+            "type": "ephemeral_state",
+            "value": "{{ steps.compute_updated_card.output }}"
+          },
+          {
+            "depends_on": [
+              "persist_sandbox_tx"
+            ],
+            "id": "format_sandbox_tx",
+            "mapping": {
+              "card": "{{ steps.compute_updated_card.output }}",
+              "sandbox": true,
+              "status": "completed"
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "context": {
+              "class_path": "household.credits.card",
+              "data": "{{ steps.compute_updated_card.output }}",
+              "external_key": "{{ 'card:' ~ steps.compute_updated_card.output.card_uid }}",
+              "tags": [
+                "card",
+                "{{ steps.compute_updated_card.output.holder_name | lower }}"
+              ]
+            },
+            "depends_on": [
+              "route_persist_mode"
+            ],
+            "id": "persist_live_tx",
+            "tag_or_id": "system.data.upsert",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "persist_live_tx"
+            ],
+            "id": "format_live_tx",
+            "mapping": {
+              "card": "{{ steps.persist_live_tx.output.result.record.data }}",
+              "sandbox": false,
+              "status": "completed"
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "transaction",
+        "tags": [
+          "component",
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_household_credits_transaction"
+      },
+      "description": "Applies a credit delta and reason to a provisioned NFC card in either the EKV sandbox or Live Postgres entities ledger.",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "card_uid": {
+            "type": "string"
+          },
+          "delta": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "sandbox": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "card_uid",
+          "delta",
+          "reason",
+          "sandbox"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_household_credits_transaction",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household.credits",
+      "tier": "primitive",
+      "title": "Record House Credits Transaction"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "household.gateway.apps_rpc",
+      "data": {
+        "auth_mode": "edge_schnorr",
+        "direction": "inbound",
+        "http_method": "POST",
+        "request_mapping": {},
+        "route_path": "/api/apps/{class_path}",
+        "static_context": {},
+        "target_workflow": "*"
+      },
+      "description": "Default BIP-340 Schnorr-authenticated Apps RPC endpoint for LAN household gateway.",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "endpoint",
+      "node_id": "ep_household_gateway_apps_rpc",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "household.gateway",
+      "tier": "system",
+      "title": "Household Apps RPC Ingress"
+    }
+  ],
+  "profiles": [],
+  "scope_mode": "domains",
+  "seed_skills": [],
+  "settings": [
+    {
+      "class_path": "household.calendar_board",
+      "data": {
+        "description": "Family marker pens and reusable quick-stamp chips for the Family Whiteboard Calendar.",
+        "value": {
+          "markers": [
+            {
+              "color": "amber",
+              "emoji": "\ud83e\udd96",
+              "id": "m_0_1792888678174",
+              "label": "Member 1"
+            },
+            {
+              "color": "blue",
+              "emoji": "\ud83c\udf38",
+              "id": "m_1_1792888678174",
+              "label": "Member 2"
+            },
+            {
+              "color": "purple",
+              "emoji": "\ud83d\udc26\u200d\u2b1b",
+              "id": "m_2_1792888678174",
+              "label": "Member 3"
+            },
+            {
+              "color": "slate",
+              "emoji": "\ud83d\udc3a",
+              "id": "m_3_1792888678174",
+              "label": "Member 4"
+            },
+            {
+              "color": "green",
+              "emoji": "\ud83d\udfe2",
+              "id": "m_4_1792888678174",
+              "label": "School / Family"
+            },
+            {
+              "color": "cyan",
+              "emoji": "\ud83d\udd35",
+              "id": "m_5_1792888678174",
+              "label": "Appointments"
+            }
+          ],
+          "stamps": [
+            {
+              "color": "slate",
+              "emoji": "\ud83c\udfeb",
+              "id": "st_2",
+              "time_str": "",
+              "title": "No School"
+            },
+            {
+              "color": "green",
+              "emoji": "\ud83c\udfb2",
+              "id": "st_3",
+              "time_str": "8pm",
+              "title": "Game Night"
+            }
+          ]
+        },
+        "value_type": "json"
+      },
+      "description": "Family marker pens and reusable quick-stamp chips for the Family Whiteboard Calendar.",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "setting",
+      "node_id": "set_household_calendar_board",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "household",
+      "tier": "system",
+      "title": "Household Calendar Board Configuration"
+    },
+    {
+      "class_path": "household.credit_presets",
+      "data": {
+        "description": "Customizable earn (+) and redeem (-) preset buttons for the House Credits ledger.",
+        "value": {
+          "presets": [
+            {
+              "delta": 2,
+              "emoji": "\ud83d\udecb\ufe0f",
+              "id": "earn_1",
+              "title": "Clean Living Room (W/O Ask)",
+              "type": "earn"
+            },
+            {
+              "delta": 4,
+              "emoji": "\ud83e\uddf9",
+              "id": "earn_2",
+              "title": "Vacuum or Sweep",
+              "type": "earn"
+            },
+            {
+              "delta": 1,
+              "emoji": "\ud83c\udf7d\ufe0f",
+              "id": "earn_3",
+              "title": "Dinner Etiquette",
+              "type": "earn"
+            },
+            {
+              "delta": 3,
+              "emoji": "\ud83e\udd1d",
+              "id": "earn_4",
+              "title": "Kindness Bonus",
+              "type": "earn"
+            },
+            {
+              "delta": -10,
+              "emoji": "\ud83c\udfae",
+              "id": "spend_1",
+              "title": "15m Screen Time (Any)",
+              "type": "spend"
+            },
+            {
+              "delta": -5,
+              "emoji": "\ud83c\udf66",
+              "id": "spend_2",
+              "title": "Treat",
+              "type": "spend"
+            },
+            {
+              "delta": -5,
+              "emoji": "\ud83c\udf19",
+              "id": "spend_3",
+              "title": "Stay up 15 minutes late",
+              "type": "spend"
+            },
+            {
+              "delta": -50,
+              "emoji": "\ud83c\udfc6",
+              "id": "spend_4",
+              "title": "Special Prize",
+              "type": "spend"
+            },
+            {
+              "delta": -10,
+              "emoji": "\u265f\ufe0f",
+              "id": "preset_1793081070578",
+              "title": "30m Screen Time (Productive)",
+              "type": "spend"
+            },
+            {
+              "delta": 4,
+              "emoji": "\ud83d\udc55\ud83e\udde6",
+              "id": "preset_1793081374274",
+              "title": "Sort/Fold Laundry",
+              "type": "earn"
+            },
+            {
+              "delta": 2,
+              "emoji": "\u2728",
+              "id": "preset_1793217801103",
+              "title": "Help put away dishes",
+              "type": "earn"
+            },
+            {
+              "delta": 5,
+              "emoji": "\u2728",
+              "id": "preset_1793217916357",
+              "title": "Tidy/Clean Room",
+              "type": "earn"
+            },
+            {
+              "delta": 1,
+              "emoji": "\u2728",
+              "id": "preset_1793218011490",
+              "title": "Put school stuff away in proper place",
+              "type": "earn"
+            },
+            {
+              "delta": 1,
+              "emoji": "\u2728",
+              "id": "preset_1793842650935",
+              "title": "Clean off table before meal (w/o ask)",
+              "type": "earn"
+            }
+          ]
+        },
+        "value_type": "json"
+      },
+      "description": "Customizable earn (+) and redeem (-) preset buttons for the House Credits ledger.",
+      "domain": "household",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "setting",
+      "node_id": "set_household_credit_presets",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "household",
+      "tier": "system",
+      "title": "House Credit Action Presets"
+    }
+  ],
+  "workpools": []
+}

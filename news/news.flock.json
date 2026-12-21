@@ -1,0 +1,3274 @@
+{
+  "auth_providers": [],
+  "bundle_version": "2.0",
+  "counts": {
+    "auth_providers": 0,
+    "engines": 0,
+    "modes": 0,
+    "nodes": 33,
+    "profiles": 0,
+    "seed_skills": 0,
+    "settings": 13,
+    "workpools": 0
+  },
+  "domains": [
+    "news"
+  ],
+  "engines": [],
+  "include_settings": true,
+  "modes": [],
+  "nodes": [
+    {
+      "allowed_surfaces": [],
+      "class_path": "news",
+      "data": {
+        "color": "#0ea5e9",
+        "icon": "\ud83d\udcf0"
+      },
+      "description": "FlockV News Digest: multi-source synthesized news story briefs, ingested RSS/Atom articles, pgvector topic search, and cross-domain policy links (introspect 'news' for news.dashboard.* schemas).",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "domain",
+      "node_id": "dom_news",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "$INSTANCE",
+      "tier": "system",
+      "title": "FlockV News Digest"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.analyze",
+      "data": {
+        "tag": "analyze",
+        "tags": [
+          "component",
+          "news"
+        ]
+      },
+      "description": "Locked T1 workflows that cluster coverage via pgvector and synthesize neutral multi-source briefs via structured AI decoding.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "class",
+      "node_id": "cls_news_analyze",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "News Clustering & Synthesis"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.api",
+      "data": {
+        "tag": "api",
+        "tags": [
+          "component",
+          "news"
+        ]
+      },
+      "description": "Locked outbound allow-listed RSS/Atom publisher HTTP endpoints.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "class",
+      "node_id": "cls_news_api",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "News Outbound RSS Endpoints"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.dashboard",
+      "data": {
+        "tag": "dashboard",
+        "tags": [
+          "component",
+          "news"
+        ]
+      },
+      "description": "Guest-accessible AI-invokable workflows powering the public WAN reader and room agents.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "class",
+      "node_id": "cls_news_dashboard",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "News Public & Agent Reader Tools"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.digest",
+      "data": {
+        "tag": "digest",
+        "tags": [
+          "component",
+          "news"
+        ]
+      },
+      "description": "Locked T1 workflows that publish factual news briefs onto the news:feed:digest EKV pub/sub bus.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "class",
+      "node_id": "cls_news_digest",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "News Digest Publisher"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.feed",
+      "data": {
+        "tag": "feed",
+        "tags": [
+          "component",
+          "news"
+        ]
+      },
+      "description": "Discoverable EKV pub/sub streams published under news:feed:*.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "class",
+      "node_id": "cls_news_feed",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "News Domain Feeds"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.ingest",
+      "data": {
+        "tag": "ingest",
+        "tags": [
+          "component",
+          "news"
+        ]
+      },
+      "description": "Locked T1 workflows that fetch and parse RSS 2.0, RDF, and Atom feeds into news.article records.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "class",
+      "node_id": "cls_news_ingest",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "News Ingestion Workflows"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.pipeline",
+      "data": {
+        "tag": "pipeline",
+        "tags": [
+          "component",
+          "news"
+        ]
+      },
+      "description": "Cron-driven end-to-end news ingestion, synthesis, and optional digest pipeline.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "class",
+      "node_id": "cls_news_pipeline",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "News Scheduled Pipeline"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.reports",
+      "data": {
+        "auto_created": true,
+        "segment": "reports"
+      },
+      "description": "Hierarchical class node news.reports",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "class",
+      "node_id": "cls_news_reports",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "Reports"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.feed.digest",
+      "data": {
+        "default_associated_skills": [],
+        "event_type": "FEED_EVENT",
+        "feed_channel": "news:feed:digest",
+        "filter_fields": [
+          "min_importance",
+          "categories"
+        ],
+        "filter_options": {
+          "categories": [
+            "world",
+            "us_policy",
+            "economy",
+            "technology",
+            "science",
+            "health",
+            "environment",
+            "society"
+          ]
+        },
+        "node_role": "domain_feed",
+        "payload_schema_version": 1,
+        "source_domain": "news"
+      },
+      "description": "Multi-source factual news briefs with optional importance & category filters.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "class",
+      "node_id": "cls_news_feed_digest",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.feed",
+      "tier": "system",
+      "title": "FlockV News Digest"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.portal",
+      "data": {
+        "allowed_class_paths": [
+          "news.dashboard.*"
+        ],
+        "color": "#0ea5e9",
+        "container": "wan_news",
+        "container_suffix": "wan_news",
+        "enable_oidc_auth": false,
+        "extends": "http.wan",
+        "icon": "\ud83d\udcf0",
+        "port": 8096,
+        "public_host": "",
+        "site_slug": "news",
+        "slug": "news",
+        "tls": {
+          "enabled": false
+        },
+        "tls_port": 8496,
+        "www_path": "packs/news/www"
+      },
+      "description": "Air-gapped WAN static reader and public read-only RPC worker for the news domain.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "worker",
+      "node_id": "wrk_news_portal",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "FlockV News Digest Reader"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.article",
+      "data": {
+        "embed_fields": [
+          "title",
+          "summary",
+          "source_name"
+        ],
+        "external_key_pattern": "^article:[a-f0-9]{24}$"
+      },
+      "description": "Normalized raw RSS/RDF/Atom feed item deduplicated by SHA-256 canonical URL hash.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "article_id": {
+            "description": "24-char SHA-256 hex digest of canonical URL.",
+            "type": "string"
+          },
+          "category_hint": {
+            "description": "Starter category hint declared by feed configuration.",
+            "type": "string"
+          },
+          "clustered": {
+            "description": "Whether this article has been incorporated into a news.story.",
+            "type": "boolean"
+          },
+          "fetched_at": {
+            "description": "UTC ISO-8601 ingestion timestamp.",
+            "type": "string"
+          },
+          "published_at": {
+            "description": "Optional UTC ISO-8601 publication timestamp (empty if feed omitted pubDate).",
+            "type": "string"
+          },
+          "source_id": {
+            "description": "Feed identifier from news.feeds.",
+            "type": "string"
+          },
+          "source_name": {
+            "description": "Human-readable publisher name.",
+            "type": "string"
+          },
+          "story_external_key": {
+            "description": "Optional external_key of the covering news.story once clustered.",
+            "type": "string"
+          },
+          "summary": {
+            "description": "Optional stripped plain-text feed summary/excerpt.",
+            "type": "string"
+          },
+          "title": {
+            "description": "Cleaned plain-text article headline.",
+            "type": "string"
+          },
+          "url": {
+            "description": "Canonical article URL with tracking parameters removed.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "article_id",
+          "source_id",
+          "source_name",
+          "category_hint",
+          "title",
+          "url",
+          "fetched_at",
+          "clustered"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "entity",
+      "node_id": "ent_news_article",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "Raw RSS/Atom News Article"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.story",
+      "data": {
+        "allowed_categories": [
+          "world",
+          "us_policy",
+          "economy",
+          "technology",
+          "science",
+          "health",
+          "environment",
+          "society"
+        ],
+        "embed_fields": [
+          "neutral_headline",
+          "factual_summary",
+          "category"
+        ],
+        "external_key_pattern": "^story:[a-f0-9]{20}$"
+      },
+      "description": "Neutral, multi-source factual brief synthesized by guided AI decoding with clickbait and emotional framing stripped.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "category": {
+            "description": "Canonical news topic category.",
+            "enum": [
+              "world",
+              "us_policy",
+              "economy",
+              "technology",
+              "science",
+              "health",
+              "environment",
+              "society"
+            ],
+            "type": "string"
+          },
+          "digest_dispatched": {
+            "description": "Whether published to news:feed:digest.",
+            "type": "boolean"
+          },
+          "dispatched_at": {
+            "description": "Optional UTC timestamp of feed digest publish.",
+            "type": "string"
+          },
+          "factual_summary": {
+            "description": "Concise, matter-of-fact multi-source summary.",
+            "type": "string"
+          },
+          "importance_score": {
+            "description": "Civic/scientific/economic importance score (0..100).",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "key_facts": {
+            "description": "Concise bulleted verifiable facts across sources.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "model_used": {
+            "description": "LLM identifier that synthesized this brief.",
+            "type": "string"
+          },
+          "neutral_headline": {
+            "description": "Calm, descriptive non-sensational headline.",
+            "type": "string"
+          },
+          "related_policy_keys": {
+            "description": "Optional linked legislation.bill / legislation.rule external keys.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "sensationalism_index": {
+            "description": "Estimated hype/clickbait level present in raw source headlines (0..100).",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "sensationalism_stripped": {
+            "description": "Optional neutral note describing loaded framing or clickbait removed (empty when wire releases have zero hype).",
+            "type": "string"
+          },
+          "source_count": {
+            "description": "Distinct covered article count supporting this story.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "sources": {
+            "description": "Original source articles ({source_name, raw_headline, url, published_at}).",
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "story_id": {
+            "description": "20-char SHA-256 cluster identifier.",
+            "type": "string"
+          },
+          "token_usage": {
+            "description": "Token accounting returned by inference.",
+            "type": "object"
+          },
+          "what_is_confirmed": {
+            "description": "Claims directly verified or officially reported.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "what_is_uncertain": {
+            "description": "Optional unresolved questions, unverified claims, or developing details.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "story_id",
+          "neutral_headline",
+          "factual_summary",
+          "key_facts",
+          "what_is_confirmed",
+          "category",
+          "importance_score",
+          "sensationalism_index",
+          "source_count",
+          "sources",
+          "model_used",
+          "token_usage",
+          "digest_dispatched"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "entity",
+      "node_id": "ent_news_story",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "Neutral Multi-Source News Story"
+    },
+    {
+      "allowed_surfaces": [
+        "uds",
+        "http",
+        "edge"
+      ],
+      "class_path": "news.analyze.cluster_one",
+      "data": {
+        "ai_invokable": false,
+        "category": "analyze",
+        "cron_expression": "",
+        "default_role": "admin",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "query",
+            "depends_on": [],
+            "id": "validate_inputs",
+            "params": {
+              "params": [
+                "{{ (run.principal.principal_id | string) if (run.principal.principal_id is defined and run.principal.principal_id is string) else '' }}",
+                "{{ ((run.principal.role_id if (run.principal.role_id is defined and run.principal.role_id is not none and (run.principal.role_id | string | trim) != '') else (run.principal.role if (run.principal.role is defined and run.principal.role is not none) else '')) | string | trim) }}",
+                "{{ (run.context.seed_external_key | string) if (run.context.seed_external_key is defined and run.context.seed_external_key is string) else '' }}",
+                "{{ (run.context.model_profile | string) if (run.context.model_profile is defined and run.context.model_profile is string) else '' }}",
+                "{{ (run.context.cluster_min_similarity | string | trim) if (run.context.cluster_min_similarity is defined and run.context.cluster_min_similarity is not none and run.context.cluster_min_similarity is not boolean and (run.context.cluster_min_similarity is number or run.context.cluster_min_similarity is string)) else '' }}",
+                "{{ (run.context.cluster_window_hours | string | trim) if (run.context.cluster_window_hours is defined and run.context.cluster_window_hours is not none and run.context.cluster_window_hours is not boolean and (run.context.cluster_window_hours is number or run.context.cluster_window_hours is string)) else '' }}",
+                "{{ (run.context.policy_link_min_similarity | string | trim) if (run.context.policy_link_min_similarity is defined and run.context.policy_link_min_similarity is not none and run.context.policy_link_min_similarity is not boolean and (run.context.policy_link_min_similarity is number or run.context.policy_link_min_similarity is string)) else '' }}",
+                "{{ (run.context.story_merge_min_similarity | string | trim) if (run.context.story_merge_min_similarity is defined and run.context.story_merge_min_similarity is not none and run.context.story_merge_min_similarity is not boolean and (run.context.story_merge_min_similarity is number or run.context.story_merge_min_similarity is string)) else '' }}"
+              ],
+              "query": "WITH inp AS MATERIALIZED (\n    SELECT\n        btrim($1::text) AS caller_pid,\n        lower(btrim($2::text)) AS caller_role,\n        btrim($3::text) AS seed_external_key,\n        btrim($4::text) AS model_profile,\n        btrim($5::text) AS raw_cluster_sim,\n        btrim($6::text) AS raw_win_hours,\n        btrim($7::text) AS raw_policy_sim,\n        btrim($8::text) AS raw_merge_sim,\n        btrim(COALESCE(public.fn_resolve_setting('news.cluster_max_articles')->>'value', '')) AS raw_cluster_max\n),\nwp_prof AS (\n    SELECT\n        w.class_path AS prof_cp,\n        COALESCE(NULLIF(btrim(w.data->>'pool_id'), ''), w.node_id) AS resolved_id,\n        NULLIF(btrim(cp.data->>'max_model_len'), '') AS max_model_len_txt,\n        COALESCE(NULLIF(btrim(cp.data->>'max_tokens'), ''), NULLIF(btrim(cp.data->'sampling_params'->>'max_tokens'), '')) AS max_tokens_txt,\n        COALESCE(NULLIF(btrim(cp.data->>'model_name'), ''), cp.class_path) AS prof_model_name,\n        btrim(COALESCE(cp.data->>'model_name', '')) AS target_model_name,\n        1 AS rank_ord,\n        m.ord AS member_ord\n    FROM inp i\n    JOIN public.catalog_nodes w\n      ON w.kind = 'workpool'\n     AND w.enabled = true\n     AND COALESCE(i.model_profile, '') <> ''\n     AND (\n         w.class_path = i.model_profile\n         OR w.node_id = i.model_profile\n         OR w.data->>'pool_id' = i.model_profile\n         OR w.class_path = 'cognition.workpool.' || i.model_profile\n     )\n    CROSS JOIN LATERAL jsonb_array_elements_text(\n        CASE WHEN jsonb_typeof(w.data->'members') = 'array' THEN w.data->'members' ELSE '[]'::jsonb END\n    ) WITH ORDINALITY AS m(member_ref, ord)\n    JOIN public.v_cognitive_profiles_resolved cp ON cp.enabled = true\n     AND (\n         cp.node_id = m.member_ref\n         OR cp.class_path = m.member_ref\n         OR cp.class_path = 'cognition.profile.' || m.member_ref\n     )\n    ORDER BY (w.data->>'pool_id' = i.model_profile OR w.class_path = i.model_profile) DESC, m.ord ASC\n    LIMIT 1\n),\ndirect_prof AS (\n    SELECT\n        cp.class_path AS prof_cp,\n        cp.node_id AS resolved_id,\n        NULLIF(btrim(cp.data->>'max_model_len'), '') AS max_model_len_txt,\n        COALESCE(NULLIF(btrim(cp.data->>'max_tokens'), ''), NULLIF(btrim(cp.data->'sampling_params'->>'max_tokens'), '')) AS max_tokens_txt,\n        COALESCE(NULLIF(btrim(cp.data->>'model_name'), ''), cp.class_path) AS prof_model_name,\n        btrim(COALESCE(cp.data->>'model_name', '')) AS target_model_name,\n        2 AS rank_ord,\n        0 AS member_ord\n    FROM inp i\n    JOIN public.v_cognitive_profiles_resolved cp ON cp.enabled = true\n     AND COALESCE(i.model_profile, '') <> ''\n     AND (\n         cp.node_id = i.model_profile\n         OR cp.class_path = i.model_profile\n         OR cp.class_path = 'cognition.profile.' || i.model_profile\n     )\n    LIMIT 1\n),\npicked AS (\n    SELECT\n        prof_cp,\n        CASE WHEN COALESCE(max_model_len_txt, '') <> '' AND pg_input_is_valid(max_model_len_txt, 'integer') THEN max_model_len_txt::int ELSE -1 END AS prof_max_model_len,\n        CASE WHEN COALESCE(max_tokens_txt, '') <> '' AND pg_input_is_valid(max_tokens_txt, 'integer') THEN max_tokens_txt::int ELSE -1 END AS prof_max_tokens\n    FROM (SELECT * FROM wp_prof UNION ALL SELECT * FROM direct_prof) u\n    ORDER BY rank_ord ASC, member_ord ASC\n    LIMIT 1\n),\nembed_prof AS (\n    SELECT\n        COALESCE(\n            MAX(\n                GREATEST(\n                    400,\n                    LEAST(8000, (CASE WHEN pg_input_is_valid(btrim(cp.data->>'max_model_len'), 'integer') THEN (btrim(cp.data->>'max_model_len'))::int ELSE 512 END) * 2 - 200)\n                )\n            ),\n            1200\n        )::int AS embed_char_budget\n    FROM public.v_cognitive_profiles_resolved cp WHERE cp.enabled = true\n      AND cp.data->>'task' IN ('embedding', 'embed')\n),\nparsed AS MATERIALIZED (\n    SELECT\n        i.*,\n        (i.caller_role = 'admin' OR i.caller_pid = 'system') AS is_auth,\n        (i.raw_cluster_sim <> '' AND pg_input_is_valid(i.raw_cluster_sim, 'double precision')) AS csim_num,\n        CASE WHEN i.raw_cluster_sim <> '' AND pg_input_is_valid(i.raw_cluster_sim, 'double precision') THEN i.raw_cluster_sim::double precision ELSE -1.0 END AS cluster_sim,\n        (i.raw_win_hours <> '' AND pg_input_is_valid(i.raw_win_hours, 'integer')) AS win_num,\n        CASE WHEN i.raw_win_hours <> '' AND pg_input_is_valid(i.raw_win_hours, 'integer') THEN i.raw_win_hours::int ELSE -1 END AS win_hours,\n        (i.raw_policy_sim <> '' AND pg_input_is_valid(i.raw_policy_sim, 'double precision')) AS psim_num,\n        CASE WHEN i.raw_policy_sim <> '' AND pg_input_is_valid(i.raw_policy_sim, 'double precision') THEN i.raw_policy_sim::double precision ELSE -1.0 END AS policy_sim,\n        (i.raw_merge_sim <> '' AND pg_input_is_valid(i.raw_merge_sim, 'double precision')) AS msim_num,\n        CASE WHEN i.raw_merge_sim <> '' AND pg_input_is_valid(i.raw_merge_sim, 'double precision') THEN i.raw_merge_sim::double precision ELSE -1.0 END AS merge_sim,\n        (i.raw_cluster_max <> '' AND pg_input_is_valid(i.raw_cluster_max, 'integer')) AS cmax_num,\n        CASE WHEN i.raw_cluster_max <> '' AND pg_input_is_valid(i.raw_cluster_max, 'integer') THEN i.raw_cluster_max::int ELSE -1 END AS cluster_max_articles,\n        (p.prof_cp IS NOT NULL AND p.prof_max_model_len >= 512 AND p.prof_max_tokens >= 1 AND p.prof_max_model_len > p.prof_max_tokens) AS prof_valid,\n        LEAST(160000, GREATEST(4000, (GREATEST(512, COALESCE(p.prof_max_model_len, 512)) - GREATEST(1, COALESCE(p.prof_max_tokens, 1)) - 2048) * 2))::int AS cluster_prompt_char_budget,\n        ep.embed_char_budget\n    FROM inp i\n    CROSS JOIN embed_prof ep\n    LEFT JOIN picked p ON true\n),\nstory_cfg AS (\n    SELECT data->'allowed_categories' AS allowed_categories\n    FROM public.catalog_nodes\n    WHERE kind = 'entity' AND class_path = 'news.story' AND enabled = true\n    LIMIT 1\n)\nSELECT\n    CASE\n        WHEN NOT p.is_auth THEN 1003\n        WHEN p.seed_external_key = '' OR p.model_profile = '' OR NOT p.csim_num OR p.cluster_sim < 0.3 OR p.cluster_sim > 0.99\n             OR NOT p.win_num OR p.win_hours < 6 OR p.win_hours > 168\n             OR NOT p.psim_num OR p.policy_sim < 0.5 OR p.policy_sim > 0.99\n             OR NOT p.msim_num OR p.merge_sim < 0.5 OR p.merge_sim > 0.99\n             OR NOT p.cmax_num OR p.cluster_max_articles < 2 OR p.cluster_max_articles > 48\n             OR NOT p.prof_valid\n             OR sc.allowed_categories IS NULL THEN 1004\n        ELSE 0\n    END AS error_code,\n    CASE\n        WHEN NOT p.is_auth THEN '[1003] Forbidden: only admin or system may invoke news.analyze.cluster_one.'\n        WHEN p.seed_external_key = '' THEN '[1004] Missing required seed_external_key.'\n        WHEN p.model_profile = '' THEN '[1004] Missing required model_profile (zero-default policy).'\n        WHEN NOT p.csim_num OR p.cluster_sim < 0.3 OR p.cluster_sim > 0.99 THEN '[1004] Missing or invalid cluster_min_similarity (0.3..0.99).'\n        WHEN NOT p.win_num OR p.win_hours < 6 OR p.win_hours > 168 THEN '[1004] Missing or invalid cluster_window_hours (6..168).'\n        WHEN NOT p.psim_num OR p.policy_sim < 0.5 OR p.policy_sim > 0.99 THEN '[1004] Missing or invalid policy_link_min_similarity (0.5..0.99).'\n        WHEN NOT p.msim_num OR p.merge_sim < 0.5 OR p.merge_sim > 0.99 THEN '[1004] Missing or invalid story_merge_min_similarity (0.5..0.99).'\n        WHEN NOT p.cmax_num OR p.cluster_max_articles < 2 OR p.cluster_max_articles > 48 THEN '[1004] Missing or invalid news.cluster_max_articles setting (2..48).'\n        WHEN NOT p.prof_valid THEN '[1004] Cognitive profile ''' || p.model_profile || ''' not found, disabled, or missing max_model_len/max_tokens.'\n        WHEN sc.allowed_categories IS NULL THEN '[1004] Missing news.story allowed_categories contract.'\n        ELSE ''\n    END AS error_msg,\n    p.seed_external_key,\n    p.model_profile,\n    p.cluster_sim AS cluster_min_similarity,\n    p.win_hours AS cluster_window_hours,\n    p.policy_sim AS policy_link_min_similarity,\n    p.merge_sim AS story_merge_min_similarity,\n    p.cluster_max_articles,\n    LEAST(64, GREATEST(24, p.cluster_max_articles * 2))::int AS search_limit,\n    p.cluster_prompt_char_budget,\n    p.embed_char_budget,\n    COALESCE(sc.allowed_categories, '[]'::jsonb) AS allowed_categories,\n    to_char((NOW() - (GREATEST(1, p.win_hours) * INTERVAL '1 hour')) AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') AS window_from_iso\nFROM parsed p\nLEFT JOIN story_cfg sc ON true;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) > 0 and steps.validate_inputs.output[0].error_code == 1003 }}",
+                "target": "fail_forbidden"
+              },
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) == 0 or steps.validate_inputs.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "fetch_seed",
+            "depends_on": [
+              "validate_inputs"
+            ],
+            "flow": "break",
+            "id": "route_valid",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_valid"
+            ],
+            "error_code": 1003,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if ((steps.validate_inputs.output | length) > 0) else '[1003] Forbidden.' }}",
+            "id": "fail_forbidden",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "route_valid"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if ((steps.validate_inputs.output | length) > 0) else '[1004] Invalid parameters.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "context": {
+              "class_path": "news.article",
+              "external_key": "{{ steps.validate_inputs.output[0].seed_external_key }}"
+            },
+            "depends_on": [
+              "route_valid"
+            ],
+            "id": "fetch_seed",
+            "tag_or_id": "system.data.get",
+            "type": "workflow_call"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ steps.fetch_seed.output is not defined or steps.fetch_seed.output.result is not defined or steps.fetch_seed.output.result.found != true }}",
+                "target": "format_not_found"
+              },
+              {
+                "expression": "{{ steps.fetch_seed.output.result.record.data.clustered is defined and steps.fetch_seed.output.result.record.data.clustered == true }}",
+                "target": "format_already_clustered"
+              }
+            ],
+            "default": "search_cluster",
+            "depends_on": [
+              "fetch_seed"
+            ],
+            "flow": "break",
+            "id": "route_seed",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_seed"
+            ],
+            "id": "format_not_found",
+            "mapping": {
+              "seed_external_key": "{{ steps.validate_inputs.output[0].seed_external_key }}",
+              "status": "not_found"
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "route_seed"
+            ],
+            "id": "format_already_clustered",
+            "mapping": {
+              "seed_external_key": "{{ steps.validate_inputs.output[0].seed_external_key }}",
+              "status": "already_clustered",
+              "story_external_key": "{{ steps.fetch_seed.output.result.record.data.story_external_key if (steps.fetch_seed.output.result.record.data.story_external_key is defined) else '' }}"
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "context": {
+              "class_path": "news.article",
+              "limit": "{{ steps.validate_inputs.output[0].search_limit | int }}",
+              "min_similarity": "{{ steps.validate_inputs.output[0].cluster_min_similarity }}",
+              "observed_at_from": "{{ steps.validate_inputs.output[0].window_from_iso }}",
+              "query_text": "{{ (steps.fetch_seed.output.result.record.data.title ~ (' \u2014 ' ~ steps.fetch_seed.output.result.record.data.summary if (steps.fetch_seed.output.result.record.data.summary is defined and steps.fetch_seed.output.result.record.data.summary) else ''))[:(steps.validate_inputs.output[0].embed_char_budget | int)] }}",
+              "where_json": {
+                "clustered": false
+              }
+            },
+            "depends_on": [
+              "route_seed"
+            ],
+            "id": "search_cluster",
+            "tag_or_id": "system.data.search",
+            "type": "workflow_call"
+          },
+          {
+            "context": {
+              "class_path": "news.story",
+              "limit": 3,
+              "min_similarity": "{{ steps.validate_inputs.output[0].story_merge_min_similarity }}",
+              "observed_at_from": "{{ steps.validate_inputs.output[0].window_from_iso }}",
+              "query_text": "{{ (steps.fetch_seed.output.result.record.data.title ~ (' \u2014 ' ~ steps.fetch_seed.output.result.record.data.summary if (steps.fetch_seed.output.result.record.data.summary is defined and steps.fetch_seed.output.result.record.data.summary) else ''))[:800] }}"
+            },
+            "depends_on": [
+              "route_seed"
+            ],
+            "id": "search_existing_story",
+            "tag_or_id": "system.data.search",
+            "type": "workflow_call"
+          },
+          {
+            "action": "query",
+            "depends_on": [
+              "search_existing_story"
+            ],
+            "id": "fetch_existing_story_articles",
+            "params": {
+              "params": [
+                "{%- set raw_hits = steps.search_existing_story.output.result.results if (steps.search_existing_story is defined and steps.search_existing_story.output is defined and steps.search_existing_story.output.result is defined and steps.search_existing_story.output.result.results is defined) else (steps.search_existing_story.output.results if (steps.search_existing_story is defined and steps.search_existing_story.output is defined and steps.search_existing_story.output.results is defined) else []) -%}{{ (raw_hits[0].record_id | string | trim) if ((raw_hits | length) > 0 and raw_hits[0] is mapping and raw_hits[0].record_id is defined and raw_hits[0].record_id) else '' }}"
+              ],
+              "query": "SELECT\n    a.record_id,\n    a.external_key,\n    a.data,\n    a.tags,\n    to_char(a.observed_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') AS observed_at\nFROM public.data_edges e\nJOIN public.data_records a ON a.record_id = e.target_record_id\nWHERE btrim($1::text) <> ''\n  AND e.source_record_id = btrim($1::text)\n  AND e.relation_type = 'covers'\n  AND a.class_path = 'news.article'\nORDER BY a.observed_at DESC NULLS LAST, a.created_at DESC\nLIMIT 20;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "search_cluster",
+              "search_existing_story",
+              "fetch_existing_story_articles"
+            ],
+            "id": "prepare_cluster",
+            "mapping": "{%- set seed = steps.fetch_seed.output.result.record -%}{%- set raw_matches = steps.search_cluster.output.result.results if (steps.search_cluster is defined and steps.search_cluster.output is defined and steps.search_cluster.output.result is defined and steps.search_cluster.output.result.results is defined) else (steps.search_cluster.output.results if (steps.search_cluster is defined and steps.search_cluster.output is defined and steps.search_cluster.output.results is defined) else []) -%}{%- set ns_new = namespace(seen=[seed.external_key], arts=[seed]) -%}{%- for m in raw_matches -%}{%- if m is mapping and m.external_key is defined and (m.external_key not in ns_new.seen) and (ns_new.arts | length) < (steps.validate_inputs.output[0].cluster_max_articles | int) and m.data is defined and m.data is mapping and (m.data.clustered is not defined or m.data.clustered != true) -%}{%- set _ = ns_new.seen.append(m.external_key) -%}{%- set _ = ns_new.arts.append(m) -%}{%- endif -%}{%- endfor -%}{%- set raw_story_hits = steps.search_existing_story.output.result.results if (steps.search_existing_story is defined and steps.search_existing_story.output is defined and steps.search_existing_story.output.result is defined and steps.search_existing_story.output.result.results is defined) else (steps.search_existing_story.output.results if (steps.search_existing_story is defined and steps.search_existing_story.output is defined and steps.search_existing_story.output.results is defined) else []) -%}{%- set matched_story = raw_story_hits[0] if ((raw_story_hits | length) > 0 and raw_story_hits[0] is mapping and raw_story_hits[0].external_key is defined and raw_story_hits[0].external_key) else {} -%}{%- set is_merge = (matched_story | length) > 0 -%}{%- set ms_data = matched_story.data if (is_merge and matched_story.data is defined and matched_story.data is mapping) else {} -%}{%- set ex_ext_key = (matched_story.external_key | string | trim) if is_merge else '' -%}{%- set ex_story_id = (ms_data.story_id | string | trim) if (is_merge and ms_data.story_id is defined and ms_data.story_id) else ((ex_ext_key[6:] if ex_ext_key.startswith('story:') else ex_ext_key) if is_merge else '') -%}{%- set ex_disp = true if (is_merge and ms_data.digest_dispatched is defined and ms_data.digest_dispatched == true) else false -%}{%- set ex_disp_at = (ms_data.dispatched_at | string | trim) if (is_merge and ms_data.dispatched_at is defined and ms_data.dispatched_at is not none) else '' -%}{%- set ex_pol_raw = ms_data.related_policy_keys if (is_merge and ms_data.related_policy_keys is defined and ms_data.related_policy_keys is iterable and ms_data.related_policy_keys is not string) else [] -%}{%- set ex_pol_keys = [] -%}{%- for pk in ex_pol_raw -%}{%- if pk is string and (pk not in ex_pol_keys) -%}{%- set _ = ex_pol_keys.append(pk) -%}{%- endif -%}{%- endfor -%}{%- set merge_sim = matched_story.similarity if (is_merge and matched_story.similarity is defined and matched_story.similarity is number) else 0.0 -%}{%- set ex_art_rows = steps.fetch_existing_story_articles.output if (steps.fetch_existing_story_articles is defined and steps.fetch_existing_story_articles.output is defined and steps.fetch_existing_story_articles.output is sequence and steps.fetch_existing_story_articles.output is not string and steps.fetch_existing_story_articles.output is not mapping) else [] -%}{%- set ns = namespace(all_seen=[], all_arts=[], ids=[], sources=[], prompt_items=[], latest_obs=(seed.observed_at | string if (seed.observed_at is defined and seed.observed_at) else '')) -%}{%- for na in ns_new.arts -%}{%- if na.external_key not in ns.all_seen -%}{%- set _ = ns.all_seen.append(na.external_key) -%}{%- set _ = ns.all_arts.append(na) -%}{%- endif -%}{%- endfor -%}{%- if is_merge -%}{%- for ea in ex_art_rows -%}{%- if ea is mapping and ea.external_key is defined and (ea.external_key not in ns.all_seen) and ea.data is defined and ea.data is mapping -%}{%- set _ = ns.all_seen.append(ea.external_key) -%}{%- set _ = ns.all_arts.append(ea) -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- for a in ns.all_arts -%}{%- set d = a.data -%}{%- set pub = d.published_at if (d.published_at is defined and d.published_at is string) else '' -%}{%- set _ = ns.sources.append({'source_name': d.source_name, 'raw_headline': d.title, 'url': d.url, 'published_at': pub}) -%}{%- if d.article_id is defined and d.article_id -%}{%- set _ = ns.ids.append(d.article_id) -%}{%- endif -%}{%- if a.observed_at is defined and a.observed_at and ((a.observed_at | string) > ns.latest_obs) -%}{%- set ns.latest_obs = (a.observed_at | string) -%}{%- endif -%}{%- endfor -%}{%- if is_merge and matched_story.observed_at is defined and matched_story.observed_at and ((matched_story.observed_at | string) > ns.latest_obs) -%}{%- set ns.latest_obs = (matched_story.observed_at | string) -%}{%- endif -%}{%- for a in ns.all_arts[:(steps.validate_inputs.output[0].cluster_max_articles | int)] -%}{%- set d = a.data -%}{%- set pub = d.published_at if (d.published_at is defined and d.published_at is string) else '' -%}{%- set sum_txt = d.summary if (d.summary is defined and d.summary is string) else '' -%}{%- set _ = ns.prompt_items.append('[' ~ (loop.index | string) ~ '] Source: ' ~ d.source_name ~ ' (pub: ' ~ (pub if pub else 'n/a') ~ ')\\nHeadline: ' ~ d.title ~ '\\nSummary: ' ~ sum_txt) -%}{%- endfor -%}{%- set sorted_ids = ns.ids | sort -%}{{ {'is_merge': is_merge, 'existing_story_external_key': ex_ext_key, 'existing_story_id': ex_story_id, 'existing_digest_dispatched': ex_disp, 'existing_dispatched_at': ex_disp_at, 'existing_related_policy_keys': ex_pol_keys, 'merge_similarity': merge_sim, 'new_articles': ns_new.arts, 'cluster_articles': ns.all_arts, 'source_count': (ns.all_arts | length), 'sources': ns.sources, 'sorted_ids_joined': (sorted_ids | join('|')), 'cluster_prompt_text': ((ns.prompt_items | join('\\n\\n'))[:(steps.validate_inputs.output[0].cluster_prompt_char_budget | int)]), 'latest_observed_at': ns.latest_obs} | tojson }}",
+            "type": "transform"
+          },
+          {
+            "action": "query",
+            "depends_on": [
+              "prepare_cluster"
+            ],
+            "id": "compute_story_id",
+            "params": {
+              "params": [
+                "{{ steps.prepare_cluster.output.sorted_ids_joined }}"
+              ],
+              "query": "SELECT\n    left(encode(sha256(convert_to($1::text, 'UTF8')), 'hex'), 20) AS story_id,\n    'story:' || left(encode(sha256(convert_to($1::text, 'UTF8')), 'hex'), 20) AS story_external_key,\n    to_char(NOW() AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') AS now_iso;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "action": "generate",
+            "depends_on": [
+              "compute_story_id"
+            ],
+            "id": "run_llm_synthesis",
+            "params": {
+              "model_profile": "{{ steps.validate_inputs.output[0].model_profile }}",
+              "prompt": "You are the FlockV News Digest factual news editor. Synthesize the clustered news item(s) below into ONE strict JSON object with zero markdown fences and zero commentary.\n\nEditorial Rules (STRICT):\n1. Strip emotional, alarmist, partisan, or clickbait phrasing into precise, matter-of-fact English.\n2. Ground every statement ONLY in the provided source articles; never invent numbers, motives, quotes, or predictions.\n3. Confirmed vs. Uncertain (STRICT): Put ONLY directly verified, official, or corroborated facts in \"what_is_confirmed\". Any claim qualified by \"suspected\", \"alleged\", \"reportedly\", \"unverified\", \"officials say ... may\", \"cause unknown\", or contested/pending agency rationales MUST go into \"what_is_uncertain\" \u2014 NEVER into \"what_is_confirmed\". Set \"what_is_uncertain\" to [] only when facts are completely settled (e.g., an official central-bank notice or finalized count).\n4. Consistency of \"sensationalism_stripped\" (STRICT): Cite ONLY actual loaded, hyped, or clickbait words/phrases from the raw source headline(s) that were removed from \"neutral_headline\". If the raw source headline was already straightforward, OR if a qualifier (such as \"suspected\") still appears in \"neutral_headline\", output \"\". Never contradict \"neutral_headline\" or invent phrasing not present in the sources.\n\nExplicit Category Boundaries (classify strictly from article content, ignoring publisher nationality):\n- world: International events, foreign conflicts, diplomacy, and non-U.S. domestic politics/news (even when reported by U.S. outlets such as NPR/PBS \u2014 e.g., Lebanon/Israel, Libya, Australia, South Africa).\n- us_policy: U.S. federal or state legislation, U.S. federal agencies, U.S. courts, U.S. elections, U.S. military domestic actions, and White House domestic policy.\n- economy: Macroeconomics, central banks, inflation, employment, trade, markets, energy prices, and major corporate/consumer financial news.\n- technology: Software, AI, cybersecurity, consumer tech, telecom, and major IT/aviation/system outages.\n- science: Peer-reviewed research, space, physics, biology, earth science, and scientific discoveries.\n- health: Public health, medicine, disease, healthcare systems, and medical policy/guidance.\n- environment: Climate negotiations, extreme weather, conservation, pollution, and energy transition.\n- society: Culture, education, civil rights, demographics, media, and community/human-interest stories.\n\nCalibrated importance_score Anchors (integer 0..100):\n- 0..25: Minor local incident, routine update, lifestyle/entertainment/gaming/human-interest.\n- 26..49: Notable regional, corporate, or single-sector development.\n- 50..69: Significant national/international development, major infrastructure/aviation disruption, notable policy or market move.\n- 70..84: Major geopolitical, economic, regulatory, or multi-source breaking story with broad impact.\n- 85..95: Systemic global/national market shifts, landmark AI/tech governance decisions, or multi-branch policy shifts with broad structural consequences.\n- 96..100: Historic constitutional/geopolitical rupture or acute global crisis.\n- Corroboration Calibration: When a major story is corroborated by >= 5 independent outlets, anchor importance_score upward into at least the next higher tier unless purely routine.\n\nRequired JSON Keys:\n- \"neutral_headline\": string (factual, descriptive headline, max ~110 chars, no exclamation marks or clickbait)\n- \"factual_summary\": string (2-4 neutral, concrete sentences covering who/what/when/measurable impact)\n- \"key_facts\": array of 1 to 6 concise factual bullet strings\n- \"what_is_confirmed\": array of 1 to 5 verified/corroborated points (no suspected/unverified claims)\n- \"what_is_uncertain\": array of 0 to 4 open questions or suspected/unverified claims ([] if settled)\n- \"sensationalism_stripped\": string (only actual hype removed relative to neutral_headline, or \"\" if none)\n- \"category\": ONE slug strictly from: {{ steps.validate_inputs.output[0].allowed_categories | join(', ') }}\n- \"importance_score\": integer 0..100 calibrated to the anchors above\n- \"sensationalism_index\": integer 0..100 (0-15 for plain institutional notices)\n\nCluster Articles ({{ steps.prepare_cluster.output.source_count }} source(s)):\n{{ steps.prepare_cluster.output.cluster_prompt_text }}",
+              "sampling_params": {
+                "response_format": {
+                  "json_schema": {
+                    "name": "news_story_brief",
+                    "schema": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "category": {
+                          "enum": "{{ steps.validate_inputs.output[0].allowed_categories }}",
+                          "type": "string"
+                        },
+                        "factual_summary": {
+                          "type": "string"
+                        },
+                        "importance_score": {
+                          "type": "integer"
+                        },
+                        "key_facts": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "maxItems": 6,
+                          "minItems": 1,
+                          "type": "array"
+                        },
+                        "neutral_headline": {
+                          "type": "string"
+                        },
+                        "sensationalism_index": {
+                          "type": "integer"
+                        },
+                        "sensationalism_stripped": {
+                          "type": "string"
+                        },
+                        "what_is_confirmed": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "maxItems": 5,
+                          "minItems": 1,
+                          "type": "array"
+                        },
+                        "what_is_uncertain": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "maxItems": 4,
+                          "minItems": 0,
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "neutral_headline",
+                        "factual_summary",
+                        "key_facts",
+                        "what_is_confirmed",
+                        "what_is_uncertain",
+                        "sensationalism_stripped",
+                        "category",
+                        "importance_score",
+                        "sensationalism_index"
+                      ],
+                      "type": "object"
+                    },
+                    "strict": true
+                  },
+                  "type": "json_schema"
+                }
+              }
+            },
+            "substrate": "inference",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "run_llm_synthesis"
+            ],
+            "id": "parse_and_validate_llm",
+            "mapping": "{%- set raw_text = steps.run_llm_synthesis.output.text if (steps.run_llm_synthesis is defined and steps.run_llm_synthesis.output is defined and steps.run_llm_synthesis.output.text is defined) else '' -%}{%- set parsed = raw_text | from_json -%}{%- set model_used = (steps.run_llm_synthesis.output.model if (steps.run_llm_synthesis is defined and steps.run_llm_synthesis.output is defined and steps.run_llm_synthesis.output.model is defined and steps.run_llm_synthesis.output.model is not none) else '') | string | trim -%}{%- set usage_obj = steps.run_llm_synthesis.output.usage if (steps.run_llm_synthesis is defined and steps.run_llm_synthesis.output is defined and steps.run_llm_synthesis.output.usage is defined and steps.run_llm_synthesis.output.usage is mapping) else {} -%}{%- set allowed_cats = steps.validate_inputs.output[0].allowed_categories -%}{%- set is_map = (parsed is mapping) -%}{%- set hl = (parsed.neutral_headline if (is_map and parsed.neutral_headline is defined and parsed.neutral_headline is not none) else '') | string | trim -%}{%- set fs = (parsed.factual_summary if (is_map and parsed.factual_summary is defined and parsed.factual_summary is not none) else '') | string | trim -%}{%- set kf = parsed.key_facts if (is_map and parsed.key_facts is defined and parsed.key_facts is iterable and parsed.key_facts is not string) else [] -%}{%- set wic = parsed.what_is_confirmed if (is_map and parsed.what_is_confirmed is defined and parsed.what_is_confirmed is iterable and parsed.what_is_confirmed is not string) else [] -%}{%- set wiu = parsed.what_is_uncertain if (is_map and parsed.what_is_uncertain is defined and parsed.what_is_uncertain is iterable and parsed.what_is_uncertain is not string) else [] -%}{%- set sstrip = (parsed.sensationalism_stripped if (is_map and parsed.sensationalism_stripped is defined and parsed.sensationalism_stripped is not none) else '') | string | trim -%}{%- set cat = (parsed.category if (is_map and parsed.category is defined and parsed.category is not none) else '') | string | lower | trim -%}{%- set imp_ok = (is_map and parsed.importance_score is defined and parsed.importance_score is number and parsed.importance_score is not boolean and parsed.importance_score >= 0 and parsed.importance_score <= 100) -%}{%- set sens_ok = (is_map and parsed.sensationalism_index is defined and parsed.sensationalism_index is number and parsed.sensationalism_index is not boolean and parsed.sensationalism_index >= 0 and parsed.sensationalism_index <= 100) -%}{%- set valid = (is_map and hl != '' and fs != '' and (kf | length) >= 1 and (wic | length) >= 1 and (cat in allowed_cats) and imp_ok and sens_ok and model_used != '') -%}{{ {'valid': valid, 'neutral_headline': hl, 'factual_summary': fs, 'key_facts': kf, 'what_is_confirmed': wic, 'what_is_uncertain': wiu, 'sensationalism_stripped': sstrip, 'category': cat, 'importance_score': (parsed.importance_score | int if imp_ok else 0), 'sensationalism_index': (parsed.sensationalism_index | int if sens_ok else 0), 'model_used': model_used, 'token_usage': usage_obj, 'error_detail': ('invalid llm category=' ~ cat if (cat not in allowed_cats) else 'malformed news_story_brief')} | tojson }}",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "parse_and_validate_llm"
+            ],
+            "expression": "{{ steps.parse_and_validate_llm.output.valid == true }}",
+            "id": "guard_llm_valid",
+            "on_false": "fail_malformed_llm",
+            "on_true": "search_related_policy",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_llm_valid"
+            ],
+            "error_code": 1004,
+            "error_message": "[1004] News synthesis LLM returned invalid or off-schema JSON ({{ steps.parse_and_validate_llm.output.error_detail }}).",
+            "id": "fail_malformed_llm",
+            "type": "fail"
+          },
+          {
+            "context": {
+              "domain": "legislation",
+              "limit": 6,
+              "min_similarity": "{{ steps.validate_inputs.output[0].policy_link_min_similarity }}",
+              "query_text": "{{ (steps.parse_and_validate_llm.output.neutral_headline ~ ' \u2014 ' ~ steps.parse_and_validate_llm.output.factual_summary)[:(steps.validate_inputs.output[0].embed_char_budget | int)] }}"
+            },
+            "depends_on": [
+              "guard_llm_valid"
+            ],
+            "id": "search_related_policy",
+            "on_error": "continue",
+            "tag_or_id": "system.data.search",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "search_related_policy"
+            ],
+            "id": "prepare_story_payload",
+            "mapping": "{%- set llm = steps.parse_and_validate_llm.output -%}{%- set cl = steps.prepare_cluster.output -%}{%- set ids = steps.compute_story_id.output[0] -%}{%- set target_story_key = cl.existing_story_external_key if cl.is_merge else ids.story_external_key -%}{%- set target_story_id = cl.existing_story_id if cl.is_merge else ids.story_id -%}{%- set raw_pol = steps.search_related_policy.output.result.results if (steps.search_related_policy is defined and steps.search_related_policy.output is defined and steps.search_related_policy.output.result is defined and steps.search_related_policy.output.result.results is defined) else (steps.search_related_policy.output.results if (steps.search_related_policy is defined and steps.search_related_policy.output is defined and steps.search_related_policy.output.results is defined) else []) -%}{%- set ns_pol = namespace(hits=[], keys=[]) -%}{%- if cl.is_merge and cl.existing_related_policy_keys is defined -%}{%- for epk in cl.existing_related_policy_keys -%}{%- if epk is string and (epk not in ns_pol.keys) -%}{%- set _ = ns_pol.keys.append(epk) -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- for r in raw_pol -%}{%- if r is mapping and r.class_path is defined and (r.class_path in ['legislation.bill', 'legislation.rule']) and r.external_key is defined and (r.external_key not in ns_pol.keys) and (ns_pol.hits | length) < 3 -%}{%- set _ = ns_pol.keys.append(r.external_key) -%}{%- set ptitle = r.data.title if (r.data is defined and r.data is mapping and r.data.title is defined) else r.external_key -%}{%- set _ = ns_pol.hits.append({'record_id': r.record_id, 'external_key': r.external_key, 'class_path': r.class_path, 'similarity': (r.similarity if r.similarity is defined else 0.0), 'title': ptitle}) -%}{%- endif -%}{%- endfor -%}{%- set src_tag = 'multi_source' if cl.source_count >= 2 else 'single_source' -%}{%- set disp_flag = cl.existing_digest_dispatched if cl.is_merge else false -%}{%- set story_data = {'story_id': target_story_id, 'neutral_headline': llm.neutral_headline, 'factual_summary': llm.factual_summary, 'key_facts': llm.key_facts, 'what_is_confirmed': llm.what_is_confirmed, 'what_is_uncertain': llm.what_is_uncertain, 'sensationalism_stripped': llm.sensationalism_stripped, 'category': llm.category, 'importance_score': llm.importance_score, 'sensationalism_index': llm.sensationalism_index, 'source_count': cl.source_count, 'sources': cl.sources, 'model_used': llm.model_used, 'token_usage': llm.token_usage, 'digest_dispatched': disp_flag, 'related_policy_keys': ns_pol.keys} -%}{%- if cl.is_merge and cl.existing_dispatched_at is defined and cl.existing_dispatched_at != '' -%}{%- set _ = story_data.update({'dispatched_at': cl.existing_dispatched_at}) -%}{%- endif -%}{%- set ns_art = namespace(updates=[]) -%}{%- for a in cl.new_articles -%}{%- set d = a.data -%}{%- set next_d = {'article_id': d.article_id, 'source_id': d.source_id, 'source_name': d.source_name, 'category_hint': d.category_hint, 'title': d.title, 'summary': (d.summary if (d.summary is defined and d.summary is string) else ''), 'url': d.url, 'published_at': (d.published_at if (d.published_at is defined and d.published_at is string) else ''), 'fetched_at': d.fetched_at, 'clustered': true, 'story_external_key': target_story_key} -%}{%- set _ = ns_art.updates.append({'record_id': a.record_id, 'external_key': a.external_key, 'observed_at': a.observed_at, 'tags': (a.tags if a.tags is defined else []), 'data': next_d}) -%}{%- endfor -%}{{ {'story_external_key': target_story_key, 'observed_at': cl.latest_observed_at, 'tags': [llm.category, src_tag], 'story_data': story_data, 'article_updates': ns_art.updates, 'related_policy_hits': ns_pol.hits} | tojson }}",
+            "type": "transform"
+          },
+          {
+            "context": {
+              "class_path": "news.story",
+              "data": "{{ steps.prepare_story_payload.output.story_data }}",
+              "external_key": "{{ steps.prepare_story_payload.output.story_external_key }}",
+              "observed_at": "{{ steps.prepare_story_payload.output.observed_at }}",
+              "tags": "{{ steps.prepare_story_payload.output.tags }}"
+            },
+            "depends_on": [
+              "prepare_story_payload"
+            ],
+            "id": "upsert_story",
+            "tag_or_id": "system.data.upsert",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "upsert_story"
+            ],
+            "id": "link_and_mark_articles_loop",
+            "index_var": "idx",
+            "item_var": "art_upd",
+            "items": "{{ steps.prepare_story_payload.output.article_updates }}",
+            "steps": [
+              {
+                "context": {
+                  "action": "upsert",
+                  "metadata": {
+                    "story_external_key": "{{ steps.prepare_story_payload.output.story_external_key }}"
+                  },
+                  "relation_type": "covers",
+                  "source_record_id": "{{ steps.upsert_story.output.result.record.record_id }}",
+                  "target_record_id": "{{ art_upd.record_id }}",
+                  "weight": 1.0
+                },
+                "depends_on": [],
+                "id": "link_covers",
+                "tag_or_id": "system.data.link",
+                "type": "workflow_call"
+              },
+              {
+                "context": {
+                  "class_path": "news.article",
+                  "data": "{{ art_upd.data }}",
+                  "external_key": "{{ art_upd.external_key }}",
+                  "observed_at": "{{ art_upd.observed_at }}",
+                  "tags": "{{ art_upd.tags }}"
+                },
+                "depends_on": [
+                  "link_covers"
+                ],
+                "id": "mark_article_clustered",
+                "tag_or_id": "system.data.upsert",
+                "type": "workflow_call"
+              }
+            ],
+            "type": "loop"
+          },
+          {
+            "depends_on": [
+              "upsert_story"
+            ],
+            "id": "link_related_policy_loop",
+            "index_var": "idx",
+            "item_var": "pol",
+            "items": "{{ steps.prepare_story_payload.output.related_policy_hits }}",
+            "steps": [
+              {
+                "context": {
+                  "action": "upsert",
+                  "metadata": {
+                    "target_class_path": "{{ pol.class_path }}",
+                    "target_external_key": "{{ pol.external_key }}",
+                    "title": "{{ pol.title }}"
+                  },
+                  "relation_type": "related_policy",
+                  "source_record_id": "{{ steps.upsert_story.output.result.record.record_id }}",
+                  "target_record_id": "{{ pol.record_id }}",
+                  "weight": "{{ pol.similarity }}"
+                },
+                "depends_on": [],
+                "id": "link_policy",
+                "on_error": "continue",
+                "tag_or_id": "system.data.link",
+                "type": "workflow_call"
+              }
+            ],
+            "type": "loop"
+          },
+          {
+            "depends_on": [
+              "link_and_mark_articles_loop",
+              "link_related_policy_loop"
+            ],
+            "id": "format_result",
+            "mapping": {
+              "category": "{{ steps.parse_and_validate_llm.output.category }}",
+              "importance_score": "{{ steps.parse_and_validate_llm.output.importance_score }}",
+              "merge_similarity": "{{ steps.prepare_cluster.output.merge_similarity }}",
+              "merged": "{{ steps.prepare_cluster.output.is_merge }}",
+              "neutral_headline": "{{ steps.parse_and_validate_llm.output.neutral_headline }}",
+              "new_articles_count": "{{ steps.prepare_cluster.output.new_articles | length }}",
+              "related_policy_keys": "{{ steps.prepare_story_payload.output.story_data.related_policy_keys }}",
+              "sensationalism_index": "{{ steps.parse_and_validate_llm.output.sensationalism_index }}",
+              "source_count": "{{ steps.prepare_cluster.output.source_count }}",
+              "status": "synthesized",
+              "story_external_key": "{{ steps.prepare_story_payload.output.story_external_key }}",
+              "story_record_id": "{{ steps.upsert_story.output.result.record.record_id }}"
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "cluster_one",
+        "tags": [
+          "component",
+          "news",
+          "analyze",
+          "synthesis"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_news_analyze_cluster_one"
+      },
+      "description": "Clusters unclustered news.article records around a seed via pgvector, synthesizes a neutral news.story via guided AI json_schema decoding, links covers edges, and optionally links cross-domain related_policy edges to legislation.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "cluster_min_similarity": {
+            "maximum": 0.99,
+            "minimum": 0.3,
+            "type": "number"
+          },
+          "cluster_window_hours": {
+            "maximum": 168,
+            "minimum": 6,
+            "type": "integer"
+          },
+          "model_profile": {
+            "type": "string"
+          },
+          "policy_link_min_similarity": {
+            "maximum": 0.99,
+            "minimum": 0.5,
+            "type": "number"
+          },
+          "seed_external_key": {
+            "type": "string"
+          },
+          "story_merge_min_similarity": {
+            "description": "Minimum pgvector cosine similarity against recent news.story records to merge follow-up articles in-place.",
+            "maximum": 0.99,
+            "minimum": 0.5,
+            "type": "number"
+          }
+        },
+        "required": [
+          "seed_external_key",
+          "model_profile",
+          "cluster_min_similarity",
+          "story_merge_min_similarity",
+          "cluster_window_hours",
+          "policy_link_min_similarity"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_news_analyze_cluster_one",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.analyze",
+      "tier": "primitive",
+      "title": "Cluster & Synthesize One News Story"
+    },
+    {
+      "allowed_surfaces": [
+        "uds",
+        "http",
+        "edge"
+      ],
+      "class_path": "news.analyze.synthesize",
+      "data": {
+        "ai_invokable": false,
+        "category": "analyze",
+        "cron_expression": "",
+        "default_role": "admin",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "query",
+            "depends_on": [],
+            "id": "validate_and_select_seeds",
+            "params": {
+              "params": [
+                "{{ (run.principal.principal_id | string) if (run.principal.principal_id is defined and run.principal.principal_id is string) else '' }}",
+                "{{ ((run.principal.role_id if (run.principal.role_id is defined and run.principal.role_id is not none and (run.principal.role_id | string | trim) != '') else (run.principal.role if (run.principal.role is defined and run.principal.role is not none) else '')) | string | trim) }}",
+                "{{ (run.context.model_profile | string) if (run.context.model_profile is defined and run.context.model_profile is string) else '' }}",
+                "{{ (run.context.cluster_min_similarity | string | trim) if (run.context.cluster_min_similarity is defined and run.context.cluster_min_similarity is not none and run.context.cluster_min_similarity is not boolean and (run.context.cluster_min_similarity is number or run.context.cluster_min_similarity is string)) else '' }}",
+                "{{ (run.context.cluster_window_hours | string | trim) if (run.context.cluster_window_hours is defined and run.context.cluster_window_hours is not none and run.context.cluster_window_hours is not boolean and (run.context.cluster_window_hours is number or run.context.cluster_window_hours is string)) else '' }}",
+                "{{ (run.context.max_stories_per_run | string | trim) if (run.context.max_stories_per_run is defined and run.context.max_stories_per_run is not none and run.context.max_stories_per_run is not boolean and (run.context.max_stories_per_run is number or run.context.max_stories_per_run is string)) else '' }}",
+                "{{ (run.context.policy_link_min_similarity | string | trim) if (run.context.policy_link_min_similarity is defined and run.context.policy_link_min_similarity is not none and run.context.policy_link_min_similarity is not boolean and (run.context.policy_link_min_similarity is number or run.context.policy_link_min_similarity is string)) else '' }}",
+                "{{ (run.context.story_merge_min_similarity | string | trim) if (run.context.story_merge_min_similarity is defined and run.context.story_merge_min_similarity is not none and run.context.story_merge_min_similarity is not boolean and (run.context.story_merge_min_similarity is number or run.context.story_merge_min_similarity is string)) else '' }}"
+              ],
+              "query": "WITH inp AS MATERIALIZED (\n    SELECT\n        btrim($1::text) AS caller_pid,\n        lower(btrim($2::text)) AS caller_role,\n        btrim($3::text) AS model_profile,\n        btrim($4::text) AS raw_cluster_sim,\n        btrim($5::text) AS raw_win_hours,\n        btrim($6::text) AS raw_max_stories,\n        btrim($7::text) AS raw_policy_sim,\n        btrim($8::text) AS raw_merge_sim\n),\nparsed AS MATERIALIZED (\n    SELECT\n        i.*,\n        (i.caller_role = 'admin' OR i.caller_pid = 'system') AS is_auth,\n        (i.raw_cluster_sim <> '' AND pg_input_is_valid(i.raw_cluster_sim, 'double precision')) AS csim_num,\n        CASE WHEN i.raw_cluster_sim <> '' AND pg_input_is_valid(i.raw_cluster_sim, 'double precision') THEN i.raw_cluster_sim::double precision ELSE -1.0 END AS cluster_sim,\n        (i.raw_win_hours <> '' AND pg_input_is_valid(i.raw_win_hours, 'integer')) AS win_num,\n        CASE WHEN i.raw_win_hours <> '' AND pg_input_is_valid(i.raw_win_hours, 'integer') THEN i.raw_win_hours::int ELSE -1 END AS win_hours,\n        (i.raw_max_stories <> '' AND pg_input_is_valid(i.raw_max_stories, 'integer')) AS max_num,\n        CASE WHEN i.raw_max_stories <> '' AND pg_input_is_valid(i.raw_max_stories, 'integer') THEN i.raw_max_stories::int ELSE -1 END AS max_stories,\n        (i.raw_policy_sim <> '' AND pg_input_is_valid(i.raw_policy_sim, 'double precision')) AS psim_num,\n        CASE WHEN i.raw_policy_sim <> '' AND pg_input_is_valid(i.raw_policy_sim, 'double precision') THEN i.raw_policy_sim::double precision ELSE -1.0 END AS policy_sim,\n        (i.raw_merge_sim <> '' AND pg_input_is_valid(i.raw_merge_sim, 'double precision')) AS msim_num,\n        CASE WHEN i.raw_merge_sim <> '' AND pg_input_is_valid(i.raw_merge_sim, 'double precision') THEN i.raw_merge_sim::double precision ELSE -1.0 END AS merge_sim\n    FROM inp i\n),\nok AS (\n    SELECT\n        p.*,\n        (\n            p.is_auth\n            AND p.model_profile <> ''\n            AND p.csim_num AND p.cluster_sim BETWEEN 0.3 AND 0.99\n            AND p.msim_num AND p.merge_sim BETWEEN 0.5 AND 0.99\n            AND p.win_num AND p.win_hours BETWEEN 6 AND 168\n            AND p.max_num AND p.max_stories BETWEEN 1 AND 25\n            AND p.psim_num AND p.policy_sim BETWEEN 0.5 AND 0.99\n        ) AS valid\n    FROM parsed p\n),\nranked AS (\n    SELECT\n        r.external_key,\n        r.observed_at,\n        ROW_NUMBER() OVER (PARTITION BY COALESCE(r.data->>'source_id', '') ORDER BY r.observed_at DESC NULLS LAST, r.created_at DESC) AS source_rn\n    FROM public.data_records r\n    CROSS JOIN ok o\n    WHERE o.valid = true\n      AND r.class_path = 'news.article'\n      AND COALESCE((r.data->>'clustered')::boolean, false) = false\n      AND r.observed_at >= NOW() - (GREATEST(1, o.win_hours) * INTERVAL '1 hour')\n),\nselected_seeds AS (\n    SELECT external_key\n    FROM ranked\n    ORDER BY source_rn ASC, observed_at DESC NULLS LAST\n    LIMIT (SELECT GREATEST(0, max_stories) FROM ok LIMIT 1)\n)\nSELECT\n    CASE\n        WHEN NOT o.is_auth THEN 1003\n        WHEN NOT o.valid THEN 1004\n        ELSE 0\n    END AS error_code,\n    CASE\n        WHEN NOT o.is_auth THEN '[1003] Forbidden: only admin or system may invoke news.analyze.synthesize.'\n        WHEN o.model_profile = '' THEN '[1004] Missing required model_profile (zero-default policy).'\n        WHEN NOT o.csim_num OR o.cluster_sim < 0.3 OR o.cluster_sim > 0.99 THEN '[1004] Missing or invalid cluster_min_similarity (0.3..0.99).'\n        WHEN NOT o.msim_num OR o.merge_sim < 0.5 OR o.merge_sim > 0.99 THEN '[1004] Missing or invalid story_merge_min_similarity (0.5..0.99).'\n        WHEN NOT o.win_num OR o.win_hours < 6 OR o.win_hours > 168 THEN '[1004] Missing or invalid cluster_window_hours (6..168).'\n        WHEN NOT o.max_num OR o.max_stories < 1 OR o.max_stories > 25 THEN '[1004] Missing or invalid max_stories_per_run (1..25).'\n        WHEN NOT o.psim_num OR o.policy_sim < 0.5 OR o.policy_sim > 0.99 THEN '[1004] Missing or invalid policy_link_min_similarity (0.5..0.99).'\n        ELSE ''\n    END AS error_msg,\n    o.model_profile,\n    o.cluster_sim AS cluster_min_similarity,\n    o.merge_sim AS story_merge_min_similarity,\n    o.win_hours AS cluster_window_hours,\n    o.max_stories AS max_stories_per_run,\n    o.policy_sim AS policy_link_min_similarity,\n    COALESCE((SELECT jsonb_agg(external_key) FROM selected_seeds), '[]'::jsonb) AS seed_keys\nFROM ok o;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_and_select_seeds.output | length) > 0 and steps.validate_and_select_seeds.output[0].error_code == 1003 }}",
+                "target": "fail_forbidden"
+              },
+              {
+                "expression": "{{ (steps.validate_and_select_seeds.output | length) == 0 or steps.validate_and_select_seeds.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "synthesize_loop",
+            "depends_on": [
+              "validate_and_select_seeds"
+            ],
+            "flow": "break",
+            "id": "route_valid",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_valid"
+            ],
+            "error_code": 1003,
+            "error_message": "{{ steps.validate_and_select_seeds.output[0].error_msg if ((steps.validate_and_select_seeds.output | length) > 0) else '[1003] Forbidden.' }}",
+            "id": "fail_forbidden",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "route_valid"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_and_select_seeds.output[0].error_msg if ((steps.validate_and_select_seeds.output | length) > 0) else '[1004] Invalid synthesize parameters.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "route_valid"
+            ],
+            "id": "synthesize_loop",
+            "index_var": "idx",
+            "item_var": "seed_key",
+            "items": "{{ steps.validate_and_select_seeds.output[0].seed_keys }}",
+            "steps": [
+              {
+                "context": {
+                  "cluster_min_similarity": "{{ steps.validate_and_select_seeds.output[0].cluster_min_similarity }}",
+                  "cluster_window_hours": "{{ steps.validate_and_select_seeds.output[0].cluster_window_hours }}",
+                  "model_profile": "{{ steps.validate_and_select_seeds.output[0].model_profile }}",
+                  "policy_link_min_similarity": "{{ steps.validate_and_select_seeds.output[0].policy_link_min_similarity }}",
+                  "seed_external_key": "{{ seed_key }}",
+                  "story_merge_min_similarity": "{{ steps.validate_and_select_seeds.output[0].story_merge_min_similarity }}"
+                },
+                "depends_on": [],
+                "id": "call_cluster_one",
+                "on_error": "continue",
+                "tag_or_id": "news.analyze.cluster_one",
+                "type": "workflow_call"
+              }
+            ],
+            "type": "loop"
+          },
+          {
+            "depends_on": [
+              "synthesize_loop"
+            ],
+            "id": "format_result",
+            "mapping": "{%- set seeds = steps.validate_and_select_seeds.output[0].seed_keys -%}{%- set loop_res = steps.synthesize_loop.output if (steps.synthesize_loop is defined and steps.synthesize_loop.output is iterable and steps.synthesize_loop.output is not string) else [] -%}{%- set ns = namespace(synth=0, merged=0, already=0, failed=0, stories=[]) -%}{%- for it in loop_res -%}{%- set r = it.call_cluster_one.result if (it.call_cluster_one is defined and it.call_cluster_one.result is defined) else (it.call_cluster_one if it.call_cluster_one is defined else {}) -%}{%- if r is mapping and r.status is defined and r.status == 'synthesized' -%}{%- set ns.synth = ns.synth + 1 -%}{%- if r.merged is defined and r.merged == true -%}{%- set ns.merged = ns.merged + 1 -%}{%- endif -%}{%- set _ = ns.stories.append(r) -%}{%- elif r is mapping and r.status is defined and r.status == 'already_clustered' -%}{%- set ns.already = ns.already + 1 -%}{%- else -%}{%- set ns.failed = ns.failed + 1 -%}{%- endif -%}{%- endfor -%}{{ {'status': 'ok', 'seeds_selected': (seeds | length), 'synthesized_count': ns.synth, 'merged_count': ns.merged, 'already_clustered_count': ns.already, 'failed_count': ns.failed, 'stories': ns.stories} | tojson }}",
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "synthesize",
+        "tags": [
+          "component",
+          "news",
+          "analyze",
+          "synthesis"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_news_analyze_synthesize"
+      },
+      "description": "Selects diverse unclustered news.article seeds within cluster_window_hours and synthesizes up to max_stories_per_run neutral news.story briefs via news.analyze.cluster_one.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "cluster_min_similarity": {
+            "maximum": 0.99,
+            "minimum": 0.3,
+            "type": "number"
+          },
+          "cluster_window_hours": {
+            "maximum": 168,
+            "minimum": 6,
+            "type": "integer"
+          },
+          "max_stories_per_run": {
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "model_profile": {
+            "type": "string"
+          },
+          "policy_link_min_similarity": {
+            "maximum": 0.99,
+            "minimum": 0.5,
+            "type": "number"
+          },
+          "story_merge_min_similarity": {
+            "description": "Minimum pgvector cosine similarity against recent news.story records to merge follow-up articles in-place.",
+            "maximum": 0.99,
+            "minimum": 0.5,
+            "type": "number"
+          }
+        },
+        "required": [
+          "model_profile",
+          "cluster_min_similarity",
+          "story_merge_min_similarity",
+          "cluster_window_hours",
+          "max_stories_per_run",
+          "policy_link_min_similarity"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_news_analyze_synthesize",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.analyze",
+      "tier": "primitive",
+      "title": "Synthesize Unclustered News Stories"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.api.arstechnica",
+      "data": {
+        "allowed_hosts": [
+          "feeds.arstechnica.com"
+        ],
+        "auth_type": "none",
+        "base_url": "https://feeds.arstechnica.com",
+        "default_headers": {
+          "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+          "User-Agent": "FlockV-NewsDigest/1.0"
+        },
+        "direction": "outbound",
+        "http_method": "GET",
+        "timeout_sec": 15
+      },
+      "description": "Locked outbound read-only RSS/Atom endpoint for https://feeds.arstechnica.com.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "endpoint",
+      "node_id": "ep_news_api_arstechnica",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.api",
+      "tier": "system",
+      "title": "Ars Technica RSS Endpoint"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.api.bbc",
+      "data": {
+        "allowed_hosts": [
+          "feeds.bbci.co.uk"
+        ],
+        "auth_type": "none",
+        "base_url": "https://feeds.bbci.co.uk",
+        "default_headers": {
+          "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+          "User-Agent": "FlockV-NewsDigest/1.0"
+        },
+        "direction": "outbound",
+        "http_method": "GET",
+        "timeout_sec": 15
+      },
+      "description": "Locked outbound read-only RSS/Atom endpoint for https://feeds.bbci.co.uk.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "endpoint",
+      "node_id": "ep_news_api_bbc",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.api",
+      "tier": "system",
+      "title": "BBC News RSS Endpoint"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.api.fedreserve",
+      "data": {
+        "allowed_hosts": [
+          "www.federalreserve.gov"
+        ],
+        "auth_type": "none",
+        "base_url": "https://www.federalreserve.gov",
+        "default_headers": {
+          "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+          "User-Agent": "FlockV-NewsDigest/1.0"
+        },
+        "direction": "outbound",
+        "http_method": "GET",
+        "timeout_sec": 15
+      },
+      "description": "Locked outbound read-only RSS/Atom endpoint for https://www.federalreserve.gov.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "endpoint",
+      "node_id": "ep_news_api_fedreserve",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.api",
+      "tier": "system",
+      "title": "Federal Reserve RSS Endpoint"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.api.guardian",
+      "data": {
+        "allowed_hosts": [
+          "www.theguardian.com"
+        ],
+        "auth_type": "none",
+        "base_url": "https://www.theguardian.com",
+        "default_headers": {
+          "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+          "User-Agent": "FlockV-NewsDigest/1.0"
+        },
+        "direction": "outbound",
+        "http_method": "GET",
+        "timeout_sec": 15
+      },
+      "description": "Locked outbound read-only RSS/Atom endpoint for https://www.theguardian.com.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "endpoint",
+      "node_id": "ep_news_api_guardian",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.api",
+      "tier": "system",
+      "title": "The Guardian RSS Endpoint"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.api.npr",
+      "data": {
+        "allowed_hosts": [
+          "feeds.npr.org"
+        ],
+        "auth_type": "none",
+        "base_url": "https://feeds.npr.org",
+        "default_headers": {
+          "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+          "User-Agent": "FlockV-NewsDigest/1.0"
+        },
+        "direction": "outbound",
+        "http_method": "GET",
+        "timeout_sec": 15
+      },
+      "description": "Locked outbound read-only RSS/Atom endpoint for https://feeds.npr.org.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "endpoint",
+      "node_id": "ep_news_api_npr",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.api",
+      "tier": "system",
+      "title": "NPR RSS Endpoint"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.api.pbs",
+      "data": {
+        "allowed_hosts": [
+          "www.pbs.org"
+        ],
+        "auth_type": "none",
+        "base_url": "https://www.pbs.org",
+        "default_headers": {
+          "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+          "User-Agent": "FlockV-NewsDigest/1.0"
+        },
+        "direction": "outbound",
+        "http_method": "GET",
+        "timeout_sec": 15
+      },
+      "description": "Locked outbound read-only RSS/Atom endpoint for https://www.pbs.org.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "endpoint",
+      "node_id": "ep_news_api_pbs",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.api",
+      "tier": "system",
+      "title": "PBS NewsHour RSS Endpoint"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.api.sciencedaily",
+      "data": {
+        "allowed_hosts": [
+          "www.sciencedaily.com"
+        ],
+        "auth_type": "none",
+        "base_url": "https://www.sciencedaily.com",
+        "default_headers": {
+          "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+          "User-Agent": "FlockV-NewsDigest/1.0"
+        },
+        "direction": "outbound",
+        "http_method": "GET",
+        "timeout_sec": 15
+      },
+      "description": "Locked outbound read-only RSS/Atom endpoint for https://www.sciencedaily.com.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "endpoint",
+      "node_id": "ep_news_api_sciencedaily",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.api",
+      "tier": "system",
+      "title": "ScienceDaily RSS Endpoint"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.api.theverge",
+      "data": {
+        "allowed_hosts": [
+          "www.theverge.com"
+        ],
+        "auth_type": "none",
+        "base_url": "https://www.theverge.com",
+        "default_headers": {
+          "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+          "User-Agent": "FlockV-NewsDigest/1.0"
+        },
+        "direction": "outbound",
+        "http_method": "GET",
+        "timeout_sec": 15
+      },
+      "description": "Locked outbound read-only RSS/Atom endpoint for https://www.theverge.com.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "endpoint",
+      "node_id": "ep_news_api_theverge",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.api",
+      "tier": "system",
+      "title": "The Verge Atom Endpoint"
+    },
+    {
+      "allowed_surfaces": [
+        "uds",
+        "http",
+        "edge"
+      ],
+      "class_path": "news.dashboard.detail",
+      "data": {
+        "ai_invokable": true,
+        "category": "dashboard",
+        "cron_expression": "",
+        "default_role": "guest",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "depends_on": [],
+            "id": "validate_params",
+            "mapping": "{%- set ek = (run.context.external_key if (run.context.external_key is defined and run.context.external_key is not none) else '') | string | trim -%}{%- set rid = (run.context.record_id if (run.context.record_id is defined and run.context.record_id is not none) else '') | string | trim -%}{{ {'is_valid': (ek != '' or rid != ''), 'external_key': ek, 'record_id': rid} | tojson }}",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "validate_params"
+            ],
+            "expression": "{{ steps.validate_params.output.is_valid == true }}",
+            "id": "guard_valid",
+            "on_false": "fail_invalid",
+            "on_true": "fetch_story",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_valid"
+            ],
+            "error_code": 1004,
+            "error_message": "[1004] Provide either 'external_key' or 'record_id'.",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "context": {
+              "class_path": "news.story",
+              "external_key": "{{ steps.validate_params.output.external_key }}",
+              "record_id": "{{ steps.validate_params.output.record_id }}"
+            },
+            "depends_on": [
+              "guard_valid"
+            ],
+            "id": "fetch_story",
+            "tag_or_id": "system.data.get",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "fetch_story"
+            ],
+            "expression": "{{ steps.fetch_story.output is defined and steps.fetch_story.output.result is defined and steps.fetch_story.output.result.found == true and steps.fetch_story.output.result.record.class_path == 'news.story' }}",
+            "id": "guard_found",
+            "on_false": "format_not_found",
+            "on_true": "fetch_links",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_found"
+            ],
+            "id": "format_not_found",
+            "mapping": {
+              "covered_articles": [],
+              "found": false,
+              "related_policies": [],
+              "similar_stories": [],
+              "status": "ok",
+              "story": null
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "context": {
+              "direction": "both",
+              "limit": 30,
+              "record_id": "{{ steps.fetch_story.output.result.record.record_id }}",
+              "relation_type": ""
+            },
+            "depends_on": [
+              "guard_found"
+            ],
+            "id": "fetch_links",
+            "tag_or_id": "system.data.links",
+            "type": "workflow_call"
+          },
+          {
+            "action": "query",
+            "depends_on": [
+              "guard_found"
+            ],
+            "id": "fetch_legislation_base_url",
+            "params": {
+              "params": [],
+              "query": "SELECT public.fn_resolve_worker_public_url('legislation.portal') AS resolved_url;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "context": {
+              "class_path": "news.story",
+              "limit": 4,
+              "query_text": "{{ (steps.fetch_story.output.result.record.data.neutral_headline ~ ' \u2014 ' ~ steps.fetch_story.output.result.record.data.factual_summary)[:600] }}"
+            },
+            "depends_on": [
+              "fetch_links"
+            ],
+            "id": "find_similar",
+            "on_error": "continue",
+            "tag_or_id": "system.data.search",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "fetch_links",
+              "fetch_legislation_base_url",
+              "find_similar"
+            ],
+            "id": "format_result",
+            "mapping": "{%- set rec = steps.fetch_story.output.result.record -%}{%- set edges = steps.fetch_links.output.result.edges if (steps.fetch_links is defined and steps.fetch_links.output is defined and steps.fetch_links.output.result is defined and steps.fetch_links.output.result.edges is defined) else [] -%}{%- set raw_leg = (steps.fetch_legislation_base_url.output[0].resolved_url if (steps.fetch_legislation_base_url is defined and steps.fetch_legislation_base_url.output is defined and (steps.fetch_legislation_base_url.output | length) > 0 and steps.fetch_legislation_base_url.output[0].resolved_url is defined and steps.fetch_legislation_base_url.output[0].resolved_url is not none) else '') | string | trim -%}{%- set leg_base = raw_leg[:-1] if raw_leg.endswith('/') else raw_leg -%}{%- set ns = namespace(articles=[], policies=[], seen_art=[], seen_pol=[]) -%}{%- for e in edges -%}{%- if e.relation_type == 'covers' and e.peer_record is defined and e.peer_record.external_key not in ns.seen_art -%}{%- set pr = e.peer_record -%}{%- set _ = ns.seen_art.append(pr.external_key) -%}{%- set _ = ns.articles.append({'record_id': pr.record_id, 'external_key': pr.external_key, 'observed_at': pr.observed_at, 'data': pr.data}) -%}{%- elif e.relation_type == 'related_policy' and e.peer_record is defined and e.peer_record.external_key not in ns.seen_pol -%}{%- set pr = e.peer_record -%}{%- set _ = ns.seen_pol.append(pr.external_key) -%}{%- set ptitle = pr.data.title if (pr.data is defined and pr.data is mapping and pr.data.title is defined) else pr.external_key -%}{%- set durl = (leg_base ~ '/?key=' ~ (pr.external_key | urlencode)) if leg_base != '' else '' -%}{%- set _ = ns.policies.append({'record_id': pr.record_id, 'class_path': pr.class_path, 'external_key': pr.external_key, 'title': ptitle, 'similarity': (e.weight if (e.weight is defined and e.weight is not none) else 0.0), 'dashboard_url': durl, 'data': pr.data}) -%}{%- endif -%}{%- endfor -%}{%- set pol_sorted = ns.policies | sort(attribute='similarity', reverse=true) -%}{%- set sims_raw = steps.find_similar.output.result.results if (steps.find_similar is defined and steps.find_similar.output is defined and steps.find_similar.output.result is defined and steps.find_similar.output.result.results is defined) else (steps.find_similar.output.results if (steps.find_similar is defined and steps.find_similar.output is defined and steps.find_similar.output.results is defined) else []) -%}{%- set ns_sim = namespace(items=[]) -%}{%- for s in sims_raw -%}{%- if s.external_key is defined and s.external_key != rec.external_key and (ns_sim.items | length) < 3 -%}{%- set _ = ns_sim.items.append({'record_id': s.record_id, 'external_key': s.external_key, 'similarity': (s.similarity if s.similarity is defined else 0.0), 'observed_at': s.observed_at, 'data': s.data}) -%}{%- endif -%}{%- endfor -%}{{ {'status': 'ok', 'found': true, 'story': {'record_id': rec.record_id, 'external_key': rec.external_key, 'observed_at': rec.observed_at, 'tags': (rec.tags if rec.tags is defined else []), 'data': rec.data}, 'covered_articles': ns.articles, 'related_policies': pol_sorted, 'similar_stories': ns_sim.items} | tojson }}",
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "detail",
+        "tags": [
+          "component",
+          "news",
+          "dashboard",
+          "read"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_news_dashboard_detail"
+      },
+      "description": "Fetches one news.story with covered source articles, linked related federal policies (via legislation.portal public URL), and semantically similar stories.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "external_key": {
+            "description": "Story external_key (story:<hash>).",
+            "type": "string"
+          },
+          "record_id": {
+            "description": "Story record_id.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_news_dashboard_detail",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.dashboard",
+      "tier": "primitive",
+      "title": "Get News Story Detail"
+    },
+    {
+      "allowed_surfaces": [
+        "uds",
+        "http",
+        "edge"
+      ],
+      "class_path": "news.dashboard.list",
+      "data": {
+        "ai_invokable": true,
+        "category": "dashboard",
+        "cron_expression": "",
+        "default_role": "guest",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "depends_on": [],
+            "id": "validate_params",
+            "mapping": "{%- set allowed_cats = [\"world\", \"us_policy\", \"economy\", \"technology\", \"science\", \"health\", \"environment\", \"society\"] -%}{%- set has_lim = (run.context.limit is defined and run.context.limit is not none and (run.context.limit | string | trim) != '') -%}{%- set has_off = (run.context.offset is defined and run.context.offset is not none and (run.context.offset | string | trim) != '') -%}{%- set raw_lim = (run.context.limit | string | trim) if has_lim else '' -%}{%- set raw_off = (run.context.offset | string | trim) if has_off else '' -%}{%- set lim_ok = (raw_lim | regex_search('^(\\\\d+)$', 1) != '') -%}{%- set off_ok = (raw_off | regex_search('^(\\\\d+)$', 1) != '') -%}{%- set lim_v = int(raw_lim) if lim_ok else -1 -%}{%- set off_v = int(raw_off) if off_ok else -1 -%}{%- set raw_cat = (run.context.category if (run.context.category is defined and run.context.category is not none) else '') | string | lower | trim -%}{%- set cat_ok = (raw_cat == '' or raw_cat in allowed_cats) -%}{%- set has_imp = (run.context.min_importance is defined and run.context.min_importance is not none and (run.context.min_importance | string | trim) != '') -%}{%- set raw_imp = (run.context.min_importance | string | trim) if has_imp else '' -%}{%- set imp_num = (raw_imp | regex_search('^(\\\\d+)$', 1) != '') -%}{%- set imp_v = int(raw_imp) if imp_num else 0 -%}{%- set imp_ok = (not has_imp) or (imp_num and imp_v >= 0 and imp_v <= 100) -%}{%- set raw_sort = (run.context.sort_by if (run.context.sort_by is defined and run.context.sort_by is not none and (run.context.sort_by | string | trim) != '') else 'observed_at') | string | lower | trim -%}{%- set sort_ok = (raw_sort in ['observed_at', 'importance_score']) -%}{%- set is_valid = (lim_v >= 1 and lim_v <= 50 and off_v >= 0 and cat_ok and imp_ok and sort_ok) -%}{{ {'is_valid': is_valid, 'limit': lim_v, 'offset': off_v, 'category': raw_cat, 'has_min_importance': has_imp, 'min_importance': imp_v, 'sort_by': raw_sort, 'allowed_categories': allowed_cats} | tojson }}",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "validate_params"
+            ],
+            "expression": "{{ steps.validate_params.output.is_valid == true }}",
+            "id": "guard_valid",
+            "on_false": "fail_invalid",
+            "on_true": "query_dashboard",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_valid"
+            ],
+            "error_code": 1004,
+            "error_message": "[1004] Invalid news.dashboard.list params: require explicit limit (1..50), offset (>=0), optional valid category, min_importance (0..100), sort_by (observed_at|importance_score).",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "action": "query",
+            "depends_on": [
+              "guard_valid"
+            ],
+            "id": "query_dashboard",
+            "params": {
+              "params": [
+                "{{ steps.validate_params.output.limit }}",
+                "{{ steps.validate_params.output.offset }}",
+                "{{ steps.validate_params.output.category }}",
+                "{{ steps.validate_params.output.has_min_importance }}",
+                "{{ steps.validate_params.output.min_importance }}",
+                "{{ steps.validate_params.output.sort_by }}"
+              ],
+              "query": "WITH all_stories AS MATERIALIZED (\n    SELECT\n        r.record_id,\n        r.external_key,\n        r.observed_at,\n        r.created_at,\n        r.tags,\n        r.data,\n        lower(btrim(COALESCE(r.data->>'category', ''))) AS cat,\n        CASE\n            WHEN COALESCE(r.data->>'importance_score', '') ~ '^-?[0-9]+$' THEN (r.data->>'importance_score')::int\n            ELSE 0\n        END AS imp,\n        CASE\n            WHEN COALESCE(r.data->>'sensationalism_index', '') ~ '^-?[0-9]+$' THEN (r.data->>'sensationalism_index')::int\n            ELSE 0\n        END AS hype,\n        CASE\n            WHEN COALESCE(r.data->>'source_count', '') ~ '^[0-9]+$' THEN (r.data->>'source_count')::int\n            ELSE 1\n        END AS src_count\n    FROM public.data_records r\n    WHERE r.class_path = 'news.story'\n),\ncat_counts AS (\n    SELECT COALESCE(jsonb_object_agg(cat, cnt ORDER BY cat), '{}'::jsonb) AS category_counts\n    FROM (\n        SELECT cat, COUNT(*)::int AS cnt\n        FROM all_stories\n        WHERE cat <> ''\n        GROUP BY cat\n    ) gc\n),\nart_tot AS (\n    SELECT COUNT(*)::int AS article_count\n    FROM public.data_records\n    WHERE class_path = 'news.article'\n),\nfiltered AS MATERIALIZED (\n    SELECT *\n    FROM all_stories\n    WHERE ($3::text = '' OR cat = $3::text)\n      AND (NOT $4::boolean OR imp >= $5::int)\n),\npaged AS (\n    SELECT\n        f.*,\n        row_number() OVER (\n            ORDER BY\n                CASE WHEN $6::text = 'importance_score' THEN f.imp ELSE NULL::int END DESC NULLS LAST,\n                f.observed_at DESC NULLS LAST,\n                f.created_at DESC,\n                f.record_id DESC\n        ) AS _ord\n    FROM filtered f\n    ORDER BY _ord ASC\n    LIMIT $1::int OFFSET $2::int\n)\nSELECT\n    (SELECT COUNT(*)::int FROM filtered) AS total_count,\n    (SELECT COUNT(*)::int FROM all_stories) AS unfiltered_story_count,\n    (SELECT article_count FROM art_tot) AS article_count,\n    (SELECT category_counts FROM cat_counts) AS category_counts,\n    COALESCE(\n        (\n            SELECT jsonb_agg(\n                jsonb_build_object(\n                    'record_id', p.record_id,\n                    'external_key', p.external_key,\n                    'observed_at', COALESCE(to_jsonb(p.observed_at)#>>'{}', ''),\n                    'tags', COALESCE(to_jsonb(p.tags), '[]'::jsonb),\n                    'importance_score', p.imp,\n                    'story_id', COALESCE(p.data->>'story_id', ''),\n                    'neutral_headline', COALESCE(p.data->>'neutral_headline', ''),\n                    'factual_summary', COALESCE(p.data->>'factual_summary', ''),\n                    'key_facts', COALESCE(p.data->'key_facts', '[]'::jsonb),\n                    'what_is_confirmed', COALESCE(p.data->'what_is_confirmed', '[]'::jsonb),\n                    'what_is_uncertain', COALESCE(p.data->'what_is_uncertain', '[]'::jsonb),\n                    'sensationalism_stripped', COALESCE(p.data->>'sensationalism_stripped', ''),\n                    'category', p.cat,\n                    'sensationalism_index', p.hype,\n                    'source_count', p.src_count,\n                    'sources', COALESCE(p.data->'sources', '[]'::jsonb),\n                    'related_policy_keys', COALESCE(p.data->'related_policy_keys', '[]'::jsonb),\n                    'digest_dispatched', CASE WHEN jsonb_typeof(p.data->'digest_dispatched') = 'boolean' THEN (p.data->'digest_dispatched')::boolean ELSE false END,\n                    'data', p.data\n                )\n                ORDER BY p._ord ASC\n            )\n            FROM paged p\n        ),\n        '[]'::jsonb\n    ) AS stories_json;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "query_dashboard"
+            ],
+            "id": "format_result",
+            "mapping": "{%- set vp = steps.validate_params.output -%}{%- set row = steps.query_dashboard.output[0] if (steps.query_dashboard is defined and steps.query_dashboard.output is defined and (steps.query_dashboard.output | length) > 0) else {} -%}{%- set stories = row.stories_json if (row.stories_json is defined and row.stories_json is iterable and row.stories_json is not string) else [] -%}{%- set cat_counts = row.category_counts if (row.category_counts is defined and row.category_counts is mapping) else {} -%}{{ {'status': 'ok', 'total_count': (row.total_count | int if row.total_count is defined else 0), 'unfiltered_story_count': (row.unfiltered_story_count | int if row.unfiltered_story_count is defined else 0), 'article_count': (row.article_count | int if row.article_count is defined else 0), 'limit': vp.limit, 'offset': vp.offset, 'sort_by': vp.sort_by, 'category_counts': cat_counts, 'allowed_categories': vp.allowed_categories, 'stories': stories} | tojson }}",
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "list",
+        "tags": [
+          "component",
+          "news",
+          "dashboard",
+          "read"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_news_dashboard_list"
+      },
+      "description": "Lists synthesized neutral news.story briefs with category counts and explicit pagination (guest/member accessible).",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "category": {
+            "enum": [
+              "",
+              "world",
+              "us_policy",
+              "economy",
+              "technology",
+              "science",
+              "health",
+              "environment",
+              "society"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "min_importance": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "offset": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "sort_by": {
+            "enum": [
+              "observed_at",
+              "importance_score"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "limit",
+          "offset"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_news_dashboard_list",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.dashboard",
+      "tier": "primitive",
+      "title": "List News Story Briefs"
+    },
+    {
+      "allowed_surfaces": [
+        "uds",
+        "http",
+        "edge"
+      ],
+      "class_path": "news.dashboard.search",
+      "data": {
+        "ai_invokable": true,
+        "category": "dashboard",
+        "cron_expression": "",
+        "default_role": "guest",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "depends_on": [],
+            "id": "validate_params",
+            "mapping": "{%- set allowed_cats = [\"world\", \"us_policy\", \"economy\", \"technology\", \"science\", \"health\", \"environment\", \"society\"] -%}{%- set q = (run.context.query_text if (run.context.query_text is defined and run.context.query_text is not none) else '') | string | trim -%}{%- set has_lim = (run.context.limit is defined and run.context.limit is not none and (run.context.limit | string | trim) != '') -%}{%- set raw_lim = (run.context.limit | string | trim) if has_lim else '' -%}{%- set lim_ok = (raw_lim | regex_search('^(\\\\d+)$', 1) != '') -%}{%- set lim_v = int(raw_lim) if lim_ok else -1 -%}{%- set raw_scope = (run.context.scope if (run.context.scope is defined and run.context.scope is not none and (run.context.scope | string | trim) != '') else 'stories') | string | lower | trim -%}{%- set scope_ok = (raw_scope in ['stories', 'articles', 'all']) -%}{%- set cp = 'news.story' if raw_scope == 'stories' else ('news.article' if raw_scope == 'articles' else '') -%}{%- set raw_cat = (run.context.category if (run.context.category is defined and run.context.category is not none) else '') | string | lower | trim -%}{%- set cat_ok = (raw_cat == '' or raw_cat in allowed_cats) -%}{%- set use_where = {'category': raw_cat} if (raw_cat != '' and raw_scope == 'stories') else {} -%}{{ {'is_valid': (q != '' and lim_v >= 1 and lim_v <= 30 and scope_ok and cat_ok), 'query_text': q, 'limit': lim_v, 'scope': raw_scope, 'class_path': cp, 'category': raw_cat, 'where_json': use_where} | tojson }}",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "validate_params"
+            ],
+            "expression": "{{ steps.validate_params.output.is_valid == true }}",
+            "id": "guard_valid",
+            "on_false": "fail_invalid",
+            "on_true": "run_search",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_valid"
+            ],
+            "error_code": 1004,
+            "error_message": "[1004] Invalid search params: require non-empty 'query_text', explicit 'limit' (1..30), optional scope (stories|articles|all), optional valid category.",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "context": {
+              "class_path": "{{ steps.validate_params.output.class_path }}",
+              "domain": "news",
+              "limit": "{{ steps.validate_params.output.limit }}",
+              "query_text": "{{ steps.validate_params.output.query_text }}",
+              "where_json": "{{ steps.validate_params.output.where_json }}"
+            },
+            "depends_on": [
+              "guard_valid"
+            ],
+            "id": "run_search",
+            "tag_or_id": "system.data.search",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "run_search"
+            ],
+            "id": "format_result",
+            "mapping": "{%- set res = steps.run_search.output.result if (steps.run_search is defined and steps.run_search.output is defined and steps.run_search.output.result is defined) else (steps.run_search.output if (steps.run_search is defined and steps.run_search.output is defined) else {}) -%}{%- set rows = res.results if (res is mapping and res.results is defined) else [] -%}{{ {'status': 'ok', 'query_text': steps.validate_params.output.query_text, 'scope': steps.validate_params.output.scope, 'count': (rows | length), 'results': rows} | tojson }}",
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "search",
+        "tags": [
+          "component",
+          "news",
+          "dashboard",
+          "search"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_news_dashboard_search"
+      },
+      "description": "Performs pgvector semantic search over synthesized news.story briefs and/or ingested news.article records.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "category": {
+            "enum": [
+              "",
+              "world",
+              "us_policy",
+              "economy",
+              "technology",
+              "science",
+              "health",
+              "environment",
+              "society"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 30,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query_text": {
+            "type": "string"
+          },
+          "scope": {
+            "enum": [
+              "stories",
+              "articles",
+              "all"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "query_text",
+          "limit"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_news_dashboard_search",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.dashboard",
+      "tier": "primitive",
+      "title": "Semantic Search News Digests & Articles"
+    },
+    {
+      "allowed_surfaces": [
+        "uds",
+        "http",
+        "edge"
+      ],
+      "class_path": "news.digest.dispatch_one",
+      "data": {
+        "ai_invokable": false,
+        "category": "digest",
+        "cron_expression": "",
+        "default_role": "admin",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "query",
+            "depends_on": [],
+            "id": "validate_inputs",
+            "params": {
+              "params": [
+                "{{ (run.principal.principal_id | string) if (run.principal.principal_id is defined and run.principal.principal_id is string) else '' }}",
+                "{{ ((run.principal.role_id if (run.principal.role_id is defined and run.principal.role_id is not none and (run.principal.role_id | string | trim) != '') else (run.principal.role if (run.principal.role is defined and run.principal.role is not none) else '')) | string | trim) }}",
+                "{{ (run.context.story_external_key | string) if (run.context.story_external_key is defined and run.context.story_external_key is string) else '' }}",
+                "{{ 'true' if (run.context.dry_run is defined and run.context.dry_run is boolean and run.context.dry_run) else ('false' if (run.context.dry_run is defined and run.context.dry_run is boolean and not run.context.dry_run) else '__INVALID__') }}"
+              ],
+              "query": "WITH inp AS MATERIALIZED (\n    SELECT\n        btrim($1::text) AS caller_pid,\n        lower(btrim($2::text)) AS caller_role,\n        btrim($3::text) AS story_external_key,\n        lower(btrim($4::text)) AS raw_dry_run\n),\neval AS (\n    SELECT\n        i.*,\n        (i.caller_role = 'admin' OR i.caller_pid = 'system') AS is_auth,\n        (i.raw_dry_run IN ('true', 'false')) AS dry_ok,\n        (i.raw_dry_run = 'true') AS dry_run,\n        CASE\n            WHEN (i.caller_role = 'admin' OR i.caller_pid = 'system')\n             AND i.story_external_key <> ''\n             AND i.raw_dry_run IN ('true', 'false')\n            THEN public.fn_resolve_worker_public_url('news.portal')\n            ELSE ''\n        END AS digest_base_url,\n        to_char(NOW() AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') AS now_iso\n    FROM inp i\n)\nSELECT\n    CASE\n        WHEN NOT e.is_auth THEN 1003\n        WHEN e.story_external_key = '' OR NOT e.dry_ok OR e.digest_base_url = '' THEN 1004\n        ELSE 0\n    END AS error_code,\n    CASE\n        WHEN NOT e.is_auth THEN '[1003] Forbidden: only admin or system may invoke news.digest.dispatch_one.'\n        WHEN e.story_external_key = '' THEN '[1004] Missing required parameter: story_external_key.'\n        WHEN NOT e.dry_ok THEN '[1004] Missing or invalid required boolean parameter: dry_run (zero-default policy).'\n        WHEN e.digest_base_url = '' THEN '[1004] Missing or unresolvable news.portal public URL (zero-default policy).'\n        ELSE ''\n    END AS error_msg,\n    e.story_external_key,\n    e.dry_run,\n    e.digest_base_url,\n    e.now_iso\nFROM eval e;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) > 0 and steps.validate_inputs.output[0].error_code == 1003 }}",
+                "target": "fail_forbidden"
+              },
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) == 0 or steps.validate_inputs.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "fetch_story",
+            "depends_on": [
+              "validate_inputs"
+            ],
+            "flow": "break",
+            "id": "route_valid",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_valid"
+            ],
+            "error_code": 1003,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if ((steps.validate_inputs.output | length) > 0) else '[1003] Forbidden.' }}",
+            "id": "fail_forbidden",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "route_valid"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if ((steps.validate_inputs.output | length) > 0) else '[1004] Invalid arguments.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "context": {
+              "class_path": "news.story",
+              "external_key": "{{ steps.validate_inputs.output[0].story_external_key }}"
+            },
+            "depends_on": [
+              "route_valid"
+            ],
+            "id": "fetch_story",
+            "tag_or_id": "system.data.get",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "fetch_story"
+            ],
+            "expression": "{{ steps.fetch_story.output is defined and steps.fetch_story.output.result is defined and steps.fetch_story.output.result.found == true }}",
+            "id": "guard_story_found",
+            "on_false": "fail_story_not_found",
+            "on_true": "build_brief",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_story_found"
+            ],
+            "error_code": 1004,
+            "error_message": "[1004] Unknown news.story external_key: {{ steps.validate_inputs.output[0].story_external_key }}",
+            "id": "fail_story_not_found",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "guard_story_found"
+            ],
+            "id": "build_brief",
+            "mapping": "{%- set rec = steps.fetch_story.output.result.record -%}{%- set sd = rec.data -%}{%- set v = steps.validate_inputs.output[0] -%}{%- set base_raw = v.digest_base_url | trim -%}{%- set base_no_slash = base_raw[:-1] if base_raw.endswith('/') else base_raw -%}{%- set dashboard_url = base_no_slash ~ '/?key=' ~ (rec.external_key | urlencode) -%}{%- set kfacts = sd.key_facts if (sd.key_facts is defined and sd.key_facts is iterable and sd.key_facts is not string) else [] -%}{%- set conf = sd.what_is_confirmed if (sd.what_is_confirmed is defined and sd.what_is_confirmed is iterable and sd.what_is_confirmed is not string) else [] -%}{%- set unc = sd.what_is_uncertain if (sd.what_is_uncertain is defined and sd.what_is_uncertain is iterable and sd.what_is_uncertain is not string) else [] -%}{%- set strip_note = (sd.sensationalism_stripped | string | trim) if (sd.sensationalism_stripped is defined and sd.sensationalism_stripped is not none) else '' -%}{%- set ns = namespace(lines=[]) -%}{%- set _ = ns.lines.append('### \ud83d\udcf0 ' ~ sd.neutral_headline) -%}{%- set _ = ns.lines.append('**Category:** `' ~ sd.category ~ '` \u00b7 **Importance:** `' ~ (sd.importance_score | string) ~ '/100` \u00b7 **Sources:** `' ~ (sd.source_count | string) ~ '` \u00b7 **Hype Stripped:** `' ~ (sd.sensationalism_index | string) ~ '/100`') -%}{%- set _ = ns.lines.append('') -%}{%- set _ = ns.lines.append(sd.factual_summary) -%}{%- if (conf | length) > 0 -%}{%- set _ = ns.lines.append('') -%}{%- set _ = ns.lines.append('**Confirmed**') -%}{%- for c in conf[:4] -%}{%- set _ = ns.lines.append('- ' ~ (c | string)) -%}{%- endfor -%}{%- endif -%}{%- if (unc | length) > 0 -%}{%- set _ = ns.lines.append('') -%}{%- set _ = ns.lines.append('**Open Questions / Developing**') -%}{%- for u in unc[:3] -%}{%- set _ = ns.lines.append('- ' ~ (u | string)) -%}{%- endfor -%}{%- endif -%}{%- if strip_note != '' -%}{%- set _ = ns.lines.append('') -%}{%- set _ = ns.lines.append('*Framing stripped:* ' ~ strip_note) -%}{%- endif -%}{%- set _ = ns.lines.append('') -%}{%- set _ = ns.lines.append('\ud83d\udd17 [Read Brief & Sources](' ~ dashboard_url ~ ')') -%}{%- set md = ns.lines | join('\\n') -%}{%- set feed_payload = {'type': 'FEED_EVENT', 'author_principal_id': 'system', 'feed_channel': 'news:feed:digest', 'domain': 'news', 'category': sd.category, 'importance_score': sd.importance_score, 'source_count': sd.source_count, 'target_external_key': rec.external_key, 'dashboard_url': dashboard_url, 'markdown': md} -%}{%- set updated_story = {'story_id': sd.story_id, 'neutral_headline': sd.neutral_headline, 'factual_summary': sd.factual_summary, 'key_facts': kfacts, 'what_is_confirmed': conf, 'what_is_uncertain': unc, 'sensationalism_stripped': strip_note, 'category': sd.category, 'importance_score': sd.importance_score, 'sensationalism_index': sd.sensationalism_index, 'source_count': sd.source_count, 'sources': sd.sources, 'model_used': sd.model_used, 'token_usage': sd.token_usage, 'digest_dispatched': true, 'dispatched_at': v.now_iso, 'related_policy_keys': (sd.related_policy_keys if (sd.related_policy_keys is defined and sd.related_policy_keys is iterable) else [])} -%}{{ {'external_key': rec.external_key, 'observed_at': rec.observed_at, 'tags': (rec.tags if rec.tags is defined else []), 'dashboard_url': dashboard_url, 'markdown': md, 'payload': feed_payload, 'updated_story_data': updated_story} | tojson }}",
+            "type": "transform"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ steps.validate_inputs.output[0].dry_run == true }}",
+                "target": "format_dry_run"
+              },
+              {
+                "expression": "{{ steps.fetch_story.output.result.record.data.digest_dispatched is defined and steps.fetch_story.output.result.record.data.digest_dispatched == true }}",
+                "target": "format_already_dispatched"
+              }
+            ],
+            "default": "publish_feed_event",
+            "depends_on": [
+              "build_brief"
+            ],
+            "flow": "break",
+            "id": "route_dispatch_mode",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_dispatch_mode"
+            ],
+            "id": "format_dry_run",
+            "mapping": {
+              "dashboard_url": "{{ steps.build_brief.output.dashboard_url }}",
+              "markdown": "{{ steps.build_brief.output.markdown }}",
+              "payload": "{{ steps.build_brief.output.payload }}",
+              "status": "dry_run",
+              "story_external_key": "{{ steps.build_brief.output.external_key }}"
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "route_dispatch_mode"
+            ],
+            "id": "format_already_dispatched",
+            "mapping": {
+              "already_dispatched": true,
+              "dispatched_at": "{{ steps.fetch_story.output.result.record.data.dispatched_at if (steps.fetch_story.output.result.record.data.dispatched_at is defined) else '' }}",
+              "status": "already_dispatched",
+              "story_external_key": "{{ steps.build_brief.output.external_key }}"
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "channel": "news:feed:digest",
+            "depends_on": [
+              "route_dispatch_mode"
+            ],
+            "id": "publish_feed_event",
+            "message": "{{ steps.build_brief.output.payload }}",
+            "type": "bus_publish"
+          },
+          {
+            "context": {
+              "class_path": "news.story",
+              "data": "{{ steps.build_brief.output.updated_story_data }}",
+              "external_key": "{{ steps.build_brief.output.external_key }}",
+              "observed_at": "{{ steps.build_brief.output.observed_at }}",
+              "tags": "{{ steps.build_brief.output.tags }}"
+            },
+            "depends_on": [
+              "publish_feed_event"
+            ],
+            "id": "mark_story_dispatched",
+            "tag_or_id": "system.data.upsert",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "mark_story_dispatched"
+            ],
+            "id": "format_dispatched",
+            "mapping": {
+              "already_dispatched": false,
+              "dashboard_url": "{{ steps.build_brief.output.dashboard_url }}",
+              "feed_channel": "news:feed:digest",
+              "markdown": "{{ steps.build_brief.output.markdown }}",
+              "payload": "{{ steps.build_brief.output.payload }}",
+              "status": "dispatched",
+              "story_external_key": "{{ steps.build_brief.output.external_key }}"
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "dispatch_one",
+        "tags": [
+          "component",
+          "news",
+          "digest",
+          "pubsub"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_news_digest_dispatch_one"
+      },
+      "description": "Formats a factual Markdown brief for one news.story and publishes a domain FEED_EVENT onto news:feed:digest idempotently (no direct room writes).",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "dry_run": {
+            "description": "Explicit boolean; true renders payload without publishing or setting digest_dispatched.",
+            "type": "boolean"
+          },
+          "story_external_key": {
+            "description": "External key of target news.story (story:<hash>).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "story_external_key",
+          "dry_run"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_news_digest_dispatch_one",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.digest",
+      "tier": "primitive",
+      "title": "Dispatch Single News Digest Brief"
+    },
+    {
+      "allowed_surfaces": [
+        "cron",
+        "uds",
+        "http",
+        "edge"
+      ],
+      "class_path": "news.digest.publish",
+      "data": {
+        "ai_invokable": false,
+        "category": "digest",
+        "cron_expression": "",
+        "default_role": "admin",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "query",
+            "depends_on": [],
+            "id": "load_policy_and_candidates",
+            "params": {
+              "params": [
+                "{{ (run.principal.principal_id | string) if (run.principal.principal_id is defined and run.principal.principal_id is string) else '' }}",
+                "{{ ((run.principal.role_id if (run.principal.role_id is defined and run.principal.role_id is not none and (run.principal.role_id | string | trim) != '') else (run.principal.role if (run.principal.role is defined and run.principal.role is not none) else '')) | string | trim) }}",
+                "{{ 'true' if (run.context.dry_run is defined and run.context.dry_run is boolean and run.context.dry_run) else ('false' if (run.context.dry_run is defined and run.context.dry_run is boolean and not run.context.dry_run) else '__INVALID__') }}",
+                "{{ (run.context.story_external_key | string) if (run.context.story_external_key is defined and run.context.story_external_key is string) else '' }}"
+              ],
+              "query": "WITH inp AS MATERIALIZED (\n    SELECT\n        btrim($1::text) AS caller_pid,\n        lower(btrim($2::text)) AS caller_role,\n        lower(btrim($3::text)) AS raw_dry_run,\n        btrim($4::text) AS explicit_story_key\n),\nreq AS (\n    SELECT unnest(ARRAY[\n        'news.digest_enabled',\n        'news.digest_min_importance',\n        'news.digest_max_per_run'\n    ]) AS k\n),\ns AS (\n    SELECT class_path, data\n    FROM public.catalog_nodes\n    WHERE kind = 'setting'\n      AND enabled = true\n      AND domain = 'news'\n      AND class_path IN (SELECT k FROM req)\n      AND public.fn_setting_value_error(data) = ''\n),\ncfg AS (\n    SELECT\n        (SELECT lower(btrim(data->>'value')) FROM s WHERE class_path = 'news.digest_enabled') AS enabled_s,\n        (SELECT btrim(data->>'value') FROM s WHERE class_path = 'news.digest_min_importance') AS min_imp_s,\n        (SELECT btrim(data->>'value') FROM s WHERE class_path = 'news.digest_max_per_run') AS max_run_s,\n        array_to_string(ARRAY(SELECT k FROM req WHERE k NOT IN (SELECT class_path FROM s) ORDER BY k), ', ') AS cfg_missing\n),\neval AS (\n    SELECT\n        i.*,\n        (i.caller_role = 'admin' OR i.caller_pid = 'system') AS is_auth,\n        (i.raw_dry_run IN ('true', 'false')) AS dry_ok,\n        (i.raw_dry_run = 'true') AS dry_run,\n        c.cfg_missing,\n        (c.cfg_missing = '' AND COALESCE(c.enabled_s, '') = 'true') AS digest_enabled,\n        CASE WHEN c.min_imp_s IS NOT NULL AND pg_input_is_valid(c.min_imp_s, 'integer') THEN c.min_imp_s::int ELSE -1 END AS min_importance,\n        CASE WHEN c.max_run_s IS NOT NULL AND pg_input_is_valid(c.max_run_s, 'integer') THEN c.max_run_s::int ELSE -1 END AS max_per_run,\n        CASE\n            WHEN (i.caller_role = 'admin' OR i.caller_pid = 'system')\n             AND i.raw_dry_run IN ('true', 'false')\n             AND c.cfg_missing = ''\n            THEN public.fn_resolve_worker_public_url('news.portal')\n            ELSE ''\n        END AS digest_base_url\n    FROM inp i\n    CROSS JOIN cfg c\n),\ncands AS (\n    SELECT\n        r.external_key,\n        (r.data->>'importance_score')::numeric AS importance_score,\n        r.observed_at\n    FROM public.data_records r\n    CROSS JOIN eval e\n    WHERE r.class_path = 'news.story'\n      AND (\n          e.explicit_story_key = ''\n          OR r.external_key = e.explicit_story_key\n      )\n      AND (\n          e.explicit_story_key <> ''\n          OR (\n              COALESCE((r.data->>'digest_dispatched')::boolean, false) = false\n              AND pg_input_is_valid(COALESCE(r.data->>'importance_score', ''), 'numeric')\n              AND (r.data->>'importance_score')::numeric >= e.min_importance\n          )\n      )\n    ORDER BY (r.data->>'importance_score')::numeric DESC NULLS LAST, r.observed_at DESC NULLS LAST\n    LIMIT (SELECT CASE WHEN e.explicit_story_key <> '' THEN 1 ELSE GREATEST(0, e.max_per_run) END FROM eval e LIMIT 1)\n)\nSELECT\n    CASE\n        WHEN NOT e.is_auth THEN 1003\n        WHEN NOT e.dry_ok OR e.cfg_missing <> '' OR e.min_importance < 0 OR e.max_per_run < 1 OR e.digest_base_url = '' THEN 1004\n        ELSE 0\n    END AS error_code,\n    CASE\n        WHEN NOT e.is_auth THEN '[1003] Forbidden: only admin or system may invoke news.digest.publish.'\n        WHEN NOT e.dry_ok THEN '[1004] Missing or invalid required boolean parameter: dry_run (zero-default policy).'\n        WHEN e.cfg_missing <> '' THEN '[1004] Missing or invalid news digest settings: ' || e.cfg_missing\n        WHEN e.digest_base_url = '' THEN '[1004] Missing or unresolvable news.portal public URL (zero-default policy).'\n        ELSE ''\n    END AS error_msg,\n    e.dry_run,\n    e.digest_enabled,\n    e.min_importance,\n    e.max_per_run,\n    e.digest_base_url,\n    COALESCE((SELECT jsonb_agg(external_key) FROM cands), '[]'::jsonb) AS candidate_keys\nFROM eval e;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.load_policy_and_candidates.output | length) > 0 and steps.load_policy_and_candidates.output[0].error_code == 1003 }}",
+                "target": "fail_forbidden"
+              },
+              {
+                "expression": "{{ (steps.load_policy_and_candidates.output | length) == 0 or steps.load_policy_and_candidates.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              },
+              {
+                "expression": "{{ steps.load_policy_and_candidates.output[0].dry_run == false and steps.load_policy_and_candidates.output[0].digest_enabled == false }}",
+                "target": "format_disabled"
+              }
+            ],
+            "default": "dispatch_loop",
+            "depends_on": [
+              "load_policy_and_candidates"
+            ],
+            "flow": "break",
+            "id": "route_valid",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_valid"
+            ],
+            "error_code": 1003,
+            "error_message": "{{ steps.load_policy_and_candidates.output[0].error_msg if ((steps.load_policy_and_candidates.output | length) > 0) else '[1003] Forbidden.' }}",
+            "id": "fail_forbidden",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "route_valid"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.load_policy_and_candidates.output[0].error_msg if ((steps.load_policy_and_candidates.output | length) > 0) else '[1004] Invalid arguments.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "route_valid"
+            ],
+            "id": "format_disabled",
+            "mapping": {
+              "candidate_keys": "{{ steps.load_policy_and_candidates.output[0].candidate_keys }}",
+              "candidates_count": "{{ steps.load_policy_and_candidates.output[0].candidate_keys | length }}",
+              "digest_enabled": false,
+              "dispatched_count": 0,
+              "status": "disabled"
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "route_valid"
+            ],
+            "id": "dispatch_loop",
+            "index_var": "idx",
+            "item_var": "skey",
+            "items": "{{ steps.load_policy_and_candidates.output[0].candidate_keys }}",
+            "steps": [
+              {
+                "context": {
+                  "dry_run": "{{ steps.load_policy_and_candidates.output[0].dry_run }}",
+                  "story_external_key": "{{ skey }}"
+                },
+                "depends_on": [],
+                "id": "call_dispatch_one",
+                "on_error": "continue",
+                "tag_or_id": "news.digest.dispatch_one",
+                "type": "workflow_call"
+              }
+            ],
+            "type": "loop"
+          },
+          {
+            "depends_on": [
+              "dispatch_loop"
+            ],
+            "id": "format_result",
+            "mapping": "{%- set p = steps.load_policy_and_candidates.output[0] -%}{%- set loop_res = steps.dispatch_loop.output if (steps.dispatch_loop is defined and steps.dispatch_loop.output is iterable and steps.dispatch_loop.output is not string) else [] -%}{%- set ns = namespace(dispatched=0, items=[]) -%}{%- for it in loop_res -%}{%- set r = it.call_dispatch_one.result if (it.call_dispatch_one is defined and it.call_dispatch_one.result is defined) else (it.call_dispatch_one if it.call_dispatch_one is defined else {}) -%}{%- if r is mapping -%}{%- set _ = ns.items.append(r) -%}{%- if r.status is defined and r.status == 'dispatched' -%}{%- set ns.dispatched = ns.dispatched + 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{{ {'status': ('dry_run' if p.dry_run else 'ok'), 'digest_enabled': p.digest_enabled, 'candidates_count': (p.candidate_keys | length), 'dispatched_count': ns.dispatched, 'results': ns.items} | tojson }}",
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "publish",
+        "tags": [
+          "component",
+          "news",
+          "digest",
+          "pubsub"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_news_digest_publish"
+      },
+      "description": "Selects un-dispatched news.story records exceeding news.digest_min_importance up to digest_max_per_run and dispatches onto news:feed:digest via news.digest.dispatch_one.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "dry_run": {
+            "description": "Explicit boolean; true previews candidate digest briefs even while digest_enabled=false; false enforces digest_enabled.",
+            "type": "boolean"
+          },
+          "story_external_key": {
+            "description": "Optional specific news.story external_key to dispatch/preview.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dry_run"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_news_digest_publish",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.digest",
+      "tier": "primitive",
+      "title": "Publish News Digest Batch"
+    },
+    {
+      "allowed_surfaces": [
+        "uds",
+        "http",
+        "edge"
+      ],
+      "class_path": "news.ingest.feed_one",
+      "data": {
+        "ai_invokable": false,
+        "category": "ingest",
+        "cron_expression": "",
+        "default_role": "admin",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "query",
+            "depends_on": [],
+            "id": "validate_inputs",
+            "params": {
+              "params": [
+                "{{ (run.principal.principal_id | string) if (run.principal.principal_id is defined and run.principal.principal_id is string) else '' }}",
+                "{{ ((run.principal.role_id if (run.principal.role_id is defined and run.principal.role_id is not none and (run.principal.role_id | string | trim) != '') else (run.principal.role if (run.principal.role is defined and run.principal.role is not none) else '')) | string | trim) }}",
+                "{{ (run.context.feed_id | string) if (run.context.feed_id is defined and run.context.feed_id is string) else '' }}",
+                "{{ (run.context.source_name | string) if (run.context.source_name is defined and run.context.source_name is string) else '' }}",
+                "{{ (run.context.endpoint_class_path | string) if (run.context.endpoint_class_path is defined and run.context.endpoint_class_path is string) else '' }}",
+                "{{ (run.context.path | string) if (run.context.path is defined and run.context.path is string) else '' }}",
+                "{{ (run.context.category_hint | string) if (run.context.category_hint is defined and run.context.category_hint is string) else '' }}",
+                "{{ (run.context.max_articles_per_feed | string | trim) if (run.context.max_articles_per_feed is defined and run.context.max_articles_per_feed is not none and run.context.max_articles_per_feed is not boolean and (run.context.max_articles_per_feed is number or run.context.max_articles_per_feed is string)) else '' }}"
+              ],
+              "query": "WITH inp AS MATERIALIZED (\n    SELECT\n        btrim($1::text) AS caller_pid,\n        lower(btrim($2::text)) AS caller_role,\n        btrim($3::text) AS feed_id,\n        btrim($4::text) AS source_name,\n        btrim($5::text) AS endpoint_cp,\n        btrim($6::text) AS path_val,\n        lower(btrim($7::text)) AS category_hint,\n        btrim($8::text) AS raw_limit\n),\nparsed AS MATERIALIZED (\n    SELECT\n        i.*,\n        (i.caller_role = 'admin' OR i.caller_pid = 'system') AS is_auth,\n        (i.raw_limit <> '' AND pg_input_is_valid(i.raw_limit, 'integer')) AS lim_num,\n        CASE WHEN i.raw_limit <> '' AND pg_input_is_valid(i.raw_limit, 'integer') THEN i.raw_limit::int ELSE -1 END AS max_articles\n    FROM inp i\n),\nep AS (\n    SELECT class_path\n    FROM public.catalog_nodes\n    WHERE kind = 'endpoint'\n      AND enabled = true\n      AND domain = 'news'\n      AND class_path = (SELECT endpoint_cp FROM parsed LIMIT 1)\n    LIMIT 1\n)\nSELECT\n    CASE\n        WHEN NOT p.is_auth THEN 1003\n        WHEN p.feed_id = '' OR p.source_name = '' OR ep.class_path IS NULL OR p.path_val = '' OR NOT p.path_val LIKE '/%'\n             OR p.category_hint = '' OR NOT p.lim_num OR p.max_articles < 1 OR p.max_articles > 50 THEN 1004\n        ELSE 0\n    END AS error_code,\n    CASE\n        WHEN NOT p.is_auth THEN '[1003] Forbidden: only admin or system may run news.ingest.feed_one.'\n        WHEN p.feed_id = '' OR p.source_name = '' THEN '[1004] Missing required feed_id or source_name.'\n        WHEN ep.class_path IS NULL THEN '[1004] Unknown or disabled news endpoint: ' || p.endpoint_cp\n        WHEN p.path_val = '' OR NOT p.path_val LIKE '/%' THEN '[1004] Invalid feed path (must start with /).'\n        WHEN p.category_hint = '' THEN '[1004] Missing required category_hint.'\n        WHEN NOT p.lim_num OR p.max_articles < 1 OR p.max_articles > 50 THEN '[1004] Invalid max_articles_per_feed (1..50).'\n        ELSE ''\n    END AS error_msg,\n    p.feed_id,\n    p.source_name,\n    p.endpoint_cp AS endpoint_class_path,\n    p.path_val AS path,\n    p.category_hint,\n    p.max_articles\nFROM parsed p\nLEFT JOIN ep ON true;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) > 0 and steps.validate_inputs.output[0].error_code == 1003 }}",
+                "target": "fail_forbidden"
+              },
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) == 0 or steps.validate_inputs.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "fetch_feed_xml",
+            "depends_on": [
+              "validate_inputs"
+            ],
+            "flow": "break",
+            "id": "route_valid",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_valid"
+            ],
+            "error_code": 1003,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if ((steps.validate_inputs.output | length) > 0) else '[1003] Forbidden.' }}",
+            "id": "fail_forbidden",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "route_valid"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if ((steps.validate_inputs.output | length) > 0) else '[1004] Invalid feed arguments.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "context": {
+              "endpoint_class_path": "{{ steps.validate_inputs.output[0].endpoint_class_path }}",
+              "path": "{{ steps.validate_inputs.output[0].path }}"
+            },
+            "depends_on": [
+              "route_valid"
+            ],
+            "id": "fetch_feed_xml",
+            "tag_or_id": "http.request",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "fetch_feed_xml"
+            ],
+            "expression": "{{ steps.fetch_feed_xml.output is defined and steps.fetch_feed_xml.output.result is defined and steps.fetch_feed_xml.output.result.status_code == 200 and (steps.fetch_feed_xml.output.result.body | string | trim) != '' }}",
+            "id": "guard_http_ok",
+            "on_false": "fail_http_error",
+            "on_true": "parse_and_dedupe_xml",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_http_ok"
+            ],
+            "error_code": 5002,
+            "error_message": "RSS feed fetch failed for {{ steps.validate_inputs.output[0].feed_id }} (status={{ steps.fetch_feed_xml.output.result.status_code if (steps.fetch_feed_xml.output is defined and steps.fetch_feed_xml.output.result is defined and steps.fetch_feed_xml.output.result.status_code is defined) else 'unknown' }}).",
+            "id": "fail_http_error",
+            "type": "fail"
+          },
+          {
+            "action": "query",
+            "depends_on": [
+              "guard_http_ok"
+            ],
+            "id": "parse_and_dedupe_xml",
+            "params": {
+              "params": [
+                "{{ steps.fetch_feed_xml.output.result.body }}",
+                "{{ steps.validate_inputs.output[0].feed_id }}",
+                "{{ steps.validate_inputs.output[0].source_name }}",
+                "{{ steps.validate_inputs.output[0].category_hint }}",
+                "{{ steps.validate_inputs.output[0].max_articles }}"
+              ],
+              "query": "WITH inp AS MATERIALIZED (\n    SELECT\n        $1::text AS raw_xml,\n        btrim($2::text) AS feed_id,\n        btrim($3::text) AS source_name,\n        lower(btrim($4::text)) AS category_hint,\n        $5::int AS max_articles,\n        to_char(NOW() AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') AS fetched_at_iso\n),\ncleaned AS MATERIALIZED (\n    SELECT\n        i.*,\n        regexp_replace(\n            regexp_replace(\n                ltrim(i.raw_xml, chr(65279)),\n                '^\\s*<\\?xml[^>]*\\?>\\s*',\n                '',\n                'i'\n            ),\n            '[\\x01-\\x08\\x0B\\x0C\\x0E-\\x1F]',\n            '',\n            'g'\n        ) AS txt\n    FROM inp i\n),\ndoc AS MATERIALIZED (\n    SELECT\n        c.*,\n        xml_is_well_formed_document(c.txt) AS well_formed,\n        CASE WHEN xml_is_well_formed_document(c.txt) THEN xmlparse(document c.txt) ELSE NULL::xml END AS x\n    FROM cleaned c\n),\nrss_items AS (\n    SELECT\n        t.ord,\n        COALESCE(t.title, '') AS raw_title,\n        COALESCE(t.link, '') AS raw_link,\n        COALESCE(NULLIF(btrim(t.description), ''), t.content_encoded, '') AS raw_summary,\n        COALESCE(NULLIF(btrim(t.pub_date), ''), t.dc_date, '') AS raw_pub_date\n    FROM doc d,\n    XMLTABLE(\n        '/*[local-name()=\"rss\"]/*[local-name()=\"channel\"]/*[local-name()=\"item\"] | /*[local-name()=\"RDF\"]/*[local-name()=\"item\"]'\n        PASSING d.x\n        COLUMNS\n            ord FOR ORDINALITY,\n            title text PATH '*[local-name()=\"title\"][1]',\n            link text PATH '*[local-name()=\"link\"][1]',\n            description text PATH '*[local-name()=\"description\"][1]',\n            content_encoded text PATH '*[local-name()=\"encoded\"][1]',\n            pub_date text PATH '*[local-name()=\"pubDate\"][1]',\n            dc_date text PATH '*[local-name()=\"date\"][1]'\n    ) AS t\n    WHERE d.x IS NOT NULL\n),\natom_items AS (\n    SELECT\n        10000 + t.ord AS ord,\n        COALESCE(t.title, '') AS raw_title,\n        COALESCE(NULLIF(btrim(t.alt_link), ''), t.any_link, '') AS raw_link,\n        COALESCE(NULLIF(btrim(t.summary), ''), t.content, '') AS raw_summary,\n        COALESCE(NULLIF(btrim(t.published), ''), t.updated, '') AS raw_pub_date\n    FROM doc d,\n    XMLTABLE(\n        '/*[local-name()=\"feed\"]/*[local-name()=\"entry\"]'\n        PASSING d.x\n        COLUMNS\n            ord FOR ORDINALITY,\n            title text PATH '*[local-name()=\"title\"][1]',\n            alt_link text PATH '*[local-name()=\"link\" and (@rel=\"alternate\" or not(@rel))][1]/@href',\n            any_link text PATH '*[local-name()=\"link\"][1]/@href',\n            summary text PATH '*[local-name()=\"summary\"][1]',\n            content text PATH '*[local-name()=\"content\"][1]',\n            published text PATH '*[local-name()=\"published\"][1]',\n            updated text PATH '*[local-name()=\"updated\"][1]'\n    ) AS t\n    WHERE d.x IS NOT NULL\n),\ncombined AS (\n    SELECT * FROM rss_items\n    UNION ALL\n    SELECT * FROM atom_items\n),\ndecoded AS (\n    SELECT\n        c.ord,\n        btrim(regexp_replace(\n            replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(\n                c.raw_title,\n                '&mdash;', ' \u2014 '), '&ndash;', '\u2013'), '&hellip;', '...'), '&nbsp;', ' '),\n                '&lsquo;', ''''), '&rsquo;', ''''), '&#39;', ''''), '&apos;', ''''),\n                '&ldquo;', '\"'), '&rdquo;', '\"'), '&quot;', '\"'),\n                '&#038;', '&'), '&lt;', '<'), '&gt;', '>'), '&amp;', '&'\n            ),\n            '\\s+', ' ', 'g'\n        )) AS title,\n        regexp_replace(\n            regexp_replace(\n                split_part(btrim(c.raw_link), '#', 1),\n                '([?&])(utm_[^=&]*|fbclid|gclid|ocid|at_medium|at_campaign|guccounter)=[^&]*(&|$)',\n                '\\1',\n                'gi'\n            ),\n            '[?&]+$',\n            ''\n        ) AS canonical_url,\n        left(btrim(regexp_replace(\n            regexp_replace(\n                replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(\n                    c.raw_summary,\n                    '&amp;nbsp;', ' '), '&amp;mdash;', ' \u2014 '), '&lt;', '<'), '&gt;', '>'),\n                    '&mdash;', ' \u2014 '), '&ndash;', '\u2013'), '&hellip;', '...'), '&nbsp;', ' '),\n                    '&lsquo;', ''''), '&rsquo;', ''''), '&#39;', ''''), '&apos;', ''''),\n                    '&ldquo;', '\"'), '&rdquo;', '\"'), '&quot;', '\"'),\n                    '&#038;', '&'), '&amp;', '&'\n                ),\n                '<[^>]+>', ' ', 'g'\n            ),\n            '\\s+', ' ', 'g'\n        )), 900) AS summary,\n        btrim(c.raw_pub_date) AS raw_pub_date,\n        pg_input_is_valid(btrim(c.raw_pub_date), 'timestamptz') AS ts_ok\n    FROM combined c\n),\nvalid_rows AS (\n    SELECT DISTINCT ON (canonical_url)\n        ord,\n        left(encode(sha256(convert_to(canonical_url, 'UTF8')), 'hex'), 24) AS article_id,\n        'article:' || left(encode(sha256(convert_to(canonical_url, 'UTF8')), 'hex'), 24) AS external_key,\n        title,\n        canonical_url,\n        summary,\n        CASE WHEN ts_ok THEN raw_pub_date::timestamptz ELSE NULL::timestamptz END AS parsed_ts,\n        CASE WHEN ts_ok THEN to_char((raw_pub_date::timestamptz) AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') ELSE '' END AS published_at,\n        CASE WHEN ts_ok THEN to_char((raw_pub_date::timestamptz) AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') ELSE (SELECT fetched_at_iso FROM doc) END AS observed_at\n    FROM decoded\n    WHERE title <> ''\n      AND canonical_url ~ '^https?://'\n    ORDER BY canonical_url, ord ASC\n),\nordered_limited AS (\n    SELECT *\n    FROM valid_rows\n    ORDER BY parsed_ts DESC NULLS LAST, ord ASC\n    LIMIT (SELECT max_articles FROM doc)\n),\nclassified AS (\n    SELECT\n        o.*,\n        (ex.record_id IS NOT NULL) AS already_exists\n    FROM ordered_limited o\n    LEFT JOIN public.data_records ex\n      ON ex.class_path = 'news.article'\n     AND ex.external_key = o.external_key\n)\nSELECT\n    (SELECT well_formed FROM doc) AS well_formed,\n    COUNT(*)::int AS parsed_count,\n    COUNT(*) FILTER (WHERE already_exists)::int AS skipped_existing_count,\n    COUNT(*) FILTER (WHERE NOT already_exists)::int AS new_count,\n    COALESCE(\n        jsonb_agg(\n            jsonb_build_object(\n                'article_id', article_id,\n                'external_key', external_key,\n                'observed_at', observed_at,\n                'tags', jsonb_build_array((SELECT category_hint FROM doc), (SELECT feed_id FROM doc)),\n                'data', jsonb_build_object(\n                    'article_id', article_id,\n                    'source_id', (SELECT feed_id FROM doc),\n                    'source_name', (SELECT source_name FROM doc),\n                    'category_hint', (SELECT category_hint FROM doc),\n                    'title', title,\n                    'summary', summary,\n                    'url', canonical_url,\n                    'published_at', published_at,\n                    'fetched_at', (SELECT fetched_at_iso FROM doc),\n                    'clustered', false\n                )\n            )\n            ORDER BY parsed_ts DESC NULLS LAST, ord ASC\n        ) FILTER (WHERE NOT already_exists),\n        '[]'::jsonb\n    ) AS new_items\nFROM classified;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "parse_and_dedupe_xml"
+            ],
+            "id": "upsert_new_articles",
+            "index_var": "idx",
+            "item_var": "art",
+            "items": "{{ steps.parse_and_dedupe_xml.output[0].new_items if ((steps.parse_and_dedupe_xml.output | length) > 0) else [] }}",
+            "steps": [
+              {
+                "context": {
+                  "class_path": "news.article",
+                  "data": "{{ art.data }}",
+                  "external_key": "{{ art.external_key }}",
+                  "observed_at": "{{ art.observed_at }}",
+                  "tags": "{{ art.tags }}"
+                },
+                "depends_on": [],
+                "id": "upsert_one",
+                "on_error": "continue",
+                "tag_or_id": "system.data.upsert",
+                "type": "workflow_call"
+              }
+            ],
+            "type": "loop"
+          },
+          {
+            "depends_on": [
+              "upsert_new_articles"
+            ],
+            "id": "format_result",
+            "mapping": "{%- set meta = steps.validate_inputs.output[0] -%}{%- set p = steps.parse_and_dedupe_xml.output[0] if ((steps.parse_and_dedupe_xml.output | length) > 0) else {'well_formed': false, 'parsed_count': 0, 'skipped_existing_count': 0, 'new_count': 0} -%}{%- set loop_res = steps.upsert_new_articles.output if (steps.upsert_new_articles is defined and steps.upsert_new_articles.output is iterable and steps.upsert_new_articles.output is not string) else [] -%}{%- set ns = namespace(inserted=0, keys=[]) -%}{%- for it in loop_res -%}{%- set u = it.upsert_one.result if (it.upsert_one is defined and it.upsert_one.result is defined) else (it.upsert_one if it.upsert_one is defined else {}) -%}{%- if u.record is defined and u.record is mapping and u.record.external_key is defined -%}{%- set ns.inserted = ns.inserted + 1 -%}{%- set _ = ns.keys.append(u.record.external_key) -%}{%- endif -%}{%- endfor -%}{{ {'status': 'ok', 'feed_id': meta.feed_id, 'source_name': meta.source_name, 'well_formed_xml': p.well_formed, 'parsed_count': p.parsed_count, 'skipped_existing_count': p.skipped_existing_count, 'inserted_count': ns.inserted, 'inserted_keys': ns.keys} | tojson }}",
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "feed_one",
+        "tags": [
+          "component",
+          "news",
+          "ingest",
+          "rss"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_news_ingest_feed_one"
+      },
+      "description": "Fetches a single allow-listed RSS/RDF/Atom feed via http.request, parses XML in PostgreSQL, deduplicates canonical URLs, and upserts new news.article records.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "category_hint": {
+            "type": "string"
+          },
+          "endpoint_class_path": {
+            "type": "string"
+          },
+          "feed_id": {
+            "type": "string"
+          },
+          "max_articles_per_feed": {
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "path": {
+            "type": "string"
+          },
+          "source_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "feed_id",
+          "source_name",
+          "endpoint_class_path",
+          "path",
+          "category_hint",
+          "max_articles_per_feed"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_news_ingest_feed_one",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.ingest",
+      "tier": "primitive",
+      "title": "Ingest Single RSS/Atom Feed"
+    },
+    {
+      "allowed_surfaces": [
+        "uds",
+        "http",
+        "edge"
+      ],
+      "class_path": "news.ingest.rss",
+      "data": {
+        "ai_invokable": false,
+        "category": "ingest",
+        "cron_expression": "",
+        "default_role": "admin",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "query",
+            "depends_on": [],
+            "id": "validate_inputs",
+            "params": {
+              "params": [
+                "{{ (run.principal.principal_id | string) if (run.principal.principal_id is defined and run.principal.principal_id is string) else '' }}",
+                "{{ ((run.principal.role_id if (run.principal.role_id is defined and run.principal.role_id is not none and (run.principal.role_id | string | trim) != '') else (run.principal.role if (run.principal.role is defined and run.principal.role is not none) else '')) | string | trim) }}",
+                "{{ (run.context.max_articles_per_feed | string | trim) if (run.context.max_articles_per_feed is defined and run.context.max_articles_per_feed is not none and run.context.max_articles_per_feed is not boolean and (run.context.max_articles_per_feed is number or run.context.max_articles_per_feed is string)) else '' }}",
+                "{{ (run.context.feed_ids | tojson) if (run.context.feed_ids is defined and run.context.feed_ids is iterable and run.context.feed_ids is not string and run.context.feed_ids is not mapping) else ('__MISSING__' if (run.context.feed_ids is not defined or run.context.feed_ids is none) else '__INVALID__') }}"
+              ],
+              "query": "WITH inp AS MATERIALIZED (\n    SELECT\n        btrim($1::text) AS caller_pid,\n        lower(btrim($2::text)) AS caller_role,\n        btrim($3::text) AS raw_max_per_feed,\n        btrim($4::text) AS raw_feed_ids\n),\ncfg AS (\n    SELECT class_path, data\n    FROM public.catalog_nodes\n    WHERE kind = 'setting'\n      AND enabled = true\n      AND domain = 'news'\n      AND class_path = 'news.feeds'\n      AND public.fn_setting_value_error(data) = ''\n    LIMIT 1\n),\nparsed AS MATERIALIZED (\n    SELECT\n        i.*,\n        (i.caller_role = 'admin' OR i.caller_pid = 'system') AS is_auth,\n        (i.raw_max_per_feed <> '' AND pg_input_is_valid(i.raw_max_per_feed, 'integer')) AS max_is_int,\n        CASE WHEN i.raw_max_per_feed <> '' AND pg_input_is_valid(i.raw_max_per_feed, 'integer') THEN i.raw_max_per_feed::int ELSE -1 END AS max_articles,\n        (i.raw_feed_ids NOT IN ('', '__MISSING__', '__INVALID__')) AS feed_ids_provided,\n        (\n            i.raw_feed_ids IN ('', '__MISSING__')\n            OR (\n                i.raw_feed_ids <> '__INVALID__'\n                AND pg_input_is_valid(i.raw_feed_ids, 'jsonb')\n                AND jsonb_typeof(i.raw_feed_ids::jsonb) = 'array'\n                AND jsonb_array_length(i.raw_feed_ids::jsonb) > 0\n                AND NOT EXISTS (\n                    SELECT 1 FROM jsonb_array_elements(i.raw_feed_ids::jsonb) el\n                    WHERE jsonb_typeof(el) <> 'string' OR btrim(el #>> '{}') = ''\n                )\n            )\n        ) AS feed_ids_ok,\n        CASE\n            WHEN i.raw_feed_ids NOT IN ('', '__MISSING__', '__INVALID__')\n                 AND pg_input_is_valid(i.raw_feed_ids, 'jsonb')\n                 AND jsonb_typeof(i.raw_feed_ids::jsonb) = 'array'\n            THEN i.raw_feed_ids::jsonb\n            ELSE '[]'::jsonb\n        END AS feed_ids_jb,\n        c.data->'value' AS all_feeds\n    FROM inp i\n    LEFT JOIN cfg c ON true\n),\nselected AS MATERIALIZED (\n    SELECT\n        p.*,\n        (\n            p.all_feeds IS NOT NULL\n            AND jsonb_typeof(p.all_feeds) = 'array'\n            AND (\n                NOT p.feed_ids_provided\n                OR NOT p.feed_ids_ok\n                OR NOT EXISTS (\n                    SELECT 1\n                    FROM jsonb_array_elements_text(p.feed_ids_jb) AS req(fid)\n                    WHERE NOT EXISTS (\n                        SELECT 1 FROM jsonb_array_elements(p.all_feeds) AS f(obj)\n                        WHERE f.obj->>'id' = btrim(req.fid)\n                    )\n                )\n            )\n        ) AS known_feed_ids_ok,\n        COALESCE(\n            (\n                SELECT jsonb_agg(f.obj)\n                FROM jsonb_array_elements(COALESCE(p.all_feeds, '[]'::jsonb)) AS f(obj)\n                WHERE COALESCE((f.obj->>'enabled')::boolean, false) = true\n                  AND (\n                      NOT p.feed_ids_provided\n                      OR p.feed_ids_jb @> jsonb_build_array(f.obj->>'id')\n                  )\n            ),\n            '[]'::jsonb\n        ) AS target_feeds\n    FROM parsed p\n)\nSELECT\n    CASE\n        WHEN NOT s.is_auth THEN 1003\n        WHEN s.all_feeds IS NULL OR jsonb_typeof(s.all_feeds) <> 'array' THEN 1004\n        WHEN NOT s.max_is_int OR s.max_articles < 1 OR s.max_articles > 50 THEN 1004\n        WHEN NOT s.feed_ids_ok OR NOT s.known_feed_ids_ok THEN 1004\n        ELSE 0\n    END AS error_code,\n    CASE\n        WHEN NOT s.is_auth THEN '[1003] Forbidden: only admin or system may run news.ingest.rss.'\n        WHEN s.all_feeds IS NULL OR jsonb_typeof(s.all_feeds) <> 'array' THEN '[1004] Invalid or missing news.feeds catalog setting.'\n        WHEN NOT s.max_is_int OR s.max_articles < 1 OR s.max_articles > 50 THEN '[1004] Missing or invalid required max_articles_per_feed (1..50, zero-default policy).'\n        WHEN NOT s.feed_ids_ok THEN '[1004] Parameter feed_ids must be a non-empty array of feed IDs.'\n        WHEN NOT s.known_feed_ids_ok THEN '[1004] Parameter feed_ids contains an unknown feed ID.'\n        ELSE ''\n    END AS error_msg,\n    s.max_articles,\n    s.target_feeds\nFROM selected s;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) > 0 and steps.validate_inputs.output[0].error_code == 1003 }}",
+                "target": "fail_forbidden"
+              },
+              {
+                "expression": "{{ (steps.validate_inputs.output | length) == 0 or steps.validate_inputs.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              }
+            ],
+            "default": "ingest_feeds_loop",
+            "depends_on": [
+              "validate_inputs"
+            ],
+            "flow": "break",
+            "id": "route_valid",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_valid"
+            ],
+            "error_code": 1003,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if ((steps.validate_inputs.output | length) > 0) else '[1003] Forbidden.' }}",
+            "id": "fail_forbidden",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "route_valid"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.validate_inputs.output[0].error_msg if ((steps.validate_inputs.output | length) > 0) else '[1004] Invalid news.ingest.rss arguments.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "route_valid"
+            ],
+            "id": "ingest_feeds_loop",
+            "index_var": "idx",
+            "item_var": "f",
+            "items": "{{ steps.validate_inputs.output[0].target_feeds }}",
+            "steps": [
+              {
+                "context": {
+                  "category_hint": "{{ f.category_hint }}",
+                  "endpoint_class_path": "{{ f.endpoint }}",
+                  "feed_id": "{{ f.id }}",
+                  "max_articles_per_feed": "{{ steps.validate_inputs.output[0].max_articles }}",
+                  "path": "{{ f.path }}",
+                  "source_name": "{{ f.name }}"
+                },
+                "depends_on": [],
+                "id": "call_feed_one",
+                "on_error": "continue",
+                "tag_or_id": "news.ingest.feed_one",
+                "type": "workflow_call"
+              }
+            ],
+            "type": "loop"
+          },
+          {
+            "depends_on": [
+              "ingest_feeds_loop"
+            ],
+            "id": "format_result",
+            "mapping": "{%- set targets = steps.validate_inputs.output[0].target_feeds -%}{%- set loop_res = steps.ingest_feeds_loop.output if (steps.ingest_feeds_loop is defined and steps.ingest_feeds_loop.output is iterable and steps.ingest_feeds_loop.output is not string) else [] -%}{%- set ns = namespace(ok=0, err=0, parsed=0, skipped=0, inserted=0, details=[], keys=[]) -%}{%- for it in loop_res -%}{%- set r = it.call_feed_one.result if (it.call_feed_one is defined and it.call_feed_one.result is defined) else (it.call_feed_one if it.call_feed_one is defined else {}) -%}{%- if r is mapping and r.status is defined and r.status == 'ok' -%}{%- set ns.ok = ns.ok + 1 -%}{%- set ns.parsed = ns.parsed + (r.parsed_count if r.parsed_count is defined else 0) -%}{%- set ns.skipped = ns.skipped + (r.skipped_existing_count if r.skipped_existing_count is defined else 0) -%}{%- set ns.inserted = ns.inserted + (r.inserted_count if r.inserted_count is defined else 0) -%}{%- for k in (r.inserted_keys if r.inserted_keys is defined else []) -%}{%- set _ = ns.keys.append(k) -%}{%- endfor -%}{%- set _ = ns.details.append(r) -%}{%- else -%}{%- set ns.err = ns.err + 1 -%}{%- endif -%}{%- endfor -%}{{ {'status': 'ok', 'feeds_targeted': (targets | length), 'feeds_succeeded': ns.ok, 'feeds_failed': ns.err, 'parsed_count': ns.parsed, 'skipped_existing_count': ns.skipped, 'inserted_count': ns.inserted, 'inserted_keys': ns.keys, 'feeds': ns.details} | tojson }}",
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "rss",
+        "tags": [
+          "component",
+          "news",
+          "ingest",
+          "rss"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_news_ingest_rss"
+      },
+      "description": "Iterates enabled publishers from news.feeds via news.ingest.feed_one, isolating per-feed HTTP/XML errors.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "feed_ids": {
+            "description": "Optional subset of feed IDs from news.feeds to ingest.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "max_articles_per_feed": {
+            "description": "Maximum new articles per feed (explicit, zero-default).",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "max_articles_per_feed"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_news_ingest_rss",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.ingest",
+      "tier": "primitive",
+      "title": "Ingest All Enabled News RSS/Atom Feeds"
+    },
+    {
+      "allowed_surfaces": [
+        "cron",
+        "uds",
+        "http",
+        "edge"
+      ],
+      "class_path": "news.pipeline.sync",
+      "data": {
+        "ai_invokable": false,
+        "aliases": [],
+        "category": "pipeline",
+        "cron_expression": "52 */2 * * *",
+        "default_role": "admin",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "query",
+            "depends_on": [],
+            "id": "resolve_sync_policy",
+            "params": {
+              "params": [
+                "{{ (run.principal.principal_id | string) if (run.principal.principal_id is defined and run.principal.principal_id is string) else '' }}",
+                "{{ ((run.principal.role_id if (run.principal.role_id is defined and run.principal.role_id is not none and (run.principal.role_id | string | trim) != '') else (run.principal.role if (run.principal.role is defined and run.principal.role is not none) else '')) | string | trim) }}",
+                "{{ (run.surface if (run.surface is defined and run.surface is not none and (run.surface | string | trim) != '') else (run.caller if (run.caller is defined and run.caller is not none) else '')) | string | trim }}"
+              ],
+              "query": "WITH req AS (\n    SELECT unnest(ARRAY[\n        'news.pipeline_enabled',\n        'news.cognitive_profile',\n        'news.max_articles_per_feed',\n        'news.cluster_min_similarity',\n        'news.story_merge_min_similarity',\n        'news.cluster_window_hours',\n        'news.max_stories_per_run',\n        'news.policy_link_min_similarity'\n    ]) AS k\n),\ns_raw AS MATERIALIZED (\n    SELECT class_path, data\n    FROM public.catalog_nodes\n    WHERE kind = 'setting'\n      AND enabled = true\n      AND domain = 'news'\n      AND class_path IN (SELECT k FROM req)\n      AND public.fn_setting_value_error(data) = ''\n\n),\ns AS MATERIALIZED (\n    SELECT class_path, public.fn_resolve_setting(class_path) AS resolved\n    FROM s_raw\n),\ncfg AS (\n    SELECT\n        (SELECT lower(btrim(resolved->>'value')) FROM s WHERE class_path = 'news.pipeline_enabled') AS cfg_pipeline_enabled,\n        (SELECT btrim(resolved->>'value') FROM s WHERE class_path = 'news.cognitive_profile') AS model_profile,\n        (SELECT (resolved->>'value')::int FROM s WHERE class_path = 'news.max_articles_per_feed') AS max_articles_per_feed,\n        (SELECT (resolved->>'value')::double precision FROM s WHERE class_path = 'news.cluster_min_similarity') AS cluster_min_similarity,\n        (SELECT (resolved->>'value')::double precision FROM s WHERE class_path = 'news.story_merge_min_similarity') AS story_merge_min_similarity,\n        (SELECT (resolved->>'value')::int FROM s WHERE class_path = 'news.cluster_window_hours') AS cluster_window_hours,\n        (SELECT (resolved->>'value')::int FROM s WHERE class_path = 'news.max_stories_per_run') AS max_stories_per_run,\n        (SELECT (resolved->>'value')::double precision FROM s WHERE class_path = 'news.policy_link_min_similarity') AS policy_link_min_similarity,\n        array_to_string(ARRAY(SELECT k FROM req WHERE k <> 'news.pipeline_enabled' AND k NOT IN (SELECT class_path FROM s) ORDER BY k), ', ') AS cfg_missing\n),\ninp AS (\n    SELECT\n        btrim($1::text) AS caller_pid,\n        lower(btrim($2::text)) AS caller_role,\n        lower(btrim($3::text)) AS caller_surface,\n        (lower(btrim($3::text)) = 'cron') AS is_cron_run,\n        (lower(btrim($2::text)) = 'admin' OR btrim($1::text) = 'system') AS is_auth\n)\nSELECT\n    CASE\n        WHEN NOT i.is_auth THEN 1003\n        WHEN i.is_cron_run AND COALESCE(c.cfg_pipeline_enabled, '') NOT IN ('true', 'false') THEN 1004\n        WHEN i.is_cron_run AND c.cfg_pipeline_enabled = 'false' THEN 0\n        WHEN c.cfg_missing <> '' THEN 1004\n        ELSE 0\n    END AS error_code,\n    CASE\n        WHEN NOT i.is_auth THEN '[1003] Forbidden: only admin or system may invoke news.pipeline.sync.'\n        WHEN i.is_cron_run AND COALESCE(c.cfg_pipeline_enabled, '') NOT IN ('true', 'false') THEN '[1004] Missing, disabled, or invalid news.pipeline_enabled setting (zero-default policy).'\n        WHEN i.is_cron_run AND c.cfg_pipeline_enabled = 'false' THEN ''\n        WHEN c.cfg_missing <> '' THEN '[1004] Missing or invalid news.* catalog entries: ' || c.cfg_missing\n        ELSE ''\n    END AS error_msg,\n    (i.is_cron_run AND c.cfg_pipeline_enabled = 'false') AS skip_disabled,\n    COALESCE(c.model_profile, '') AS model_profile,\n    COALESCE(c.max_articles_per_feed, -1) AS max_articles_per_feed,\n    COALESCE(c.cluster_min_similarity, -1.0) AS cluster_min_similarity,\n    COALESCE(c.story_merge_min_similarity, -1.0) AS story_merge_min_similarity,\n    COALESCE(c.cluster_window_hours, -1) AS cluster_window_hours,\n    COALESCE(c.max_stories_per_run, -1) AS max_stories_per_run,\n    COALESCE(c.policy_link_min_similarity, -1.0) AS policy_link_min_similarity\nFROM inp i\nCROSS JOIN cfg c;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "cases": [
+              {
+                "expression": "{{ (steps.resolve_sync_policy.output | length) > 0 and steps.resolve_sync_policy.output[0].error_code == 1003 }}",
+                "target": "fail_forbidden"
+              },
+              {
+                "expression": "{{ (steps.resolve_sync_policy.output | length) == 0 or steps.resolve_sync_policy.output[0].error_code == 1004 }}",
+                "target": "fail_invalid"
+              },
+              {
+                "expression": "{{ steps.resolve_sync_policy.output[0].skip_disabled == true }}",
+                "target": "format_pipeline_disabled"
+              }
+            ],
+            "default": "run_ingest",
+            "depends_on": [
+              "resolve_sync_policy"
+            ],
+            "flow": "break",
+            "id": "route_policy",
+            "mode": "distinct",
+            "type": "switch"
+          },
+          {
+            "depends_on": [
+              "route_policy"
+            ],
+            "error_code": 1003,
+            "error_message": "{{ steps.resolve_sync_policy.output[0].error_msg if ((steps.resolve_sync_policy.output | length) > 0) else '[1003] Forbidden.' }}",
+            "id": "fail_forbidden",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "route_policy"
+            ],
+            "error_code": 1004,
+            "error_message": "{{ steps.resolve_sync_policy.output[0].error_msg if ((steps.resolve_sync_policy.output | length) > 0) else '[1004] Invalid settings.' }}",
+            "id": "fail_invalid",
+            "type": "fail"
+          },
+          {
+            "context": {
+              "max_articles_per_feed": "{{ steps.resolve_sync_policy.output[0].max_articles_per_feed }}"
+            },
+            "depends_on": [
+              "route_policy"
+            ],
+            "id": "run_ingest",
+            "tag_or_id": "news.ingest.rss",
+            "type": "workflow_call"
+          },
+          {
+            "context": {
+              "cluster_min_similarity": "{{ steps.resolve_sync_policy.output[0].cluster_min_similarity }}",
+              "cluster_window_hours": "{{ steps.resolve_sync_policy.output[0].cluster_window_hours }}",
+              "max_stories_per_run": "{{ steps.resolve_sync_policy.output[0].max_stories_per_run }}",
+              "model_profile": "{{ steps.resolve_sync_policy.output[0].model_profile }}",
+              "policy_link_min_similarity": "{{ steps.resolve_sync_policy.output[0].policy_link_min_similarity }}",
+              "story_merge_min_similarity": "{{ steps.resolve_sync_policy.output[0].story_merge_min_similarity }}"
+            },
+            "depends_on": [
+              "run_ingest"
+            ],
+            "id": "run_synthesize",
+            "on_error": "continue",
+            "tag_or_id": "news.analyze.synthesize",
+            "type": "workflow_call"
+          },
+          {
+            "context": {
+              "dry_run": false
+            },
+            "depends_on": [
+              "run_synthesize"
+            ],
+            "id": "run_digest_publish",
+            "on_error": "continue",
+            "tag_or_id": "news.digest.publish",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "run_digest_publish"
+            ],
+            "id": "format_result",
+            "mapping": {
+              "digest": "{{ steps.run_digest_publish.output.result if (steps.run_digest_publish is defined and steps.run_digest_publish.output is defined and steps.run_digest_publish.output.result is defined) else {} }}",
+              "ingest": "{{ steps.run_ingest.output.result if (steps.run_ingest.output is defined and steps.run_ingest.output.result is defined) else {} }}",
+              "status": "ok",
+              "synthesize": "{{ steps.run_synthesize.output.result if (steps.run_synthesize is defined and steps.run_synthesize.output is defined and steps.run_synthesize.output.result is defined) else {} }}"
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "route_policy"
+            ],
+            "id": "format_pipeline_disabled",
+            "mapping": {
+              "domain": "news",
+              "reason": "pipeline_disabled",
+              "status": "skipped",
+              "workflow": "news.pipeline.sync"
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "sync",
+        "tags": [
+          "system",
+          "pipeline",
+          "news",
+          "cron",
+          "housekeeping"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_news_pipeline_sync"
+      },
+      "description": "Scheduled news pipeline (52 */2 * * *): validates news.* settings, ingests enabled RSS/Atom feeds, synthesizes factual briefs via configured AI profile, and triggers news.digest.publish.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {
+        "properties": {},
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_news_pipeline_sync",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.pipeline",
+      "tier": "primitive",
+      "title": "Sync News Feeds, Synthesize Stories & Publish Digest"
+    },
+    {
+      "allowed_surfaces": [
+        "boot",
+        "uds",
+        "http",
+        "edge"
+      ],
+      "class_path": "news.portal.launch",
+      "data": {
+        "ai_invokable": false,
+        "category": "portal",
+        "cron_expression": "",
+        "default_role": "admin",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "context": {
+              "worker_class_path": "news.portal"
+            },
+            "depends_on": [],
+            "id": "delegate_gateway_launch",
+            "output_key": "result",
+            "tag_or_id": "http.gateway.launch",
+            "type": "workflow_call"
+          }
+        ],
+        "tag": "launch",
+        "tags": [
+          "system",
+          "news",
+          "gateway"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_news_portal_launch"
+      },
+      "description": "Launches the air-gapped news.portal WAN worker via http.gateway.launch.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {
+        "properties": {},
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_news_portal_launch",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.portal",
+      "tier": "primitive",
+      "title": "Launch FlockV News Digest Reader"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "news.portal.public_rpc",
+      "data": {
+        "auth_mode": "public",
+        "direction": "inbound",
+        "http_method": "POST",
+        "request_mapping": {},
+        "route_path": "/api/public/{class_path:.+}",
+        "run_as_principal": "ident_guest",
+        "static_context": {},
+        "target_workflow": "*",
+        "worker_class_path": "news.portal"
+      },
+      "description": "Public inbound wildcard endpoint restricted strictly to news.dashboard.* by worker allowed_class_paths.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "endpoint",
+      "node_id": "ep_news_portal_public_rpc",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news.portal",
+      "tier": "system",
+      "title": "Public Read-Only News RPC"
+    }
+  ],
+  "profiles": [],
+  "scope_mode": "domains",
+  "seed_skills": [],
+  "settings": [
+    {
+      "class_path": "news.cluster_max_articles",
+      "data": {
+        "description": "Maximum number of articles grouped and passed into news.analyze.cluster_one synthesis (2..48).",
+        "max": 48,
+        "min": 2,
+        "value": 16,
+        "value_type": "integer"
+      },
+      "description": "Maximum number of articles grouped and passed into news.analyze.cluster_one synthesis (2..48).",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "setting",
+      "node_id": "set_news_cluster_max_articles",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "News Cluster Max Articles"
+    },
+    {
+      "class_path": "news.cluster_min_similarity",
+      "data": {
+        "description": "Minimum pgvector cosine similarity to group unclustered news.article items into a story.",
+        "max": 0.99,
+        "min": 0.3,
+        "value": 0.72,
+        "value_type": "number"
+      },
+      "description": "Minimum pgvector cosine similarity to group unclustered news.article items into a story.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "setting",
+      "node_id": "set_news_cluster_min_similarity",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "Cluster Cosine Similarity Threshold"
+    },
+    {
+      "class_path": "news.cluster_window_hours",
+      "data": {
+        "description": "Age window in hours for grouping related articles into multi-source clusters.",
+        "max": 168,
+        "min": 6,
+        "value": 72,
+        "value_type": "integer"
+      },
+      "description": "Age window in hours for grouping related articles into multi-source clusters.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "setting",
+      "node_id": "set_news_cluster_window_hours",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "Clustering Lookback Window (Hours)"
+    },
+    {
+      "class_path": "news.cognitive_profile",
+      "data": {
+        "description": "Cognitive profile used for AI json_schema news clustering & synthesis.",
+        "value": "default",
+        "value_type": "string"
+      },
+      "description": "Cognitive profile used for AI json_schema news clustering & synthesis.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "setting",
+      "node_id": "set_news_cognitive_profile",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "News Synthesis Cognitive Profile"
+    },
+    {
+      "class_path": "news.digest_enabled",
+      "data": {
+        "description": "Master switch enabling automated digest publishing onto news:feed:digest.",
+        "value": false,
+        "value_type": "boolean"
+      },
+      "description": "Master switch enabling automated digest publishing onto news:feed:digest.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "setting",
+      "node_id": "set_news_digest_enabled",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "Enable News Digest Dispatch"
+    },
+    {
+      "class_path": "news.digest_max_per_run",
+      "data": {
+        "description": "Maximum story briefs published per news.digest.publish run.",
+        "max": 20,
+        "min": 1,
+        "value": 5,
+        "value_type": "integer"
+      },
+      "description": "Maximum story briefs published per news.digest.publish run.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "setting",
+      "node_id": "set_news_digest_max_per_run",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "Digest Max Briefs Per Run"
+    },
+    {
+      "class_path": "news.digest_min_importance",
+      "data": {
+        "description": "Minimum importance_score (0..100) required before publishing to news:feed:digest.",
+        "max": 100,
+        "min": 0,
+        "value": 65,
+        "value_type": "integer"
+      },
+      "description": "Minimum importance_score (0..100) required before publishing to news:feed:digest.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "setting",
+      "node_id": "set_news_digest_min_importance",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "Digest Minimum Importance Score"
+    },
+    {
+      "class_path": "news.feeds",
+      "data": {
+        "description": "JSON array of enabled publisher feed definitions ({id, name, endpoint, path, category_hint, enabled}).",
+        "value": [
+          {
+            "category_hint": "us_policy",
+            "enabled": true,
+            "endpoint": "news.api.npr",
+            "id": "npr_news",
+            "name": "NPR News",
+            "path": "/1001/rss.xml"
+          },
+          {
+            "category_hint": "world",
+            "enabled": true,
+            "endpoint": "news.api.bbc",
+            "id": "bbc_world",
+            "name": "BBC World",
+            "path": "/news/world/rss.xml"
+          },
+          {
+            "category_hint": "economy",
+            "enabled": true,
+            "endpoint": "news.api.bbc",
+            "id": "bbc_business",
+            "name": "BBC Business",
+            "path": "/news/business/rss.xml"
+          },
+          {
+            "category_hint": "us_policy",
+            "enabled": true,
+            "endpoint": "news.api.pbs",
+            "id": "pbs_newshour",
+            "name": "PBS NewsHour",
+            "path": "/newshour/feeds/rss/headlines"
+          },
+          {
+            "category_hint": "world",
+            "enabled": true,
+            "endpoint": "news.api.guardian",
+            "id": "guardian_world",
+            "name": "The Guardian World",
+            "path": "/world/rss"
+          },
+          {
+            "category_hint": "technology",
+            "enabled": true,
+            "endpoint": "news.api.arstechnica",
+            "id": "arstechnica",
+            "name": "Ars Technica",
+            "path": "/arstechnica/index"
+          },
+          {
+            "category_hint": "technology",
+            "enabled": true,
+            "endpoint": "news.api.theverge",
+            "id": "theverge",
+            "name": "The Verge",
+            "path": "/rss/index.xml"
+          },
+          {
+            "category_hint": "science",
+            "enabled": true,
+            "endpoint": "news.api.sciencedaily",
+            "id": "sciencedaily",
+            "name": "ScienceDaily",
+            "path": "/rss/all.xml"
+          },
+          {
+            "category_hint": "economy",
+            "enabled": true,
+            "endpoint": "news.api.fedreserve",
+            "id": "fed_reserve",
+            "name": "Federal Reserve Press",
+            "path": "/feeds/press_all.xml"
+          }
+        ],
+        "value_type": "json"
+      },
+      "description": "JSON array of enabled publisher feed definitions ({id, name, endpoint, path, category_hint, enabled}).",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "setting",
+      "node_id": "set_news_feeds",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "RSS & Atom Starter Feeds"
+    },
+    {
+      "class_path": "news.max_articles_per_feed",
+      "data": {
+        "description": "Maximum new items ingested per RSS/Atom feed per sync run.",
+        "max": 50,
+        "min": 1,
+        "value": 15,
+        "value_type": "integer"
+      },
+      "description": "Maximum new items ingested per RSS/Atom feed per sync run.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "setting",
+      "node_id": "set_news_max_articles_per_feed",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "Max Articles Per Feed"
+    },
+    {
+      "class_path": "news.max_stories_per_run",
+      "data": {
+        "description": "Maximum unclustered story clusters synthesized per pipeline execution.",
+        "max": 25,
+        "min": 1,
+        "value": 6,
+        "value_type": "integer"
+      },
+      "description": "Maximum unclustered story clusters synthesized per pipeline execution.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "setting",
+      "node_id": "set_news_max_stories_per_run",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "Max Stories Per Run"
+    },
+    {
+      "class_path": "news.pipeline_enabled",
+      "data": {
+        "description": "Master cron kill switch gating GPU/embedding news cron workflow (news.pipeline.sync). Seeded false; manual admin invocations remain allowed.",
+        "value": false,
+        "value_type": "boolean"
+      },
+      "description": "Master cron kill switch gating GPU/embedding news cron workflow (news.pipeline.sync). Seeded false; manual admin invocations remain allowed.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "setting",
+      "node_id": "set_news_pipeline_enabled",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "Enable Scheduled News Pipeline"
+    },
+    {
+      "class_path": "news.policy_link_min_similarity",
+      "data": {
+        "description": "Minimum pgvector similarity between a synthesized news.story and legislation.bill / legislation.rule records to link related_policy.",
+        "max": 0.99,
+        "min": 0.5,
+        "value": 0.78,
+        "value_type": "number"
+      },
+      "description": "Minimum pgvector similarity between a synthesized news.story and legislation.bill / legislation.rule records to link related_policy.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "setting",
+      "node_id": "set_news_policy_link_min_similarity",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "Cross-Domain Policy Link Similarity Threshold"
+    },
+    {
+      "class_path": "news.story_merge_min_similarity",
+      "data": {
+        "description": "Minimum pgvector cosine similarity to merge newly arrived unclustered news.article items into an existing recent news.story instead of creating a duplicate story.",
+        "max": 0.99,
+        "min": 0.5,
+        "value": 0.8,
+        "value_type": "number"
+      },
+      "description": "Minimum pgvector cosine similarity to merge newly arrived unclustered news.article items into an existing recent news.story instead of creating a duplicate story.",
+      "domain": "news",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "setting",
+      "node_id": "set_news_story_merge_min_similarity",
+      "output_schema": {},
+      "owner_principal_id": "system",
+      "parent_class_path": "news",
+      "tier": "system",
+      "title": "Story Merge Cosine Similarity Threshold"
+    }
+  ],
+  "workpools": []
+}

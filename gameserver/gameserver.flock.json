@@ -1,0 +1,3098 @@
+{
+  "auth_providers": [],
+  "bundle_version": "2.0",
+  "counts": {
+    "auth_providers": 0,
+    "engines": 0,
+    "modes": 0,
+    "nodes": 18,
+    "profiles": 0,
+    "seed_skills": 0,
+    "settings": 1,
+    "workpools": 0
+  },
+  "domains": [
+    "gameserver"
+  ],
+  "engines": [],
+  "include_settings": true,
+  "modes": [],
+  "nodes": [
+    {
+      "allowed_surfaces": [],
+      "class_path": "gameserver",
+      "data": {
+        "color": "#22c55e",
+        "description": "Game Server Telemetry & Bridge domain",
+        "domain": "gameserver",
+        "icon": "\ud83c\udfae",
+        "is_locked": true,
+        "package_handlers": [],
+        "ring_tier": 1,
+        "title": "Game Server Telemetry & Bridge"
+      },
+      "description": "Game Server Telemetry & Bridge domain",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "domain",
+      "node_id": "dom_gameserver",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "$INSTANCE",
+      "tier": "system",
+      "title": "Game Server Telemetry & Bridge"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "gameserver.chat",
+      "data": {
+        "auto_created": true,
+        "segment": "chat"
+      },
+      "description": "Hierarchical class node gameserver.chat",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "class",
+      "node_id": "cls_gameserver_chat",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "gameserver",
+      "tier": "system",
+      "title": "Chat"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "gameserver.engine",
+      "data": {
+        "associated_skills": [
+          "skill_gameserver_7dtd_ul"
+        ],
+        "category": "engine"
+      },
+      "description": "Catalog entity specifications for supported dedicated game server engines.",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "class",
+      "node_id": "cls_gameserver_engine",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "gameserver",
+      "tier": "system",
+      "title": "Game Server Engine Definitions"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "gameserver.instance",
+      "data": {
+        "category": "instance"
+      },
+      "description": "Generic engine-driven game server container launch and instance management.",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "class",
+      "node_id": "cls_gameserver_instance",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "gameserver",
+      "tier": "system",
+      "title": "Game Server Instance Orchestration"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "gameserver.7dtd_ul",
+      "data": {
+        "category": "gaming",
+        "criteria": {
+          "domain": "gameserver",
+          "engine": "7dtd-ul"
+        },
+        "description": "Catalog search and Telnet/RCON administration for 7 Days to Die (Undead Legacy) servers.",
+        "entity_type": "skill",
+        "icon": "\ud83c\udfae",
+        "instructions": "Active Room Skill: 7 Days to Die (Undead Legacy) [engine: 7dtd-ul]\n- Tool Call Formatting: When invoking a tool, emit ONLY the fenced JSON tool_call block without surrounding prose. Save your reply for after tool execution completes.\n- In-Game Chat Brevity: When `active_game_instance` is present on `<environment>`, the user is reading a small in-game chat box\u2014keep replies concise (1-2 short sentences) and skip redundant post-command verification calls once a command succeeds.\n1. Crafting Recipes, Ingredients, Items & Blocks (`gameserver.engine.search`):\n   - Call `gameserver.engine.search` with `{\"query\": \"<search_term>\", \"engine\": \"7dtd-ul\"}`.\n   - Prefer recipes/items from `Mods/UndeadLegacy/...` over vanilla `Data/Config/...`.\n2. Server Administration & RCON/Telnet Console (`gameserver.instance.exec`):\n   - Target `room_id` and `game_slug` from `<room_artifacts>` (where the requesting user is listed in `players`, or `active_game_instance`).\n   - Check current in-game day and time: `{\"room_id\": \"...\", \"game_slug\": \"...\", \"command\": \"gettime\"}` (returns e.g. `Day 2, 04:12`).\n   - Set in-game time: `{\"room_id\": \"...\", \"game_slug\": \"...\", \"command\": \"settime <day> <hour> <minute>\"}` using 3 space-separated integers (e.g. `settime 2 7 0` sets Day 2 to 07:00). Run `gettime` first if you do not know the current day number.\n   - List online players, EntityIDs, and (x, y, z) coordinates: `{\"room_id\": \"...\", \"game_slug\": \"...\", \"command\": \"listplayers\"}`.\n   - Teleport a player: `{\"room_id\": \"...\", \"game_slug\": \"...\", \"command\": \"teleport <in_game_handle_or_entity_id> <x> <y> <z>\"}` (3 integer coordinates) or `teleport <player1> <player2>`.\n   - Inspect syntax for any unknown console command: `{\"room_id\": \"...\", \"game_slug\": \"...\", \"command\": \"help <command>\"}`.",
+        "name": "7 Days to Die (Undead Legacy)",
+        "owner_principal_id": "principal_operator",
+        "scope": "global:skills",
+        "skill_id": "skill_gameserver_7dtd_ul",
+        "tool_stems": []
+      },
+      "description": "Catalog search and Telnet/RCON administration for 7 Days to Die (Undead Legacy) servers.",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "skill",
+      "node_id": "skill_gameserver_7dtd_ul",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "gameserver",
+      "tier": "system",
+      "title": "7 Days to Die (Undead Legacy)"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "gameserver.game",
+      "data": {
+        "artifact_kind": "gameserver",
+        "class_path_prefix": "gameserver.game",
+        "creatable": true,
+        "creatable_in_personal": false,
+        "creatable_in_room": true,
+        "create_fields": [
+          {
+            "key": "engine",
+            "label": "Game Engine",
+            "required": true,
+            "type": "catalog_select"
+          },
+          {
+            "key": "game_slug",
+            "label": "Instance Slug",
+            "placeholder": "e.g. my-server-1",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "key": "server_name",
+            "label": "Server Display Name",
+            "placeholder": "Uses engine default_server_name if blank",
+            "required": false,
+            "type": "text"
+          },
+          {
+            "key": "server_port",
+            "label": "Server Port",
+            "placeholder": "Engine default",
+            "required": false,
+            "type": "number"
+          },
+          {
+            "default": true,
+            "key": "broadcast_events",
+            "label": "Broadcast joins, leaves, and death telemetry to room",
+            "required": false,
+            "type": "checkbox"
+          }
+        ],
+        "create_mode": "workflow",
+        "create_workflow": "gameserver.instance.launch",
+        "custom_buttons": [
+          {
+            "id": "launch",
+            "label": "\u25b6 Launch",
+            "params_map": {
+              "broadcast_events": "metadata.broadcast_events",
+              "engine": "metadata.engine",
+              "game_slug": "metadata.game_slug",
+              "room_id": "room_id",
+              "server_name": "metadata.server_name",
+              "server_port": "metadata.server_port"
+            },
+            "show_when": {
+              "metadata_field": "status",
+              "not_equals": "connected"
+            },
+            "style": "primary",
+            "workflow": "gameserver.instance.launch"
+          },
+          {
+            "id": "stop",
+            "label": "\u23f9 Stop",
+            "params_map": {
+              "engine": "metadata.engine",
+              "game_slug": "metadata.game_slug",
+              "room_id": "room_id"
+            },
+            "show_when": {
+              "equals": "connected",
+              "metadata_field": "status"
+            },
+            "style": "danger",
+            "workflow": "gameserver.instance.stop"
+          }
+        ],
+        "extends": "system.container",
+        "icon": "\ud83c\udfae",
+        "label": "Game",
+        "legacy_mode": "launch_gameserver",
+        "match_kinds": [
+          "gameserver"
+        ],
+        "options_query": {
+          "domain": "gameserver",
+          "label_field": "title",
+          "parent_class_path": "gameserver.engine",
+          "value_field": "engine_slug"
+        },
+        "order_idx": 70,
+        "submit_label": "\ud83c\udfae Launch Server",
+        "subtype_id": "gameserver"
+      },
+      "description": "Dedicated game server container inheriting base container viewer contract from system.artifact.container.",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "artifact",
+      "node_id": "art_gameserver_instance",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "gameserver",
+      "tier": "system",
+      "title": "Game"
+    },
+    {
+      "allowed_surfaces": [
+        "bus",
+        "uds"
+      ],
+      "class_path": "gameserver.chat.egress",
+      "data": {
+        "ai_invokable": false,
+        "category": "chat",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "room:*:stream",
+        "is_template": false,
+        "max_iterations": 4,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "depends_on": [],
+            "id": "check_active_game_session",
+            "key": "gameserver:active_slug:{{ run.context.room_id }}",
+            "op": "get",
+            "output_key": "active_slug",
+            "type": "ephemeral_state"
+          },
+          {
+            "depends_on": [
+              "check_active_game_session"
+            ],
+            "expression": "{% set d = run.context.data if (run.context.data is defined and run.context.data is mapping) else {} %}{% set m = run.context.metadata if (run.context.metadata is defined and run.context.metadata is mapping) else {} %}{% set dm = d.metadata if (d.metadata is defined and d.metadata is mapping) else {} %}{% set ev_t = ((run.context.type if (run.context.type is defined and run.context.type) else (d.type if (d.type is defined and d.type) else '')) | string | trim | upper) %}{% set ev_ok = (ev_t == '' or ev_t == 'ROOM_MESSAGE') %}{% set from_gs = (run.context.from_game_slug if (run.context.from_game_slug is defined and run.context.from_game_slug) else (d.from_game_slug if (d.from_game_slug is defined and d.from_game_slug) else '')) %}{% set src_flat = (run.context.source if (run.context.source is defined and run.context.source) else '') %}{% set src_nested = (d.source if (d.source is defined and d.source) else '') %}{% set src_m = (m.source if (m.source is defined and m.source) else '') %}{% set src_dm = (dm.source if (dm.source is defined and dm.source) else '') %}{% set is_echo = (from_gs or src_flat == 'gameserver' or src_nested == 'gameserver' or src_m == 'gameserver' or src_dm == 'gameserver') %}{% set raw_txt = (run.context.content if (run.context.content is defined and run.context.content) else (d.content if (d.content is defined and d.content) else (run.context.reply if (run.context.reply is defined and run.context.reply) else (d.reply if (d.reply is defined and d.reply) else '')))) | string %}{% set txt = ((raw_txt | regex_replace('[\\x00-\\x1f\\x7f]+', ' ')) | trim) %}{{ True if (run.context.active_slug and ev_ok and (not is_echo) and (txt | length) > 0) else False }}",
+            "id": "guard_game_relay",
+            "on_false": "skip_relay",
+            "on_true": "format_game_chat_cmd",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_game_relay"
+            ],
+            "id": "format_game_chat_cmd",
+            "mapping": {
+              "chunks": "{% set d = run.context.data if (run.context.data is defined and run.context.data is mapping) else {} %}{% set s_raw = run.context.display_name if (run.context.display_name is defined and run.context.display_name) else (run.context.sender if (run.context.sender is defined and run.context.sender) else (d.display_name if (d.display_name is defined and d.display_name) else (d.sender if (d.sender is defined and d.sender) else (run.context.author_display_name if (run.context.author_display_name is defined and run.context.author_display_name) else (d.author_display_name if (d.author_display_name is defined and d.author_display_name) else (run.context.author_principal_id if (run.context.author_principal_id is defined and run.context.author_principal_id) else (d.author_principal_id if (d.author_principal_id is defined and d.author_principal_id) else ''))))))) %}{% set clean_sender = ((s_raw | regex_replace('[\\x00-\\x1f\\x7f\"\\\\\\[\\]]+', ' ')) | trim) %}{% set prefix = ('[' ~ clean_sender ~ '] ') if clean_sender else '' %}{% set raw_msg = (run.context.content if (run.context.content is defined and run.context.content) else (d.content if (d.content is defined and d.content) else (run.context.reply if (run.context.reply is defined and run.context.reply) else (d.reply if (d.reply is defined and d.reply) else '')))) | string %}{% set msg_ctrl = (raw_msg | regex_replace('[\\x00-\\x1f\\x7f]+', ' ')).replace('\"', \"'\").replace('\\\\', '/') %}{% set words = msg_ctrl.split() %}{% set ns = namespace(chunks=[], cur='', overflow=false) %}{% for w in words %}{% if not ns.overflow %}{% set rem_w = (w[:217] ~ '...') if (w | length) > 220 else w %}{% set cand = (ns.cur ~ ' ' ~ rem_w) if ns.cur else rem_w %}{% if (cand | length) <= 220 %}{% set ns.cur = cand %}{% elif (ns.chunks | length) < 2 %}{% set _ = ns.chunks.append(ns.cur) %}{% set ns.cur = rem_w %}{% else %}{% set _ = ns.chunks.append((ns.cur[:217] ~ '...') if (ns.cur | length) > 217 else (ns.cur ~ '...')) %}{% set ns.cur = '' %}{% set ns.overflow = true %}{% endif %}{% endif %}{% endfor %}{% if ns.cur and (not ns.overflow) %}{% if (ns.chunks | length) < 3 %}{% set _ = ns.chunks.append(ns.cur) %}{% else %}{% set ns.overflow = true %}{% endif %}{% endif %}{% set out_cmds = [] %}{% for ch in ns.chunks %}{% set _ = out_cmds.append('say \"' ~ prefix ~ ch ~ '\"') %}{% endfor %}{{ out_cmds | tojson }}",
+              "game_slug": "{{ run.context.active_slug }}",
+              "room_id": "{{ run.context.room_id }}"
+            },
+            "output_key": "chat_cmd",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "format_game_chat_cmd"
+            ],
+            "id": "pick_chat_chunk",
+            "mapping": {
+              "command": "{% set iter_n = (graph.iterations.pick_chat_chunk | int) if (graph is defined and graph.iterations is defined and graph.iterations.pick_chat_chunk is defined) else 1 %}{% set idx = (iter_n - 1) if iter_n > 0 else 0 %}{% set chunks = steps.format_game_chat_cmd.chat_cmd.chunks %}{{ chunks[idx] if idx < (chunks | length) else '' }}",
+              "meta": "{% set iter_n = (graph.iterations.pick_chat_chunk | int) if (graph is defined and graph.iterations is defined and graph.iterations.pick_chat_chunk is defined) else 1 %}{% set idx = (iter_n - 1) if iter_n > 0 else 0 %}{% set chunks = steps.format_game_chat_cmd.chat_cmd.chunks %}{{ {'index': idx, 'total': (chunks | length), 'has_more': ((idx + 1) < (chunks | length))} | tojson }}"
+            },
+            "output_key": "chunk",
+            "type": "transform"
+          },
+          {
+            "class_path": "gameserver.instance.exec",
+            "depends_on": [
+              "pick_chat_chunk"
+            ],
+            "id": "forward_chat_to_game",
+            "output_key": "game_chat_sent",
+            "params": {
+              "command": "{{ steps.pick_chat_chunk.chunk.command }}",
+              "game_slug": "{{ steps.format_game_chat_cmd.chat_cmd.game_slug }}",
+              "room_id": "{{ steps.format_game_chat_cmd.chat_cmd.room_id }}"
+            },
+            "tag_or_id": "gameserver.instance.exec",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "forward_chat_to_game"
+            ],
+            "expression": "{{ True if steps.pick_chat_chunk.chunk.meta.has_more else False }}",
+            "id": "check_more_chunks",
+            "on_false": "relay_complete",
+            "on_true": "pick_chat_chunk",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "check_more_chunks"
+            ],
+            "id": "relay_complete",
+            "mapping": {
+              "sent_chunks": "{{ steps.format_game_chat_cmd.chat_cmd.chunks | length }}",
+              "status": "ok"
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "guard_game_relay"
+            ],
+            "id": "skip_relay",
+            "mapping": {
+              "skipped": true
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "egress",
+        "tags": [
+          "component",
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_gameserver_chat_egress"
+      },
+      "description": "Subscribes to room:*:stream and relays room messages into an active game server instance if bound.",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "workflow",
+      "node_id": "wf_gameserver_chat_egress",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "gameserver.chat",
+      "tier": "primitive",
+      "title": "Game Server Room Chat Egress Bridge"
+    },
+    {
+      "allowed_surfaces": [
+        "bus",
+        "uds"
+      ],
+      "class_path": "gameserver.chat.ingress",
+      "data": {
+        "ai_invokable": false,
+        "category": "chat",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "gameserver:*:stream",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "depends_on": [],
+            "id": "query_broadcast_setting",
+            "on_error": "continue",
+            "op": "read",
+            "output_key": "manifest_setting",
+            "path": "/data/rooms/{{ run.context.room_id }}/games/{{ run.context.game_slug if (run.context.game_slug is defined and run.context.game_slug) else '7dtd-0' }}/instance.json",
+            "type": "file_op"
+          },
+          {
+            "depends_on": [],
+            "id": "read_game_session",
+            "key": "gameserver:session:{{ run.context.room_id }}:{{ run.context.game_slug if (run.context.game_slug is defined and run.context.game_slug) else '7dtd-0' }}",
+            "on_error": "continue",
+            "op": "get",
+            "output_key": "game_session_raw",
+            "type": "ephemeral_state"
+          },
+          {
+            "depends_on": [],
+            "field": "{{ run.context.platform_id if (run.context.platform_id is defined and run.context.platform_id) else (run.context.sender if (run.context.sender is defined and run.context.sender) else (run.context.player_name if (run.context.player_name is defined and run.context.player_name) else '')) }}",
+            "id": "lookup_platform_principal",
+            "key": "auth:platform_to_user",
+            "on_error": "continue",
+            "op": "hget",
+            "output_key": "mapped_principal",
+            "type": "ephemeral_state"
+          },
+          {
+            "depends_on": [],
+            "field": "{{ run.context.player_name if (run.context.player_name is defined and run.context.player_name) else (run.context.sender if (run.context.sender is defined and run.context.sender) else '') }}",
+            "id": "lookup_playername_principal",
+            "key": "auth:platform_to_user",
+            "on_error": "continue",
+            "op": "hget",
+            "output_key": "mapped_name_principal",
+            "type": "ephemeral_state"
+          },
+          {
+            "depends_on": [],
+            "id": "resolve_ingress_event",
+            "mapping": {
+              "ev_type": "{{ (run.context.type if (run.context.type is defined and run.context.type) else (run.context.event_type if (run.context.event_type is defined and run.context.event_type) else 'GAME_CHAT')) | upper }}",
+              "game_slug": "{{ (run.context.game_slug | string | trim) if (run.context.game_slug is defined and run.context.game_slug) else '7dtd-0' }}",
+              "player_name": "{{ (run.context.player_name if (run.context.player_name is defined and run.context.player_name) else (run.context.sender if (run.context.sender is defined and run.context.sender) else '')) | string | trim }}"
+            },
+            "output_key": "ingress",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "resolve_ingress_event"
+            ],
+            "expression": "{{ True if (steps.resolve_ingress_event.ingress.ev_type in ('PLAYER_JOIN', 'GAME_CHAT') and steps.resolve_ingress_event.ingress.player_name and steps.resolve_ingress_event.ingress.player_name != 'Server') else False }}",
+            "id": "route_roster_add",
+            "on_false": "route_roster_rem",
+            "on_true": "atomic_player_sadd",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "route_roster_add"
+            ],
+            "id": "atomic_player_sadd",
+            "key": "gameserver:players:{{ run.context.room_id }}:{{ steps.resolve_ingress_event.ingress.game_slug }}",
+            "on_error": "continue",
+            "op": "sadd",
+            "output_key": "sadd_res",
+            "type": "ephemeral_state",
+            "value": "{{ steps.resolve_ingress_event.ingress.player_name }}"
+          },
+          {
+            "depends_on": [
+              "route_roster_add"
+            ],
+            "expression": "{{ True if (steps.resolve_ingress_event.ingress.ev_type in ('PLAYER_DISCONNECT', 'PLAYER_LEAVE') and steps.resolve_ingress_event.ingress.player_name) else False }}",
+            "id": "route_roster_rem",
+            "on_false": "roster_gate_noop",
+            "on_true": "atomic_player_srem",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "route_roster_rem"
+            ],
+            "id": "atomic_player_srem",
+            "key": "gameserver:players:{{ run.context.room_id }}:{{ steps.resolve_ingress_event.ingress.game_slug }}",
+            "on_error": "continue",
+            "op": "srem",
+            "output_key": "srem_res",
+            "type": "ephemeral_state",
+            "value": "{{ steps.resolve_ingress_event.ingress.player_name }}"
+          },
+          {
+            "depends_on": [
+              "route_roster_rem"
+            ],
+            "id": "roster_gate_noop",
+            "mapping": {
+              "noop": true
+            },
+            "output_key": "noop_res",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "atomic_player_sadd",
+              "atomic_player_srem",
+              "roster_gate_noop"
+            ],
+            "id": "read_active_players_set",
+            "key": "gameserver:players:{{ run.context.room_id }}:{{ steps.resolve_ingress_event.ingress.game_slug }}",
+            "on_error": "continue",
+            "op": "smembers",
+            "output_key": "players_set",
+            "type": "ephemeral_state"
+          },
+          {
+            "depends_on": [
+              "query_broadcast_setting",
+              "read_game_session",
+              "lookup_platform_principal",
+              "lookup_playername_principal",
+              "read_active_players_set"
+            ],
+            "id": "compute_session_roster",
+            "mapping": {
+              "ev_type": "{{ steps.resolve_ingress_event.ingress.ev_type }}",
+              "resolved_principal": "{% set p1 = steps.lookup_platform_principal.output if (steps.lookup_platform_principal is defined and steps.lookup_platform_principal.error is not defined and steps.lookup_platform_principal.output is defined and steps.lookup_platform_principal.output) else '' %}{% set p2 = steps.lookup_playername_principal.output if (steps.lookup_playername_principal is defined and steps.lookup_playername_principal.error is not defined and steps.lookup_playername_principal.output is defined and steps.lookup_playername_principal.output) else '' %}{{ p1 if p1 else p2 }}",
+              "roster_state": "{% set ev_t = steps.resolve_ingress_event.ingress.ev_type %}{% set pname = steps.resolve_ingress_event.ingress.player_name %}{% set gslug = steps.resolve_ingress_event.ingress.game_slug %}{% set p1 = steps.lookup_platform_principal.output if (steps.lookup_platform_principal is defined and steps.lookup_platform_principal.error is not defined and steps.lookup_platform_principal.output is defined and steps.lookup_platform_principal.output) else '' %}{% set p2 = steps.lookup_playername_principal.output if (steps.lookup_playername_principal is defined and steps.lookup_playername_principal.error is not defined and steps.lookup_playername_principal.output is defined and steps.lookup_playername_principal.output) else '' %}{% set rpid = p1 if p1 else p2 %}{% set lbl = (rpid ~ ' (in-game: ' ~ pname ~ ')') if (rpid and pname) else pname %}{% set s_raw = steps.read_game_session.output if (steps.read_game_session is defined and steps.read_game_session.error is not defined and steps.read_game_session.output is defined) else '' %}{% set s_obj = (s_raw | from_json) if (s_raw is string and s_raw.strip().startswith('{')) else (s_raw if s_raw is mapping else {}) %}{% set im_raw = steps.query_broadcast_setting.output if (steps.query_broadcast_setting is defined and steps.query_broadcast_setting.error is not defined and steps.query_broadcast_setting.output is defined) else '' %}{% set im_obj = (im_raw | from_json) if (im_raw is string and im_raw.strip().startswith('{')) else (im_raw if im_raw is mapping else {}) %}{% set prev_players = s_obj.get('players', []) if (s_obj.get('players') is sequence and s_obj.get('players') is not string) else [] %}{% set set_ok = (steps.read_active_players_set is defined and steps.read_active_players_set.error is not defined and steps.read_active_players_set.output is sequence and steps.read_active_players_set.output is not string) %}{% set raw_members = steps.read_active_players_set.output if set_ok else [] %}{% set sadd_ok = (steps.atomic_player_sadd is defined and steps.atomic_player_sadd.error is not defined and steps.atomic_player_sadd.output == 1) %}{% set srem_ok = (steps.atomic_player_srem is defined and steps.atomic_player_srem.error is not defined and steps.atomic_player_srem.output == 1) %}{% set new_players = [] %}{% set ns = namespace(added=false, removed=false, already=false) %}{% if set_ok %}{% set ns.added = sadd_ok %}{% set ns.removed = srem_ok %}{% for m in raw_members %}{% if m == pname and lbl %}{% set _ = new_players.append(lbl) %}{% else %}{% set match = namespace(val=m) %}{% for item in prev_players %}{% if item == m or item.endswith('(in-game: ' ~ m ~ ')') %}{% set match.val = item %}{% endif %}{% endfor %}{% set _ = new_players.append(match.val) %}{% endif %}{% endfor %}{% else %}{% if ev_t in ('GAME_CHAT', 'PLAYER_JOIN') %}{% for item in prev_players %}{% set _ = new_players.append(item) %}{% if item == pname or item == lbl or item.endswith('(in-game: ' ~ pname ~ ')') %}{% set ns.already = true %}{% endif %}{% endfor %}{% if pname and pname != 'Server' and (not ns.already) %}{% set _ = new_players.append(lbl) %}{% set ns.added = true %}{% endif %}{% elif ev_t in ('PLAYER_DISCONNECT', 'PLAYER_LEAVE') %}{% for item in prev_players %}{% if item == pname or item.endswith('(in-game: ' ~ pname ~ ')') %}{% set ns.removed = true %}{% else %}{% set _ = new_players.append(item) %}{% endif %}{% endfor %}{% else %}{% for item in prev_players %}{% set _ = new_players.append(item) %}{% endfor %}{% endif %}{% endif %}{% set sess_out = {} %}{% set _ = sess_out.update(s_obj) %}{% set _ = sess_out.update({'room_id': run.context.room_id, 'slug': gslug, 'game_slug': gslug, 'status': 'connected', 'players': new_players, 'active_players': new_players, 'player_count': (new_players | length), 'player_added': ns.added, 'player_removed': ns.removed, 'updated_at': (current_epoch() | int)}) %}{% set art_out = {} %}{% set _ = art_out.update(im_obj) %}{% set _ = art_out.update({'room_id': run.context.room_id, 'slug': gslug, 'game_slug': gslug, 'type': 'gameserver', 'field': 'gameserver:' ~ gslug, 'class_path': 'gameserver.game', 'status': 'connected', 'players': new_players, 'active_players': new_players, 'player_count': (new_players | length)}) %}{{ {'player_added': ns.added, 'player_removed': ns.removed, 'session': sess_out, 'artifact': art_out, 'broadcast_events': (true if (im_obj is mapping and im_obj.get('broadcast_events')) else false)} | tojson }}"
+            },
+            "output_key": "roster",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "compute_session_roster"
+            ],
+            "id": "write_game_session",
+            "key": "gameserver:session:{{ run.context.room_id }}:{{ run.context.game_slug if (run.context.game_slug is defined and run.context.game_slug) else '7dtd-0' }}",
+            "on_error": "continue",
+            "op": "set",
+            "output_key": "session_saved",
+            "type": "ephemeral_state",
+            "value": "{{ steps.compute_session_roster.output.roster_state.session | tojson }}"
+          },
+          {
+            "depends_on": [
+              "write_game_session"
+            ],
+            "expression": "{{ True if (steps.compute_session_roster.output.roster_state.player_added or steps.compute_session_roster.output.roster_state.player_removed) else False }}",
+            "id": "check_roster_changed",
+            "on_false": "roster_unchanged",
+            "on_true": "sync_room_manifest",
+            "type": "condition"
+          },
+          {
+            "class_path": "room.manifest.update",
+            "depends_on": [
+              "check_roster_changed"
+            ],
+            "id": "sync_room_manifest",
+            "on_error": "continue",
+            "output_key": "manifest_synced",
+            "params": {
+              "artifact": "{{ steps.compute_session_roster.output.roster_state.artifact }}",
+              "room_id": "{{ run.context.room_id }}"
+            },
+            "tag_or_id": "room.manifest.update",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "check_roster_changed"
+            ],
+            "id": "roster_unchanged",
+            "mapping": {
+              "unchanged": true
+            },
+            "output_key": "roster_skip",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "write_game_session"
+            ],
+            "expression": "{{ True if (steps.compute_session_roster.output.ev_type == 'GAME_CHAT') else False }}",
+            "id": "check_event_category",
+            "on_false": "check_telemetry_broadcast",
+            "on_true": "check_mapped_principal",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "check_event_category"
+            ],
+            "expression": "{{ True if steps.compute_session_roster.output.resolved_principal else False }}",
+            "id": "check_mapped_principal",
+            "on_false": "reject_unmapped_player",
+            "on_true": "resolve_author_and_text",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "check_mapped_principal"
+            ],
+            "error": "Unmapped game player platform_id: identity not registered in auth:platform_to_user",
+            "id": "reject_unmapped_player",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "check_mapped_principal"
+            ],
+            "id": "resolve_author_and_text",
+            "mapping": {
+              "author_id": "{{ steps.compute_session_roster.output.resolved_principal }}",
+              "emit_turn": true,
+              "formatted_content": "{{ '[' ~ (run.context.game_title if (run.context.game_title is defined and run.context.game_title) else 'Game') ~ '] ' ~ (run.context.player_name if (run.context.player_name is defined and run.context.player_name) else (run.context.sender if (run.context.sender is defined and run.context.sender) else 'Player')) ~ ': ' ~ (run.context.message if (run.context.message is defined and run.context.message) else (run.context.content if (run.context.content is defined and run.context.content) else '')) }}"
+            },
+            "output_key": "resolved",
+            "type": "transform"
+          },
+          {
+            "class_path": "room.primitive.append_message",
+            "depends_on": [
+              "resolve_author_and_text"
+            ],
+            "id": "append_chat_message",
+            "output_key": "result",
+            "params": {
+              "author_principal_id": "{{ steps.resolve_author_and_text.resolved.author_id }}",
+              "content": "{{ steps.resolve_author_and_text.resolved.formatted_content }}",
+              "emit_turn_event": "{{ steps.resolve_author_and_text.resolved.emit_turn }}",
+              "metadata": {
+                "from_game_slug": "{{ run.context.game_slug if (run.context.game_slug is defined and run.context.game_slug) else '' }}",
+                "source": "gameserver"
+              },
+              "room_id": "{{ run.context.room_id }}"
+            },
+            "tag_or_id": "room.primitive.append_message",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "check_event_category"
+            ],
+            "expression": "{% set rs = steps.compute_session_roster.output.roster_state %}{% set ev_t = steps.compute_session_roster.output.ev_type %}{% set should_announce = (ev_t == 'PLAYER_JOIN' and rs.player_added) or (ev_t in ('PLAYER_DISCONNECT', 'PLAYER_LEAVE') and rs.player_removed) or (ev_t == 'PLAYER_DEATH') %}{{ True if (rs.broadcast_events and should_announce) else False }}",
+            "id": "check_telemetry_broadcast",
+            "on_false": "skip_telemetry_chat",
+            "on_true": "format_telemetry_message",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "check_telemetry_broadcast"
+            ],
+            "id": "skip_telemetry_chat",
+            "mapping": {
+              "reason": "broadcast_events is false or duplicate event",
+              "status": "skipped"
+            },
+            "output_key": "skipped",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "check_telemetry_broadcast"
+            ],
+            "id": "format_telemetry_message",
+            "mapping": {
+              "author_id": "system",
+              "formatted_content": "{% set t = steps.compute_session_roster.output.ev_type %}{% set p = run.context.player_name if (run.context.player_name is defined and run.context.player_name) else 'Player' %}{% if t == 'PLAYER_JOIN' %}\ud83c\udfae **{{ p }}** joined the server ({{ run.context.game_slug if (run.context.game_slug is defined and run.context.game_slug) else '7dtd-0' }}){% elif t in ('PLAYER_DISCONNECT', 'PLAYER_LEAVE') %}\ud83d\udd34 **{{ p }}** left the server ({{ run.context.game_slug if (run.context.game_slug is defined and run.context.game_slug) else '7dtd-0' }}){% elif t == 'PLAYER_DEATH' %}\ud83d\udc80 **{{ p }}** died ({{ run.context.game_slug if (run.context.game_slug is defined and run.context.game_slug) else '7dtd-0' }}){% else %}\ud83c\udfae **{{ p }}** event ({{ t }}){% endif %}"
+            },
+            "output_key": "telemetry_msg",
+            "type": "transform"
+          },
+          {
+            "class_path": "room.primitive.append_message",
+            "depends_on": [
+              "format_telemetry_message"
+            ],
+            "id": "append_telemetry_message",
+            "output_key": "telemetry_result",
+            "params": {
+              "author_principal_id": "{{ steps.format_telemetry_message.telemetry_msg.author_id }}",
+              "content": "{{ steps.format_telemetry_message.telemetry_msg.formatted_content }}",
+              "emit_turn_event": false,
+              "metadata": {
+                "from_game_slug": "{{ run.context.game_slug if (run.context.game_slug is defined and run.context.game_slug) else '' }}",
+                "source": "gameserver"
+              },
+              "room_id": "{{ run.context.room_id }}"
+            },
+            "tag_or_id": "room.primitive.append_message",
+            "type": "workflow_call"
+          }
+        ],
+        "tag": "ingress",
+        "tags": [
+          "component",
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_gameserver_chat_ingress"
+      },
+      "description": "Bridges in-game chat and configurable telemetry events (joins, deaths) into room chat using EKV auth:platform_to_user identity resolution.",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {
+        "param_1": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_gameserver_chat_ingress",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "gameserver.chat",
+      "tier": "primitive",
+      "title": "Game Server Chat & Telemetry Ingress Bridge"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "gameserver.engine.7dtd_ul",
+      "data": {
+        "associated_skills": [
+          "skill_gameserver_7dtd_ul"
+        ],
+        "catalog_search": {
+          "default_categories": [
+            "recipes",
+            "items",
+            "blocks",
+            "entityclasses"
+          ],
+          "element_tags": [
+            "item",
+            "block",
+            "entity_class",
+            "recipe"
+          ],
+          "globs": [
+            "Mods/*/Config/{xml}",
+            "Mods/*/Config/Custom/{stem}*.xml",
+            "Data/Config/{xml}"
+          ],
+          "lookup_column": "English",
+          "lookup_globs": [
+            "Data/Config/Localization.txt",
+            "Mods/*/Config/Localization*",
+            "Mods/*/Config/Localization*/English.txt"
+          ],
+          "mode": "xml_elements",
+          "root_path": "/data/gameserver/games/7dtd-ul"
+        },
+        "chat_cmd_template": "say \"[{sender}] {message}\"",
+        "config_filename": "serverconfig.xml",
+        "config_mode": "template_replace",
+        "config_name_format": "value=\"{server_name}\"",
+        "config_name_placeholder": "value=\"My Game Host\"",
+        "config_port_format": "value=\"{server_port}\"",
+        "config_port_placeholder": "value=\"26900\"",
+        "config_template_path": "/data/gameserver/games/7dtd-ul/serverconfig.xml",
+        "config_workflow": "gameserver.instance.configure",
+        "console_auth_prompt": "password:",
+        "console_default_port": 8081,
+        "console_disconnect_command": "exit",
+        "console_protocol": "tcp_line",
+        "default_port": "26900",
+        "default_server_name": "Flock 7DTD UL Server",
+        "default_title": "7 Days to Die (Undead Legacy)",
+        "engine_slug": "7dtd-ul",
+        "extra_mounts": [
+          {
+            "mode": "ro",
+            "source": "/etc/ssl/certs",
+            "target": "/etc/ssl/certs"
+          },
+          {
+            "mode": "ro",
+            "source": "/usr/share/ca-certificates",
+            "target": "/usr/share/ca-certificates"
+          }
+        ],
+        "image": "ubuntu:22.04",
+        "launch_cmd": "mkdir -p /root/.steam/sdk64 && ln -sf /server/steamclient.so /root/.steam/sdk64/steamclient.so && ln -sfn /server /server_files && export SteamAppId=251570 && export SteamGameId=251570 && export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt && export SSL_CERT_DIR=/etc/ssl/certs && chmod +x /server/run_bepinex.sh /server/7DaysToDieServer.x86_64 && cd /server && exec ./run_bepinex.sh ./7DaysToDieServer.x86_64 -logfile /save/output.log -configfile=/save/serverconfig.xml -UserDataFolder=/save -batchmode -noeac -nographics -dedicated",
+        "log_filename": "output.log",
+        "monitor_rules": [
+          {
+            "event_type": "GAME_CHAT",
+            "exclude_contains": [
+              "INF GMSG: Player "
+            ],
+            "exclude_matches": [
+              {
+                "field": "sender",
+                "in": [
+                  "Server",
+                  ""
+                ]
+              },
+              {
+                "field": "content",
+                "prefix": "["
+              }
+            ],
+            "fields": {
+              "channel": "{channel}",
+              "content": "{message}",
+              "entity_id": "{entity_id}",
+              "message": "{message}",
+              "platform_id": "{platform_id}",
+              "sender": "{sender}"
+            },
+            "pattern": "INF Chat \\(from '(?P<platform_id>[^']+)', entity id '(?P<entity_id>[^']+)', to '(?P<channel>[^']+)'\\): '(?P<sender>[^']+)': (?P<message>.*)$"
+          },
+          {
+            "event_type": "PLAYER_JOIN",
+            "fields": {
+              "platform_id": "{platform_id}",
+              "player_name": "{player_name}",
+              "reason": "{reason}"
+            },
+            "pattern": "INF PlayerSpawnedInWorld \\(reason: (?P<reason>JoinMultiplayer|EnterMultiplayer), position: [^)]+\\): EntityID=(?P<entity_id>[^,]+), PltfmId='(?P<platform_id>[^']+)', CrossId='(?P<cross_id>[^']*)', OwnerID='(?P<owner_id>[^']*)', PlayerName='(?P<player_name>[^']+)'"
+          },
+          {
+            "event_type": "PLAYER_DEATH",
+            "fields": {
+              "player_name": "{player_name}"
+            },
+            "pattern": "INF GMSG: Player '(?P<player_name>[^']+)' died"
+          },
+          {
+            "event_type": "PLAYER_DISCONNECT",
+            "fields": {
+              "platform_id": "{platform_id}",
+              "player_name": "{player_name}"
+            },
+            "pattern": "INF Player disconnected: EntityID=(?P<entity_id>[^,]+), PltfmId='(?P<platform_id>[^']*)', .*?PlayerName='(?P<player_name>[^']+)'"
+          }
+        ],
+        "net_profile": "host",
+        "port_protocols": [],
+        "requires_host_binaries": true,
+        "save_container_path": "/save",
+        "server_container_path": "/server",
+        "server_subpath": "games/7dtd-ul",
+        "status_command": "listplayers"
+      },
+      "description": "Undead Legacy overhaul dedicated server engine specification.",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "entity",
+      "node_id": "eng_7dtd_ul",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "gameserver.engine",
+      "tier": "system",
+      "title": "7 Days to Die (Undead Legacy)"
+    },
+    {
+      "allowed_surfaces": [],
+      "class_path": "gameserver.engine.rimworld_together",
+      "data": {
+        "config_defaults": {
+          "EnableServerBrowser": false,
+          "IP": "0.0.0.0",
+          "MaxPlayers": 8,
+          "Name": "Flock RimWorld Together Server",
+          "Password": "",
+          "Port": 25555
+        },
+        "config_field_map": {
+          "enable_server_browser": {
+            "key": "EnableServerBrowser",
+            "type": "bool"
+          },
+          "max_players": {
+            "key": "MaxPlayers",
+            "type": "int"
+          },
+          "password": {
+            "aliases": [
+              "server_password"
+            ],
+            "key": "Password",
+            "type": "string"
+          },
+          "server_name": {
+            "key": "Name",
+            "type": "string"
+          },
+          "server_port": {
+            "key": "Port",
+            "type": "int"
+          }
+        },
+        "config_filename": "Configs/ServerConfig.json",
+        "config_mode": "json_merge",
+        "config_workflow": "gameserver.instance.configure",
+        "console_protocol": "none",
+        "default_port": "25555",
+        "default_server_name": "Flock RimWorld Together Server",
+        "default_title": "RimWorld Together",
+        "engine_slug": "rimworld-together",
+        "extra_mounts": [],
+        "image": "ghcr.io/rimworld-together/rimworld-together:latest",
+        "launch_cmd": "",
+        "log_filename": "",
+        "monitor_rules": [],
+        "net_profile": "flock_net",
+        "port_protocols": [
+          "tcp",
+          "udp"
+        ],
+        "requires_host_binaries": false,
+        "save_container_path": "/Data",
+        "server_container_path": "",
+        "server_subpath": ""
+      },
+      "description": "RimWorld Together co-op dedicated server container engine.",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "entity",
+      "node_id": "eng_rimworld_together",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "gameserver.engine",
+      "tier": "system",
+      "title": "RimWorld Together"
+    },
+    {
+      "allowed_surfaces": [
+        "edge",
+        "http",
+        "uds"
+      ],
+      "class_path": "gameserver.engine.search",
+      "data": {
+        "ai_invokable": true,
+        "aliases": [],
+        "category": "engine",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "depends_on": [],
+            "id": "parse_search_inputs",
+            "mapping": {
+              "category": "{{ (run.context.category | string | trim) if (run.context.category is defined and run.context.category is not none) else '' }}",
+              "engine": "{{ (run.context.engine | string | trim) if (run.context.engine is defined and run.context.engine is not none) else '' }}",
+              "limit": "{{ (run.context.limit | int) if (run.context.limit is defined and run.context.limit) else 10 }}",
+              "query": "{{ (run.context.query | string | trim) if (run.context.query is defined and run.context.query is not none) else '' }}"
+            },
+            "output_key": "parsed_search",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "parse_search_inputs"
+            ],
+            "expression": "{{ (steps.parse_search_inputs.parsed_search.query | length) > 0 and (steps.parse_search_inputs.parsed_search.engine | length) > 0 }}",
+            "id": "guard_search_inputs",
+            "on_false": "fail_search_inputs",
+            "on_true": "resolve_engine_search",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_search_inputs"
+            ],
+            "error_code": 1004,
+            "error_message": "Missing required query or engine for gameserver.engine.search.",
+            "id": "fail_search_inputs",
+            "type": "fail"
+          },
+          {
+            "action": "query",
+            "depends_on": [
+              "guard_search_inputs"
+            ],
+            "id": "resolve_engine_search",
+            "output_key": "engine_rows",
+            "params": {
+              "params": [
+                "{{ steps.parse_search_inputs.parsed_search.engine }}"
+              ],
+              "query": "SELECT node_id, class_path, data->>'engine_slug' AS engine_slug, data->'catalog_search' AS catalog_search FROM catalog_nodes WHERE domain = 'gameserver' AND parent_class_path = 'gameserver.engine' AND enabled = true AND data->>'engine_slug' = $1::text LIMIT 1;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "resolve_engine_search"
+            ],
+            "expression": "{{ (steps.resolve_engine_search.output | length) > 0 and (steps.resolve_engine_search.output[0].catalog_search is mapping) and (steps.resolve_engine_search.output[0].catalog_search.root_path is defined) }}",
+            "id": "guard_engine_search",
+            "on_false": "fail_engine_search_missing",
+            "on_true": "run_catalog_file_search",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_engine_search"
+            ],
+            "error_code": 1004,
+            "error_message": "Engine not found or missing declarative catalog_search specification.",
+            "id": "fail_engine_search_missing",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "guard_engine_search"
+            ],
+            "id": "run_catalog_file_search",
+            "op": "search",
+            "output_key": "search_out",
+            "params": {
+              "category": "{{ steps.parse_search_inputs.parsed_search.category }}",
+              "default_categories": "{{ steps.resolve_engine_search.output[0].catalog_search.default_categories }}",
+              "element_tags": "{{ steps.resolve_engine_search.output[0].catalog_search.element_tags }}",
+              "globs": "{{ steps.resolve_engine_search.output[0].catalog_search.globs }}",
+              "limit": "{{ steps.parse_search_inputs.parsed_search.limit }}",
+              "lookup_column": "{{ steps.resolve_engine_search.output[0].catalog_search.lookup_column }}",
+              "lookup_globs": "{{ steps.resolve_engine_search.output[0].catalog_search.lookup_globs }}",
+              "mode": "{{ steps.resolve_engine_search.output[0].catalog_search.mode }}",
+              "query": "{{ steps.parse_search_inputs.parsed_search.query }}"
+            },
+            "path": "{{ steps.resolve_engine_search.output[0].catalog_search.root_path }}",
+            "type": "file_op"
+          },
+          {
+            "depends_on": [
+              "run_catalog_file_search"
+            ],
+            "id": "format_search_result",
+            "mapping": {
+              "count": "{{ steps.run_catalog_file_search.output.count }}",
+              "engine": "{{ steps.parse_search_inputs.parsed_search.engine }}",
+              "query": "{{ steps.parse_search_inputs.parsed_search.query }}",
+              "results": "{{ steps.run_catalog_file_search.output.results }}",
+              "status": "ok"
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "search",
+        "tags": [
+          "component"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_gameserver_engine_search"
+      },
+      "description": "Declaratively searches installed game engine XML/text files using engine catalog_search specs via sandboxed file_op search.",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_gameserver_engine_search",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "gameserver.engine",
+      "tier": "primitive",
+      "title": "Search Game Engine Catalog"
+    },
+    {
+      "allowed_surfaces": [
+        "edge",
+        "http",
+        "uds"
+      ],
+      "class_path": "gameserver.instance.configure",
+      "data": {
+        "ai_invokable": true,
+        "aliases": [],
+        "category": "instance",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "output_mapping": {
+          "broadcast_events": "{{ steps.format_result.output.broadcast_events }}",
+          "config_path": "{{ steps.format_result.output.config_path }}",
+          "engine": "{{ steps.format_result.output.engine }}",
+          "game_slug": "{{ steps.format_result.output.game_slug }}",
+          "room_id": "{{ steps.format_result.output.room_id }}",
+          "server_name": "{{ steps.format_result.output.server_name }}",
+          "server_port": "{{ steps.format_result.output.server_port }}",
+          "status": "{{ steps.format_result.output.status }}"
+        },
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "depends_on": [],
+            "expression": "{{ (run.context.room_id is defined and run.context.room_id is not none and (run.context.room_id | string | trim | length) > 0) and (run.context.game_slug is defined and run.context.game_slug is not none and (run.context.game_slug | string | trim | length) > 0) }}",
+            "id": "guard_inputs",
+            "on_false": "fail_inputs_missing",
+            "on_true": "validate_gs_access",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_inputs",
+              "guard_gs_identifiers"
+            ],
+            "error_code": 1004,
+            "error_message": "[1004] Invalid or missing parameters for gameserver.instance.configure.",
+            "id": "fail_inputs_missing",
+            "type": "fail"
+          },
+          {
+            "action": "database.query",
+            "depends_on": [
+              "guard_inputs"
+            ],
+            "id": "validate_gs_access",
+            "output_key": "gs_access_check",
+            "params": {
+              "params": [
+                "{{ run.principal.role_id }}",
+                "{{ run.principal.principal_id }}",
+                "{{ (run.context.room_id | string | trim) if (run.context.room_id is defined and run.context.room_id is not none) else '' }}",
+                "{{ (run.context.game_slug | string | trim) if (run.context.game_slug is defined and run.context.game_slug is not none) else '' }}",
+                "{{ (run.context.server_port | string | trim) if (run.context.server_port is defined and run.context.server_port is not none) else '' }}",
+                "{{ (run.context.max_players | string | trim) if (run.context.max_players is defined and run.context.max_players is not none) else '' }}",
+                "{{ (run.context.enable_server_browser | string | trim) if (run.context.enable_server_browser is defined and run.context.enable_server_browser is not none) else '' }}",
+                "{{ (run.context.server_name | string | trim) if (run.context.server_name is defined and run.context.server_name is not none) else '' }}"
+              ],
+              "query": "SELECT\n    (trim($3::text) ~ '^[A-Za-z0-9_-]{1,64}$') AS valid_room_id,\n    (trim($4::text) ~ '^[A-Za-z0-9_-]{1,64}$') AS valid_slug,\n    (\n        trim($5::text) = ''\n        OR (pg_input_is_valid(trim($5::text), 'integer') AND trim($5::text)::int BETWEEN 1024 AND 65535)\n    ) AS valid_port,\n    (\n        trim($6::text) = ''\n        OR (pg_input_is_valid(trim($6::text), 'integer') AND trim($6::text)::int BETWEEN 1 AND 100)\n    ) AS valid_max_players,\n    (\n        trim($7::text) = ''\n        OR lower(trim($7::text)) IN ('true', 'false', '1', '0', 'yes', 'no')\n    ) AS valid_enable_browser,\n    (\n        trim($8::text) = ''\n        OR length(trim($8::text)) BETWEEN 1 AND 128\n    ) AS valid_server_name,\n    (\n        $1::text = 'admin'\n        OR $2::text = 'system'\n        OR EXISTS (\n            SELECT 1 FROM public.catalog_nodes r\n            WHERE r.kind = 'room' AND r.node_id = trim($3::text)\n              AND (\n                  r.owner_principal_id = $2::text\n                  OR COALESCE(r.data->'metadata'->'room_roles'->>$2::text, '') IN ('owner', 'moderator')\n              )\n        )\n    ) AS authorized;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "validate_gs_access"
+            ],
+            "expression": "{{ (steps.validate_gs_access.output | length) > 0 and steps.validate_gs_access.output[0].valid_room_id == true and steps.validate_gs_access.output[0].valid_slug == true and steps.validate_gs_access.output[0].valid_port == true and steps.validate_gs_access.output[0].valid_max_players == true and steps.validate_gs_access.output[0].valid_enable_browser == true and steps.validate_gs_access.output[0].valid_server_name == true }}",
+            "id": "guard_gs_identifiers",
+            "on_false": "fail_inputs_missing",
+            "on_true": "guard_gs_rbac",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_gs_identifiers"
+            ],
+            "expression": "{{ steps.validate_gs_access.output[0].authorized == true }}",
+            "id": "guard_gs_rbac",
+            "on_false": "fail_gs_rbac",
+            "on_true": "read_existing_meta",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_gs_rbac"
+            ],
+            "error_code": 1003,
+            "error_message": "Gameserver operations require room owner, moderator, or admin permission.",
+            "id": "fail_gs_rbac",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "guard_gs_rbac"
+            ],
+            "id": "read_existing_meta",
+            "on_error": "continue",
+            "op": "read",
+            "output_key": "existing_meta_raw",
+            "path": "/data/rooms/{{ run.context.room_id | string | trim }}/games/{{ run.context.game_slug | string | trim }}/instance.json",
+            "type": "file_op"
+          },
+          {
+            "action": "query",
+            "depends_on": [
+              "read_existing_meta"
+            ],
+            "id": "resolve_engine",
+            "output_key": "engine_rows",
+            "params": {
+              "params": [
+                "{% set raw = steps.read_existing_meta.existing_meta_raw if (steps.read_existing_meta is defined and steps.read_existing_meta.existing_meta_raw is defined) else '' %}{% set ex = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{% set exp_eng = (run.context.engine | string | trim) if (run.context.engine is defined and run.context.engine is not none) else '' %}{{ exp_eng if exp_eng else (ex.get('engine') if ex.get('engine') else '') }}"
+              ],
+              "query": "SELECT node_id, class_path, title, data->>'engine_slug' AS engine_slug, data->>'default_title' AS default_title, data->>'default_server_name' AS default_server_name, data->>'default_port' AS default_port, data->>'config_template_path' AS config_template_path, data->>'config_filename' AS config_filename, data->>'config_name_placeholder' AS config_name_placeholder, data->>'config_name_format' AS config_name_format, data->>'config_port_placeholder' AS config_port_placeholder, data->>'config_port_format' AS config_port_format, COALESCE(btrim(data->>'config_mode'), '') AS config_mode, COALESCE(data->'config_defaults', '{}'::jsonb) AS config_defaults, COALESCE(data->'config_field_map', '{}'::jsonb) AS config_field_map, COALESCE(data->>'config_workflow', 'gameserver.instance.configure') AS config_workflow FROM public.catalog_nodes WHERE domain = 'gameserver'   AND parent_class_path = 'gameserver.engine'   AND enabled = true   AND is_locked = true   AND data->>'engine_slug' = $1::text LIMIT 1;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "resolve_engine"
+            ],
+            "expression": "{{ (steps.resolve_engine.output | length) > 0 }}",
+            "id": "guard_engine",
+            "on_false": "fail_engine_missing",
+            "on_true": "guard_config_mode",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_engine"
+            ],
+            "error_code": 1004,
+            "error_message": "Missing or unregistered game server engine for gameserver.instance.configure.",
+            "id": "fail_engine_missing",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "guard_engine"
+            ],
+            "expression": "{{ steps.resolve_engine.output[0].config_mode in ('template_replace', 'json_merge') }}",
+            "id": "guard_config_mode",
+            "on_false": "fail_invalid_config_mode",
+            "on_true": "branch_config_mode",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_config_mode"
+            ],
+            "error_code": 1004,
+            "error_message": "[1004] Engine config_mode must be 'template_replace' or 'json_merge'.",
+            "id": "fail_invalid_config_mode",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "guard_config_mode"
+            ],
+            "expression": "{{ steps.resolve_engine.output[0].config_mode == 'json_merge' }}",
+            "id": "branch_config_mode",
+            "on_false": "read_base_template",
+            "on_true": "read_existing_config",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "branch_config_mode"
+            ],
+            "id": "read_existing_config",
+            "on_error": "continue",
+            "op": "read",
+            "output_key": "existing_cfg_raw",
+            "path": "/data/rooms/{{ run.context.room_id | string | trim }}/games/{{ run.context.game_slug | string | trim }}/{{ steps.resolve_engine.output[0].config_filename }}",
+            "type": "file_op"
+          },
+          {
+            "depends_on": [
+              "branch_config_mode"
+            ],
+            "id": "read_base_template",
+            "op": "read",
+            "output_key": "raw_config",
+            "path": "{{ steps.resolve_engine.output[0].config_template_path }}",
+            "type": "file_op"
+          },
+          {
+            "depends_on": [
+              "read_base_template",
+              "read_existing_config"
+            ],
+            "id": "prepare_instance_config",
+            "mapping": {
+              "prepared": "{% set raw_meta = steps.read_existing_meta.existing_meta_raw if (steps.read_existing_meta is defined and steps.read_existing_meta.error is not defined and steps.read_existing_meta.existing_meta_raw is defined) else '' %}{% set ex_meta = (raw_meta | from_json) if (raw_meta is string and raw_meta.strip().startswith('{')) else (raw_meta if raw_meta is mapping else {}) %}{% set eng = steps.resolve_engine.output[0] %}{% set r_id = run.context.room_id | string | trim %}{% set gslug = run.context.game_slug | string | trim %}{% set cmode = eng.config_mode | string | trim %}{% set has_be = (run.context.broadcast_events is defined and run.context.broadcast_events is not none and (run.context.broadcast_events | string | trim) != '') %}{% set be_val = ((run.context.broadcast_events is sameas true) or ((run.context.broadcast_events | string | trim | lower) in ('true', '1', 'yes', 'on'))) if has_be else (true if ex_meta.get('broadcast_events') else false) %}{% set ttl = (run.context.title | string | trim) if (run.context.title is defined and run.context.title is not none and (run.context.title | string | trim) != '') else (ex_meta.get('title') if ex_meta.get('title') else (eng.get('default_title') if eng.get('default_title') else eng.get('title', ''))) %}{% if cmode == 'json_merge' %}{% set raw_cfg = steps.read_existing_config.existing_cfg_raw if (steps.read_existing_config is defined and steps.read_existing_config.error is not defined and steps.read_existing_config.existing_cfg_raw is defined) else '' %}{% set ex_cfg = (raw_cfg | from_json) if (raw_cfg is string and raw_cfg.strip().startswith('{')) else (raw_cfg if raw_cfg is mapping else {}) %}{% set defs = eng.config_defaults if eng.config_defaults is mapping else {} %}{% set fmap = eng.config_field_map if eng.config_field_map is mapping else {} %}{% set merged = {} %}{% set _ = merged.update(defs) %}{% set _ = merged.update(ex_cfg) %}{% set rctx = run.context if run.context is mapping else {} %}{% for src_key, spec in fmap | dictsort %}{% set dest_key = spec.get('key', '') if spec is mapping else '' %}{% set ftype = spec.get('type', 'string') if spec is mapping else 'string' %}{% set aliases = spec.get('aliases', []) if (spec is mapping and spec.get('aliases') is sequence and spec.get('aliases') is not string) else [] %}{% set ns = namespace(found=false, val=none) %}{% if src_key in rctx and rctx.get(src_key) is not none %}{% set ns.found = true %}{% set ns.val = rctx.get(src_key) %}{% else %}{% for ak in aliases %}{% if not ns.found and ak in rctx and rctx.get(ak) is not none %}{% set ns.found = true %}{% set ns.val = rctx.get(ak) %}{% endif %}{% endfor %}{% endif %}{% if dest_key and ns.found and ns.val is not none %}{% if ftype == 'int' %}{% if (ns.val | string | trim) != '' %}{% set _ = merged.update({dest_key: (ns.val | string | trim | int)}) %}{% endif %}{% elif ftype == 'bool' %}{% if (ns.val | string | trim) != '' %}{% set _ = merged.update({dest_key: ((ns.val is sameas true) or ((ns.val | string | trim | lower) in ('true', '1', 'yes')))}) %}{% endif %}{% else %}{% if src_key == 'password' %}{% set _ = merged.update({dest_key: (ns.val | string)}) %}{% elif (ns.val | string | trim) != '' %}{% set _ = merged.update({dest_key: (ns.val | string | trim)}) %}{% endif %}{% endif %}{% endif %}{% endfor %}{% set sn_spec = fmap.get('server_name') if fmap.get('server_name') is mapping else {} %}{% set sp_spec = fmap.get('server_port') if fmap.get('server_port') is mapping else {} %}{% set sn_dest = sn_spec.get('key', '') %}{% set sp_dest = sp_spec.get('key', '') %}{% set sname = (merged.get(sn_dest) | string) if (sn_dest and merged.get(sn_dest)) else (ex_meta.get('server_name') if ex_meta.get('server_name') else (eng.get('default_server_name') if eng.get('default_server_name') else eng.get('title', ''))) %}{% set sport = (merged.get(sp_dest) | string) if (sp_dest and merged.get(sp_dest)) else ((ex_meta.get('server_port') | string) if ex_meta.get('server_port') else (eng.get('default_port') | string if eng.get('default_port') else '')) %}{% set cfg_content = merged | tojson(indent=2) %}{% else %}{% set sname = (run.context.server_name | string | trim) if (run.context.server_name is defined and run.context.server_name is not none and (run.context.server_name | string | trim) != '') else (ex_meta.get('server_name') if ex_meta.get('server_name') else (eng.get('default_server_name') if eng.get('default_server_name') else eng.get('title', ''))) %}{% set sport = (run.context.server_port | string | trim) if (run.context.server_port is defined and run.context.server_port is not none and (run.context.server_port | string | trim) != '') else ((ex_meta.get('server_port') | string) if ex_meta.get('server_port') else (eng.get('default_port') | string if eng.get('default_port') else '')) %}{% set raw_tpl = steps.read_base_template.raw_config if (steps.read_base_template is defined and steps.read_base_template.error is not defined and steps.read_base_template.raw_config is defined) else '' %}{% set n_ph = eng.get('config_name_placeholder') or '' %}{% set n_fmt = eng.get('config_name_format') or '' %}{% set step1 = raw_tpl.replace(n_ph, n_fmt.replace('{server_name}', sname)) if (n_ph and n_fmt and sname) else raw_tpl %}{% set p_ph = eng.get('config_port_placeholder') or '' %}{% set p_fmt = eng.get('config_port_format') or '' %}{% set cfg_content = step1.replace(p_ph, p_fmt.replace('{server_port}', sport)) if (p_ph and p_fmt and sport) else step1 %}{% endif %}{% set merged_meta = {} %}{% set _ = merged_meta.update(ex_meta) %}{% set _ = merged_meta.update({'room_id': r_id, 'slug': gslug, 'game_slug': gslug, 'engine': eng.get('engine_slug'), 'title': ttl, 'server_name': sname, 'server_port': sport, 'broadcast_events': be_val, 'config_workflow': eng.get('config_workflow'), 'config_filename': eng.get('config_filename')}) %}{{ {'server_name': sname, 'server_port': sport, 'instance_json': (merged_meta | tojson(indent=2)), 'config_content': cfg_content, 'config_filename': eng.config_filename, 'broadcast_events': be_val, 'room_id': r_id, 'game_slug': gslug, 'engine': eng.get('engine_slug')} | tojson }}"
+            },
+            "output_key": "prepared_wrap",
+            "type": "transform"
+          },
+          {
+            "content": "{{ steps.prepare_instance_config.prepared.config_content }}",
+            "depends_on": [
+              "prepare_instance_config"
+            ],
+            "id": "write_instance_config",
+            "op": "write",
+            "output_key": "write_result",
+            "path": "/data/rooms/{{ steps.prepare_instance_config.prepared.room_id }}/games/{{ steps.prepare_instance_config.prepared.game_slug }}/{{ steps.prepare_instance_config.prepared.config_filename }}",
+            "type": "file_op"
+          },
+          {
+            "content": "{{ steps.prepare_instance_config.prepared.instance_json }}",
+            "depends_on": [
+              "write_instance_config"
+            ],
+            "id": "write_instance_meta",
+            "op": "write",
+            "output_key": "meta_result",
+            "path": "/data/rooms/{{ steps.prepare_instance_config.prepared.room_id }}/games/{{ steps.prepare_instance_config.prepared.game_slug }}/instance.json",
+            "type": "file_op"
+          },
+          {
+            "depends_on": [
+              "write_instance_meta"
+            ],
+            "id": "format_result",
+            "mapping": {
+              "broadcast_events": "{{ steps.prepare_instance_config.prepared.broadcast_events }}",
+              "config_path": "{{ steps.prepare_instance_config.prepared.config_filename }}",
+              "engine": "{{ steps.prepare_instance_config.prepared.engine }}",
+              "game_slug": "{{ steps.prepare_instance_config.prepared.game_slug }}",
+              "room_id": "{{ steps.prepare_instance_config.prepared.room_id }}",
+              "server_name": "{{ steps.prepare_instance_config.prepared.server_name }}",
+              "server_port": "{{ steps.prepare_instance_config.prepared.server_port }}",
+              "status": "ok"
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "configure",
+        "tags": [
+          "component"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_gameserver_configure"
+      },
+      "description": "Reads the engine configuration template and writes a parameterized config and instance.json into the room game instance directory.",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {
+        "engine": "string",
+        "game_slug": "string",
+        "room_id": "string",
+        "server_name": "string",
+        "server_port": "int"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_gameserver_configure",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "gameserver.instance",
+      "tier": "primitive",
+      "title": "Configure Game Server Instance"
+    },
+    {
+      "allowed_surfaces": [
+        "edge",
+        "http",
+        "uds"
+      ],
+      "class_path": "gameserver.instance.exec",
+      "data": {
+        "ai_invokable": true,
+        "aliases": [],
+        "category": "instance",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "depends_on": [],
+            "id": "parse_exec_inputs",
+            "mapping": {
+              "command": "{{ (run.context.command | string | trim) if (run.context.command is defined and run.context.command is not none) else ((run.context.cmd | string | trim) if (run.context.cmd is defined and run.context.cmd is not none) else '') }}",
+              "raw_slug": "{{ (run.context.game_slug | string | trim) if (run.context.game_slug is defined and run.context.game_slug is not none) else '' }}",
+              "room_id": "{{ (run.context.room_id | string | trim) if (run.context.room_id is defined and run.context.room_id is not none) else '' }}"
+            },
+            "output_key": "parsed_exec",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "parse_exec_inputs"
+            ],
+            "expression": "{{ (steps.parse_exec_inputs.parsed_exec.room_id | length) > 0 and (steps.parse_exec_inputs.parsed_exec.command | length) > 0 }}",
+            "id": "guard_exec_base",
+            "on_false": "fail_exec_inputs",
+            "on_true": "validate_gs_access",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_exec_base"
+            ],
+            "error_code": 1004,
+            "error_message": "Missing required room_id or command for gameserver.instance.exec.",
+            "id": "fail_exec_inputs",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "guard_gs_rbac"
+            ],
+            "id": "read_active_slug",
+            "key": "gameserver:active_slug:{{ steps.parse_exec_inputs.parsed_exec.room_id }}",
+            "on_error": "continue",
+            "op": "get",
+            "output_key": "active_slug_ekv",
+            "type": "ephemeral_state"
+          },
+          {
+            "depends_on": [
+              "read_active_slug"
+            ],
+            "id": "resolve_target_slug",
+            "mapping": {
+              "game_slug": "{% set exp = steps.parse_exec_inputs.parsed_exec.raw_slug %}{% set act = (steps.read_active_slug.output | string | trim) if (steps.read_active_slug is defined and steps.read_active_slug.error is not defined and steps.read_active_slug.output is defined and steps.read_active_slug.output is not none) else '' %}{{ exp if (exp and exp != 'auto') else act }}"
+            },
+            "output_key": "resolved_slug",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "resolve_target_slug"
+            ],
+            "expression": "{{ (steps.resolve_target_slug.resolved_slug.game_slug | length) > 0 }}",
+            "id": "guard_resolved_slug",
+            "on_false": "fail_slug_missing",
+            "on_true": "validate_exec_slug",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_resolved_slug"
+            ],
+            "error_code": 1004,
+            "error_message": "No game_slug provided and no active game session found in gameserver:active_slug for this room.",
+            "id": "fail_slug_missing",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "guard_exec_slug_regex"
+            ],
+            "id": "read_instance_meta",
+            "on_error": "continue",
+            "op": "read",
+            "output_key": "inst_meta_raw",
+            "path": "/data/rooms/{{ steps.parse_exec_inputs.parsed_exec.room_id }}/games/{{ steps.resolve_target_slug.resolved_slug.game_slug }}/instance.json",
+            "type": "file_op"
+          },
+          {
+            "action": "query",
+            "depends_on": [
+              "read_instance_meta"
+            ],
+            "id": "resolve_engine",
+            "output_key": "engine_rows",
+            "params": {
+              "params": [
+                "{% set raw = steps.read_instance_meta.output if (steps.read_instance_meta is defined and steps.read_instance_meta.error is not defined and steps.read_instance_meta.output is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{% set exp_eng = (run.context.engine | string | trim) if (run.context.engine is defined and run.context.engine is not none) else '' %}{{ exp_eng if exp_eng else (im.get('engine') if im.get('engine') else '') }}"
+              ],
+              "query": "SELECT data->>'engine_slug' AS engine_slug, data->>'config_filename' AS config_filename, (data->>'console_default_port')::int AS console_default_port, data->>'console_auth_prompt' AS console_auth_prompt, data->>'console_disconnect_command' AS console_disconnect_command FROM catalog_nodes WHERE domain = 'gameserver' AND parent_class_path = 'gameserver.engine' AND enabled = true AND ($1::text = '' OR data->>'engine_slug' = $1::text) ORDER BY class_path ASC LIMIT 1;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "resolve_engine"
+            ],
+            "id": "read_server_config",
+            "on_error": "continue",
+            "op": "read",
+            "output_key": "server_cfg_raw",
+            "path": "/data/rooms/{{ steps.parse_exec_inputs.parsed_exec.room_id }}/games/{{ steps.resolve_target_slug.resolved_slug.game_slug }}/{{ steps.resolve_engine.output[0].config_filename if (steps.resolve_engine.output is defined and (steps.resolve_engine.output | length) > 0 and steps.resolve_engine.output[0].config_filename) else 'serverconfig.xml' }}",
+            "type": "file_op"
+          },
+          {
+            "depends_on": [
+              "read_server_config"
+            ],
+            "id": "prepare_tcp_call",
+            "mapping": {
+              "auth_prompt": "{% set eng = steps.resolve_engine.output[0] if (steps.resolve_engine.output is defined and (steps.resolve_engine.output | length) > 0) else {} %}{{ eng.get('console_auth_prompt') if eng.get('console_auth_prompt') else '' }}",
+              "auth_secret": "{% set cfg = steps.read_server_config.output if (steps.read_server_config is defined and steps.read_server_config.error is not defined and steps.read_server_config.output is string) else '' %}{% set xml_pass = cfg | regex_search('name=\"TelnetPassword\"\\s+value=\"([^\"]*)\"') %}{{ (run.context.password | string) if (run.context.password is defined and run.context.password is not none) else xml_pass }}",
+              "container": "{% set raw = steps.read_instance_meta.output if (steps.read_instance_meta is defined and steps.read_instance_meta.error is not defined and steps.read_instance_meta.output is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ im.get('container_name') if im.get('container_name') else ('game_' ~ steps.parse_exec_inputs.parsed_exec.room_id ~ '_' ~ steps.resolve_target_slug.resolved_slug.game_slug) }}",
+              "disconnect_command": "{% set eng = steps.resolve_engine.output[0] if (steps.resolve_engine.output is defined and (steps.resolve_engine.output | length) > 0) else {} %}{{ eng.get('console_disconnect_command') if eng.get('console_disconnect_command') else '' }}",
+              "port": "{% set cfg = steps.read_server_config.output if (steps.read_server_config is defined and steps.read_server_config.error is not defined and steps.read_server_config.output is string) else '' %}{% set xml_port = cfg | regex_search('name=\"TelnetPort\"\\s+value=\"(\\\\d+)\"') %}{% set eng = steps.resolve_engine.output[0] if (steps.resolve_engine.output is defined and (steps.resolve_engine.output | length) > 0) else {} %}{{ (run.context.port | int) if (run.context.port is defined and run.context.port) else ((xml_port | int) if xml_port else ((eng.get('console_default_port') | int) if eng.get('console_default_port') else 8081)) }}"
+            },
+            "output_key": "tcp_spec",
+            "type": "transform"
+          },
+          {
+            "action": "hypervisor.tcp_send",
+            "depends_on": [
+              "prepare_tcp_call"
+            ],
+            "id": "send_tcp_cmd",
+            "output_key": "tcp_res",
+            "params": {
+              "auth_prompt": "{{ steps.prepare_tcp_call.tcp_spec.auth_prompt }}",
+              "auth_secret": "{{ steps.prepare_tcp_call.tcp_spec.auth_secret }}",
+              "command": "{{ steps.parse_exec_inputs.parsed_exec.command }}",
+              "container": "{{ steps.prepare_tcp_call.tcp_spec.container }}",
+              "disconnect_command": "{{ steps.prepare_tcp_call.tcp_spec.disconnect_command }}",
+              "port": "{{ steps.prepare_tcp_call.tcp_spec.port }}"
+            },
+            "substrate": "hypervisor",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "send_tcp_cmd"
+            ],
+            "id": "format_exec_result",
+            "mapping": {
+              "command": "{{ steps.parse_exec_inputs.parsed_exec.command }}",
+              "error": "{{ steps.send_tcp_cmd.output.error if (steps.send_tcp_cmd.output is mapping and steps.send_tcp_cmd.output.error is defined) else none }}",
+              "game_slug": "{{ steps.resolve_target_slug.resolved_slug.game_slug }}",
+              "output": "{{ steps.send_tcp_cmd.output.output if (steps.send_tcp_cmd.output is mapping and steps.send_tcp_cmd.output.output is defined) else '' }}",
+              "room_id": "{{ steps.parse_exec_inputs.parsed_exec.room_id }}",
+              "status": "{{ steps.send_tcp_cmd.output.status if (steps.send_tcp_cmd.output is mapping and steps.send_tcp_cmd.output.status is defined) else 'ok' }}"
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "action": "database.query",
+            "depends_on": [
+              "guard_exec_base"
+            ],
+            "id": "validate_gs_access",
+            "output_key": "gs_access_check",
+            "params": {
+              "params": [
+                "{{ run.principal.role_id }}",
+                "{{ run.principal.principal_id }}",
+                "{{ steps.parse_exec_inputs.parsed_exec.room_id }}",
+                "{{ steps.parse_exec_inputs.parsed_exec.raw_slug }}"
+              ],
+              "query": "SELECT\n                    (trim($3::text) ~ '^[A-Za-z0-9_-]{1,64}$') AS valid_room_id,\n                    (trim($4::text) = '' OR trim($4::text) = 'auto' OR trim($4::text) ~ '^[A-Za-z0-9_-]{1,64}$') AS valid_raw_slug,\n                    (\n    $1::text = 'admin'\n    OR $2::text = 'system'\n    OR EXISTS (\n        SELECT 1 FROM catalog_nodes r\n        WHERE r.kind = 'room' AND r.node_id = trim($3::text)::text\n          AND (\n              r.owner_principal_id = $2::text\n              OR COALESCE(r.data->'metadata'->'room_roles'->>$2::text, '') IN ('owner', 'moderator')\n          )\n    )\n) AS authorized;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "validate_gs_access"
+            ],
+            "expression": "{{ (steps.validate_gs_access.output | length) > 0 and steps.validate_gs_access.output[0].valid_room_id == true and steps.validate_gs_access.output[0].valid_raw_slug == true }}",
+            "id": "guard_gs_identifiers",
+            "on_false": "fail_exec_inputs",
+            "on_true": "guard_gs_rbac",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_gs_identifiers"
+            ],
+            "expression": "{{ steps.validate_gs_access.output[0].authorized == true }}",
+            "id": "guard_gs_rbac",
+            "on_false": "fail_gs_rbac",
+            "on_true": "read_active_slug",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_gs_rbac"
+            ],
+            "error_code": 1003,
+            "error_message": "Gameserver console execution requires room owner, moderator, or admin permission.",
+            "id": "fail_gs_rbac",
+            "type": "fail"
+          },
+          {
+            "action": "database.query",
+            "depends_on": [
+              "guard_resolved_slug"
+            ],
+            "id": "validate_exec_slug",
+            "output_key": "exec_slug_check",
+            "params": {
+              "params": [
+                "{{ steps.resolve_target_slug.resolved_slug.game_slug }}"
+              ],
+              "query": "SELECT (trim($1::text) ~ '^[A-Za-z0-9_-]{1,64}$') AS valid_slug;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "validate_exec_slug"
+            ],
+            "expression": "{{ (steps.validate_exec_slug.output | length) > 0 and steps.validate_exec_slug.output[0].valid_slug == true }}",
+            "id": "guard_exec_slug_regex",
+            "on_false": "fail_slug_missing",
+            "on_true": "read_instance_meta",
+            "type": "condition"
+          }
+        ],
+        "tag": "exec",
+        "tags": [
+          "component",
+          "command"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_gameserver_exec"
+      },
+      "description": "Declaratively resolves active game instance TCP port/password and dispatches console commands via hypervisor.tcp_send.",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_gameserver_exec",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "gameserver.instance",
+      "tier": "primitive",
+      "title": "Execute Game Console Command"
+    },
+    {
+      "allowed_surfaces": [
+        "boot",
+        "uds"
+      ],
+      "class_path": "gameserver.instance.hydrate",
+      "data": {
+        "ai_invokable": false,
+        "aliases": [],
+        "category": "instance",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "action": "query",
+            "depends_on": [],
+            "id": "query_game_artifacts",
+            "output_key": "game_artifacts",
+            "params": {
+              "params": [
+                "{{ (run.context.room_id | string | trim) if (run.context.room_id is defined and run.context.room_id is not none) else '' }}"
+              ],
+              "query": "SELECT a.artifact_id, a.owner_id AS room_id, a.name, a.metadata, COALESCE(NULLIF(a.metadata->>'slug', ''), NULLIF(a.metadata->>'game_slug', ''), '7dtd-0') AS game_slug, COALESCE(a.metadata->>'engine', '') AS engine, COALESCE(NULLIF(a.metadata->>'container_name', ''), 'game_' || a.owner_id || '_' || COALESCE(NULLIF(a.metadata->>'slug', ''), NULLIF(a.metadata->>'game_slug', ''), '7dtd-0')) AS container_name, COALESCE(a.metadata->>'status', 'stopped') AS db_status, COALESCE(e.data->>'log_filename', 'output.log') AS log_filename, COALESCE(e.data->'monitor_rules', '[]'::jsonb) AS monitor_rules FROM artifacts a LEFT JOIN catalog_nodes e ON e.domain = 'gameserver' AND e.parent_class_path = 'gameserver.engine' AND e.enabled = true AND e.data->>'engine_slug' = (a.metadata->>'engine') WHERE a.artifact_kind = 'gameserver' AND ($1::text = '' OR a.owner_id = $1::text) ORDER BY a.updated_at DESC;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "action": "hypervisor.list_containers",
+            "depends_on": [],
+            "id": "list_containers",
+            "output_key": "containers_out",
+            "params": {},
+            "substrate": "hypervisor",
+            "type": "service_dispatch"
+          },
+          {
+            "action": "hypervisor.list_monitors",
+            "depends_on": [],
+            "id": "list_monitors",
+            "output_key": "monitors_out",
+            "params": {
+              "prefix": "gameserver:"
+            },
+            "substrate": "hypervisor",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "query_game_artifacts",
+              "list_containers",
+              "list_monitors"
+            ],
+            "id": "reconcile_instances",
+            "item_var": "inst",
+            "items": "{{ steps.query_game_artifacts.output }}",
+            "steps": [
+              {
+                "depends_on": [],
+                "id": "inspect_inst",
+                "mapping": {
+                  "flags": "{% set c_list = steps.list_containers.output if (steps.list_containers is defined and steps.list_containers.output is sequence and steps.list_containers.output is not string) else [] %}{% set c_ns = namespace(found=false) %}{% for c in c_list %}{% if (c.name == inst.container_name or c.name.endswith('_' ~ inst.container_name)) and (c.get('state', '') | string | lower) == 'running' %}{% set c_ns.found = true %}{% endif %}{% endfor %}{% set mid = 'gameserver:' ~ inst.room_id ~ ':' ~ inst.game_slug %}{% set m_wrap = steps.list_monitors.output if (steps.list_monitors is defined and steps.list_monitors.output is mapping) else {} %}{% set m_list = m_wrap.get('monitors', []) if (m_wrap.get('monitors') is sequence and m_wrap.get('monitors') is not string) else [] %}{% set m_ns = namespace(found=false) %}{% for m in m_list %}{% if m.monitor_id == mid and m.running %}{% set m_ns.found = true %}{% endif %}{% endfor %}{{ {'is_running': c_ns.found, 'has_monitor': m_ns.found} | tojson }}",
+                  "monitor_id": "gameserver:{{ inst.room_id }}:{{ inst.game_slug }}"
+                },
+                "output_key": "inst_state",
+                "type": "transform"
+              },
+              {
+                "depends_on": [
+                  "inspect_inst"
+                ],
+                "expression": "{{ True if steps.inspect_inst.inst_state.flags.is_running else False }}",
+                "id": "route_inst",
+                "on_false": "check_needs_stop_sync",
+                "on_true": "check_needs_monitor",
+                "type": "condition"
+              },
+              {
+                "depends_on": [
+                  "route_inst"
+                ],
+                "expression": "{{ True if ((not steps.inspect_inst.inst_state.flags.has_monitor) and (inst.monitor_rules is sequence) and ((inst.monitor_rules | length) > 0)) else False }}",
+                "id": "check_needs_monitor",
+                "on_false": "skip_running_ok",
+                "on_true": "start_missing_monitor",
+                "type": "condition"
+              },
+              {
+                "action": "hypervisor.start_monitor",
+                "depends_on": [
+                  "check_needs_monitor"
+                ],
+                "id": "start_missing_monitor",
+                "on_error": "continue",
+                "output_key": "mon_started",
+                "params": {
+                  "container": "{{ inst.container_name }}",
+                  "monitor_id": "{{ steps.inspect_inst.inst_state.monitor_id }}",
+                  "path": "/data/rooms/{{ inst.room_id }}/games/{{ inst.game_slug }}/{{ inst.log_filename }}",
+                  "publish_channel": "gameserver:{{ inst.game_slug }}:stream",
+                  "rules": "{{ inst.monitor_rules }}",
+                  "source_type": "file",
+                  "static_metadata": {
+                    "engine": "{{ inst.engine }}",
+                    "game_slug": "{{ inst.game_slug }}",
+                    "game_title": "{{ inst.name }}",
+                    "room_id": "{{ inst.room_id }}"
+                  }
+                },
+                "substrate": "hypervisor",
+                "type": "service_dispatch"
+              },
+              {
+                "depends_on": [
+                  "check_needs_monitor"
+                ],
+                "id": "skip_running_ok",
+                "mapping": {
+                  "status": "already_monitored"
+                },
+                "output_key": "mon_kept",
+                "type": "transform"
+              },
+              {
+                "depends_on": [
+                  "route_inst"
+                ],
+                "expression": "{{ True if (steps.inspect_inst.inst_state.flags.has_monitor or ((inst.db_status | lower) in ('connected', 'running', 'online'))) else False }}",
+                "id": "check_needs_stop_sync",
+                "on_false": "skip_stopped_ok",
+                "on_true": "stop_stale_monitor",
+                "type": "condition"
+              },
+              {
+                "action": "hypervisor.stop_monitor",
+                "depends_on": [
+                  "check_needs_stop_sync"
+                ],
+                "id": "stop_stale_monitor",
+                "on_error": "continue",
+                "output_key": "mon_stopped",
+                "params": {
+                  "monitor_id": "{{ steps.inspect_inst.inst_state.monitor_id }}"
+                },
+                "substrate": "hypervisor",
+                "type": "service_dispatch"
+              },
+              {
+                "class_path": "room.manifest.update",
+                "depends_on": [
+                  "stop_stale_monitor"
+                ],
+                "id": "sync_stopped_manifest",
+                "on_error": "continue",
+                "output_key": "stopped_synced",
+                "params": {
+                  "artifact": "{% set meta = {} %}{% set _ = meta.update(inst.metadata if inst.metadata is mapping else {}) %}{% set _ = meta.update({'room_id': inst.room_id, 'slug': inst.game_slug, 'game_slug': inst.game_slug, 'type': 'gameserver', 'field': 'gameserver:' ~ inst.game_slug, 'class_path': 'gameserver.game', 'status': 'stopped', 'players': [], 'active_players': [], 'player_count': 0, 'container_id': ''}) %}{{ meta }}",
+                  "room_id": "{{ inst.room_id }}"
+                },
+                "tag_or_id": "room.manifest.update",
+                "type": "workflow_call"
+              },
+              {
+                "depends_on": [
+                  "check_needs_stop_sync"
+                ],
+                "id": "skip_stopped_ok",
+                "mapping": {
+                  "status": "already_stopped"
+                },
+                "output_key": "stop_skipped",
+                "type": "transform"
+              }
+            ],
+            "type": "loop"
+          },
+          {
+            "depends_on": [
+              "reconcile_instances"
+            ],
+            "id": "format_hydrate_result",
+            "mapping": {
+              "checked": "{{ steps.query_game_artifacts.output | length }}",
+              "status": "ok"
+            },
+            "output_key": "result",
+            "type": "transform"
+          }
+        ],
+        "tag": "hydrate",
+        "tags": [
+          "component",
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_gameserver_hydrate"
+      },
+      "description": "Rewarms EKV room gameserver manifests, active player rosters, and log watchers from persistent room directories.",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "workflow",
+      "node_id": "wf_gameserver_hydrate",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "gameserver.instance",
+      "tier": "primitive",
+      "title": "Game Server Instance & Manifest Hydrator"
+    },
+    {
+      "allowed_surfaces": [
+        "edge",
+        "http",
+        "uds"
+      ],
+      "class_path": "gameserver.instance.launch",
+      "data": {
+        "ai_invokable": true,
+        "aliases": [
+          "game-launch"
+        ],
+        "category": "instance",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "depends_on": [],
+            "id": "extract_launch_tokens",
+            "mapping": {
+              "explicit_engine": "{% set parts = (run.context.command_args if (run.context.command_args is defined and run.context.command_args is not none) else '').strip().split() %}{% set arg_engine = (parts[0] if (parts | length) >= 2 else '') %}{{ (run.context.engine | string | trim) if (run.context.engine is defined and run.context.engine is not none and (run.context.engine | string | trim) != '') else arg_engine }}",
+              "game_slug": "{% set parts = (run.context.command_args if (run.context.command_args is defined and run.context.command_args is not none) else '').strip().split() %}{% set arg_slug = (parts[1].split('|')[0] if (parts | length) >= 2 else (parts[0].split('|')[0] if (parts | length) == 1 else '')) %}{{ (run.context.game_slug | string | trim) if (run.context.game_slug is defined and run.context.game_slug is not none and (run.context.game_slug | string | trim) != '') else arg_slug }}"
+            },
+            "output_key": "parsed_tokens",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "extract_launch_tokens"
+            ],
+            "expression": "{{ (steps.extract_launch_tokens.parsed_tokens.game_slug | length) > 0 and (run.context.room_id is defined and run.context.room_id is not none and (run.context.room_id | string | trim | length) > 0) }}",
+            "id": "guard_slug_present",
+            "on_false": "fail_slug_missing",
+            "on_true": "validate_gs_access",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_slug_present"
+            ],
+            "error_code": 1004,
+            "error_message": "Missing required game_slug (or room_id). Usage: /game-launch <engine> <game_slug> or /game-launch <existing_game_slug>",
+            "id": "fail_slug_missing",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "guard_gs_rbac"
+            ],
+            "id": "read_existing_meta",
+            "on_error": "continue",
+            "op": "read",
+            "output_key": "existing_meta_raw",
+            "path": "/data/rooms/{{ run.context.room_id }}/games/{{ steps.extract_launch_tokens.parsed_tokens.game_slug }}/instance.json",
+            "type": "file_op"
+          },
+          {
+            "action": "query",
+            "depends_on": [
+              "read_existing_meta"
+            ],
+            "id": "resolve_engine",
+            "output_key": "engine_rows",
+            "params": {
+              "params": [
+                "{% set raw = steps.read_existing_meta.existing_meta_raw if (steps.read_existing_meta is defined and steps.read_existing_meta.existing_meta_raw is defined) else '' %}{% set ex = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{% set exp_eng = steps.extract_launch_tokens.parsed_tokens.explicit_engine %}{{ exp_eng if exp_eng else (ex.get('engine') if ex.get('engine') else '') }}"
+              ],
+              "query": "SELECT\n    cn.node_id,\n    cn.class_path,\n    cn.title,\n    cn.data->>'engine_slug' AS engine_slug,\n    cn.data->>'default_title' AS default_title,\n    cn.data->>'default_server_name' AS default_server_name,\n    cn.data->>'default_port' AS default_port,\n    cn.data->>'image' AS image,\n    cn.data->>'net_profile' AS net_profile,\n    COALESCE((cn.data->>'requires_host_binaries')::boolean, true) AS requires_host_binaries,\n    COALESCE(cn.data->>'server_subpath', '') AS server_subpath,\n    COALESCE(cn.data->>'server_container_path', '/server') AS server_container_path,\n    COALESCE(cn.data->>'save_container_path', '/save') AS save_container_path,\n    COALESCE(cn.data->'extra_mounts', '[]'::jsonb) AS extra_mounts,\n    COALESCE(cn.data->'port_protocols', '[]'::jsonb) AS port_protocols,\n    COALESCE(cn.data->>'config_workflow', '') AS config_workflow,\n    COALESCE(cn.data->>'config_filename', '') AS config_filename,\n    COALESCE(cn.data->>'launch_cmd', '') AS launch_cmd,\n    COALESCE(cn.data->>'log_filename', '') AS log_filename,\n    COALESCE(cn.data->'monitor_rules', '[]'::jsonb) AS monitor_rules,\n    COALESCE(cn.data->>'console_protocol', 'tcp_line') AS console_protocol,\n    (cn.data->>'console_default_port')::int AS console_default_port,\n    CASE\n        WHEN COALESCE((cn.data->>'requires_host_binaries')::boolean, true)\n        THEN COALESCE(public.fn_resolve_setting('gameserver.engines_host_dir')->>'value', '')\n        ELSE ''\n    END AS engines_host_dir\nFROM public.catalog_nodes cn\nWHERE cn.domain = 'gameserver'\n  AND cn.parent_class_path = 'gameserver.engine'\n  AND cn.enabled = true\n  AND cn.is_locked = true\n  AND cn.data->>'engine_slug' = $1::text\nLIMIT 1;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "resolve_engine"
+            ],
+            "expression": "{{ (steps.resolve_engine.output | length) > 0 }}",
+            "id": "guard_engine",
+            "on_false": "fail_engine_missing",
+            "on_true": "guard_host_binaries_config",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_engine"
+            ],
+            "error_code": 1004,
+            "error_message": "Missing or unregistered game server engine. Specify a valid engine from gameserver.engine.* (e.g. /game-launch <engine> <game_slug>).",
+            "id": "fail_engine_missing",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "guard_engine"
+            ],
+            "expression": "{{ (not (steps.resolve_engine.output[0].requires_host_binaries == true)) or (((steps.resolve_engine.output[0].engines_host_dir | string | trim | length) > 0) and ((steps.resolve_engine.output[0].server_subpath | string | trim | length) > 0)) }}",
+            "id": "guard_host_binaries_config",
+            "on_false": "fail_host_binaries_missing",
+            "on_true": "parse_launch_args",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_host_binaries_config"
+            ],
+            "error_code": 1004,
+            "error_message": "[1004] Host-binary game engine requires non-empty gameserver.engines_host_dir and engine server_subpath.",
+            "id": "fail_host_binaries_missing",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "guard_host_binaries_config"
+            ],
+            "id": "parse_launch_args",
+            "mapping": {
+              "broadcast_events": "{% set raw = steps.read_existing_meta.existing_meta_raw if (steps.read_existing_meta is defined and steps.read_existing_meta.existing_meta_raw is defined) else '' %}{% set ex = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{% set has_be = (run.context.broadcast_events is defined and run.context.broadcast_events is not none and (run.context.broadcast_events | string) != '') %}{{ ((run.context.broadcast_events is sameas true) or ((run.context.broadcast_events | string | lower) in ('true', '1', 'yes'))) if has_be else (true if ex.get('broadcast_events') else false) }}",
+              "engine": "{% set raw = steps.read_existing_meta.existing_meta_raw if (steps.read_existing_meta is defined and steps.read_existing_meta.existing_meta_raw is defined) else '' %}{% set ex = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{% set eng = steps.resolve_engine.output[0] %}{{ eng.engine_slug }}",
+              "game_slug": "{{ steps.extract_launch_tokens.parsed_tokens.game_slug }}",
+              "launched_at": "{{ current_epoch() | int }}",
+              "server_ip": "{% set raw = steps.read_existing_meta.existing_meta_raw if (steps.read_existing_meta is defined and steps.read_existing_meta.existing_meta_raw is defined) else '' %}{% set ex = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{% set eng = steps.resolve_engine.output[0] %}{{ run.context.server_ip if (run.context.server_ip is defined and run.context.server_ip) else (ex.get('server_ip') if ex.get('server_ip') else '') }}",
+              "server_name": "{% set raw = steps.read_existing_meta.existing_meta_raw if (steps.read_existing_meta is defined and steps.read_existing_meta.existing_meta_raw is defined) else '' %}{% set ex = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{% set eng = steps.resolve_engine.output[0] %}{{ run.context.server_name if (run.context.server_name is defined and run.context.server_name) else (ex.get('server_name') if ex.get('server_name') else eng.default_server_name) }}",
+              "server_port": "{% set raw = steps.read_existing_meta.existing_meta_raw if (steps.read_existing_meta is defined and steps.read_existing_meta.existing_meta_raw is defined) else '' %}{% set ex = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{% set eng = steps.resolve_engine.output[0] %}{{ (run.context.server_port | string) if (run.context.server_port is defined and run.context.server_port) else ((ex.get('server_port') | string) if ex.get('server_port') else (eng.default_port | string)) }}",
+              "title": "{% set raw = steps.read_existing_meta.existing_meta_raw if (steps.read_existing_meta is defined and steps.read_existing_meta.existing_meta_raw is defined) else '' %}{% set ex = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{% set eng = steps.resolve_engine.output[0] %}{{ run.context.title if (run.context.title is defined and run.context.title) else (ex.get('title') if ex.get('title') else eng.default_title) }}"
+            },
+            "output_key": "parsed",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "parse_launch_args"
+            ],
+            "id": "build_spawn_spec",
+            "mapping": {
+              "spec": "{% set eng = steps.resolve_engine.output[0] %}{% set p = steps.parse_launch_args.parsed %}{% set r_id = run.context.room_id | string | trim %}{% set gslug = p.game_slug | string | trim %}{% set m_list = [] %}{% if eng.requires_host_binaries == true %}{% set base_dir = (eng.engines_host_dir | string | trim | regex_replace('/+$', '')) %}{% set sub_p = (eng.server_subpath | string | trim | regex_replace('^/+', '')) %}{% set _ = m_list.append({'source': base_dir ~ '/' ~ sub_p, 'target': eng.server_container_path, 'mode': 'rw'}) %}{% endif %}{% set _ = m_list.append({'source': '${ROOT}/data/rooms/' ~ r_id ~ '/games/' ~ gslug, 'target': eng.save_container_path, 'mode': 'rw'}) %}{% for em in (eng.extra_mounts if (eng.extra_mounts is sequence and eng.extra_mounts is not string) else []) %}{% set _ = m_list.append(em) %}{% endfor %}{% set lc = (eng.launch_cmd | string | trim) if (eng.launch_cmd is defined and eng.launch_cmd is not none) else '' %}{% set cmd_val = ['/bin/bash', '-c', lc] if lc != '' else none %}{% set sport = (p.server_port | string | trim) %}{% set protos = eng.port_protocols if (eng.port_protocols is sequence and eng.port_protocols is not string) else [] %}{% set pmap = {} %}{% if eng.net_profile != 'host' and sport != '' %}{% for pr in protos %}{% set _ = pmap.update({sport ~ '/' ~ (pr | string | trim | lower): (sport | int)}) %}{% endfor %}{% endif %}{% set mon_rules = eng.monitor_rules if (eng.monitor_rules is sequence and eng.monitor_rules is not string) else [] %}{% set has_log = (eng.log_filename is defined and eng.log_filename is not none and (eng.log_filename | string | trim) != '') %}{% set should_mon = ((mon_rules | length) > 0 and has_log) %}{{ {'image': eng.image, 'mounts': m_list, 'command': cmd_val, 'ports': pmap, 'net_profile': eng.net_profile, 'should_monitor': should_mon} | tojson }}"
+            },
+            "output_key": "spawn_spec",
+            "type": "transform"
+          },
+          {
+            "context": {
+              "broadcast_events": "{{ steps.parse_launch_args.parsed.broadcast_events }}",
+              "enable_server_browser": "{{ run.context.enable_server_browser if (run.context.enable_server_browser is defined and run.context.enable_server_browser is not none) else none }}",
+              "engine": "{{ steps.parse_launch_args.parsed.engine }}",
+              "game_slug": "{{ steps.parse_launch_args.parsed.game_slug }}",
+              "max_players": "{{ run.context.max_players if (run.context.max_players is defined and run.context.max_players is not none) else none }}",
+              "password": "{{ run.context.password if (run.context.password is defined and run.context.password is not none) else (run.context.server_password if (run.context.server_password is defined and run.context.server_password is not none) else none) }}",
+              "room_id": "{{ run.context.room_id }}",
+              "server_name": "{{ steps.parse_launch_args.parsed.server_name }}",
+              "server_port": "{{ steps.parse_launch_args.parsed.server_port }}",
+              "title": "{{ steps.parse_launch_args.parsed.title }}"
+            },
+            "depends_on": [
+              "build_spawn_spec"
+            ],
+            "id": "configure_instance",
+            "output_key": "config_res",
+            "tag_or_id": "{{ steps.resolve_engine.output[0].config_workflow }}",
+            "target_workflow_tag": "{{ steps.resolve_engine.output[0].config_workflow }}",
+            "type": "workflow_call"
+          },
+          {
+            "action": "hypervisor.spawn_container",
+            "depends_on": [
+              "configure_instance"
+            ],
+            "id": "spawn_game_container",
+            "output_key": "spawn_res",
+            "params": {
+              "command": "{{ steps.build_spawn_spec.spec.command }}",
+              "image": "{{ steps.build_spawn_spec.spec.image }}",
+              "mounts": "{{ steps.build_spawn_spec.spec.mounts }}",
+              "name": "game_{{ run.context.room_id }}_{{ steps.parse_launch_args.parsed.game_slug }}",
+              "net_profile": "{{ steps.build_spawn_spec.spec.net_profile }}",
+              "ports": "{{ steps.build_spawn_spec.spec.ports }}"
+            },
+            "substrate": "hypervisor",
+            "type": "service_dispatch"
+          },
+          {
+            "content": "{\n  \"room_id\": \"{{ run.context.room_id }}\",\n  \"slug\": \"{{ steps.parse_launch_args.parsed.game_slug }}\",\n  \"game_slug\": \"{{ steps.parse_launch_args.parsed.game_slug }}\",\n  \"engine\": \"{{ steps.parse_launch_args.parsed.engine }}\",\n  \"title\": \"{{ steps.parse_launch_args.parsed.title }}\",\n  \"server_name\": \"{{ steps.parse_launch_args.parsed.server_name }}\",\n  \"server_port\": \"{{ steps.parse_launch_args.parsed.server_port }}\",\n  \"server_ip\": \"{{ steps.parse_launch_args.parsed.server_ip }}\",\n  \"join_address\": \"{{ (steps.parse_launch_args.parsed.server_ip ~ ':' ~ steps.parse_launch_args.parsed.server_port) if steps.parse_launch_args.parsed.server_ip else '' }}\",\n  \"config_workflow\": \"{{ steps.resolve_engine.output[0].config_workflow }}\",\n  \"config_filename\": \"{{ steps.resolve_engine.output[0].config_filename }}\",\n  \"broadcast_events\": {{ 'true' if ((steps.parse_launch_args.parsed.broadcast_events is sameas true) or ((steps.parse_launch_args.parsed.broadcast_events | string | trim | lower) in ('true', '1', 'yes', 'on'))) else 'false' }},\n  \"last_active_at\": {{ steps.parse_launch_args.parsed.launched_at }},\n  \"container_name\": \"{{ steps.spawn_game_container.output.name if (steps.spawn_game_container.output is mapping and steps.spawn_game_container.output.name is defined) else ('game_' ~ run.context.room_id ~ '_' ~ steps.parse_launch_args.parsed.game_slug) }}\",\n  \"container_id\": \"{{ steps.spawn_game_container.output if steps.spawn_game_container.output is string else (steps.spawn_game_container.output.container_id if (steps.spawn_game_container.output is mapping and steps.spawn_game_container.output.container_id is defined) else '') }}\",\n  \"status\": \"connected\"\n}",
+            "depends_on": [
+              "spawn_game_container"
+            ],
+            "id": "persist_instance_meta",
+            "op": "write",
+            "output_key": "meta_written",
+            "path": "/data/rooms/{{ run.context.room_id }}/games/{{ steps.parse_launch_args.parsed.game_slug }}/instance.json",
+            "type": "file_op"
+          },
+          {
+            "depends_on": [
+              "persist_instance_meta"
+            ],
+            "id": "read_server_config",
+            "on_error": "continue",
+            "op": "read",
+            "output_key": "server_cfg_raw",
+            "path": "/data/rooms/{{ run.context.room_id }}/games/{{ steps.parse_launch_args.parsed.game_slug }}/{{ steps.resolve_engine.output[0].config_filename if steps.resolve_engine.output[0].config_filename else 'serverconfig.xml' }}",
+            "type": "file_op"
+          },
+          {
+            "depends_on": [
+              "read_server_config"
+            ],
+            "id": "build_session_payload",
+            "mapping": {
+              "active_players": [],
+              "broadcast_events": "{{ true if ((steps.parse_launch_args.parsed.broadcast_events is sameas true) or ((steps.parse_launch_args.parsed.broadcast_events | string | trim | lower) in ('true', '1', 'yes', 'on'))) else false }}",
+              "connected_at": "{{ current_epoch() | int }}",
+              "container_id": "{{ steps.spawn_game_container.output if steps.spawn_game_container.output is string else (steps.spawn_game_container.output.container_id if (steps.spawn_game_container.output is mapping and steps.spawn_game_container.output.container_id is defined) else '') }}",
+              "container_name": "{{ steps.spawn_game_container.output.name if (steps.spawn_game_container.output is mapping and steps.spawn_game_container.output.name is defined) else ('game_' ~ run.context.room_id ~ '_' ~ steps.parse_launch_args.parsed.game_slug) }}",
+              "engine": "{{ steps.parse_launch_args.parsed.engine }}",
+              "game_slug": "{{ steps.parse_launch_args.parsed.game_slug }}",
+              "player_count": 0,
+              "players": [],
+              "room_id": "{{ run.context.room_id }}",
+              "server_name": "{{ steps.parse_launch_args.parsed.server_name }}",
+              "server_port": "{{ steps.parse_launch_args.parsed.server_port }}",
+              "slug": "{{ steps.parse_launch_args.parsed.game_slug }}",
+              "status": "connected",
+              "telnet_port": "{{ (steps.read_server_config.output | regex_search('name=\"TelnetPort\"\\\\s+value=\"(\\\\d+)\"') | int) if (steps.resolve_engine.output[0].console_protocol != 'none' and steps.read_server_config is defined and steps.read_server_config.error is not defined and steps.read_server_config.output is string and steps.read_server_config.output | regex_search('name=\"TelnetPort\"\\\\s+value=\"(\\\\d+)\"')) else (steps.resolve_engine.output[0].console_default_port if (steps.resolve_engine.output[0].console_protocol != 'none' and steps.resolve_engine.output[0].console_default_port is not none) else none) }}",
+              "title": "{{ steps.parse_launch_args.parsed.title }}",
+              "updated_at": "{{ current_epoch() | int }}"
+            },
+            "output_key": "session_payload",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "build_session_payload"
+            ],
+            "id": "write_session_state",
+            "key": "gameserver:session:{{ run.context.room_id }}:{{ steps.parse_launch_args.parsed.game_slug }}",
+            "op": "set",
+            "output_key": "session_written",
+            "type": "ephemeral_state",
+            "value": "{{ steps.build_session_payload.output | tojson }}"
+          },
+          {
+            "depends_on": [
+              "build_session_payload"
+            ],
+            "id": "set_active_slug",
+            "key": "gameserver:active_slug:{{ run.context.room_id }}",
+            "op": "set",
+            "output_key": "active_slug_written",
+            "type": "ephemeral_state",
+            "value": "{{ steps.parse_launch_args.parsed.game_slug }}"
+          },
+          {
+            "depends_on": [
+              "build_session_payload"
+            ],
+            "id": "clear_gameserver_players",
+            "key": "gameserver:players:{{ run.context.room_id }}:{{ steps.parse_launch_args.parsed.game_slug }}",
+            "on_error": "continue",
+            "op": "del",
+            "output_key": "players_cleared",
+            "type": "ephemeral_state"
+          },
+          {
+            "depends_on": [
+              "write_session_state",
+              "set_active_slug",
+              "clear_gameserver_players"
+            ],
+            "expression": "{{ steps.build_spawn_spec.spec.should_monitor == true }}",
+            "id": "guard_start_monitor",
+            "on_false": "skip_log_monitor",
+            "on_true": "start_log_monitor",
+            "type": "condition"
+          },
+          {
+            "action": "hypervisor.start_monitor",
+            "depends_on": [
+              "guard_start_monitor"
+            ],
+            "id": "start_log_monitor",
+            "output_key": "monitor_res",
+            "params": {
+              "container": "{{ steps.spawn_game_container.output.name if (steps.spawn_game_container.output is mapping and steps.spawn_game_container.output.name is defined) else ('game_' ~ run.context.room_id ~ '_' ~ steps.parse_launch_args.parsed.game_slug) }}",
+              "monitor_id": "gameserver:{{ run.context.room_id }}:{{ steps.parse_launch_args.parsed.game_slug }}",
+              "path": "/data/rooms/{{ run.context.room_id }}/games/{{ steps.parse_launch_args.parsed.game_slug }}/{{ steps.resolve_engine.output[0].log_filename if steps.resolve_engine.output[0].log_filename else 'output.log' }}",
+              "publish_channel": "gameserver:{{ steps.parse_launch_args.parsed.game_slug }}:stream",
+              "rules": "{{ steps.resolve_engine.output[0].monitor_rules }}",
+              "source_type": "file",
+              "static_metadata": {
+                "engine": "{{ steps.parse_launch_args.parsed.engine }}",
+                "game_slug": "{{ steps.parse_launch_args.parsed.game_slug }}",
+                "game_title": "{{ steps.parse_launch_args.parsed.title }}",
+                "room_id": "{{ run.context.room_id }}"
+              }
+            },
+            "substrate": "hypervisor",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "guard_start_monitor"
+            ],
+            "id": "skip_log_monitor",
+            "mapping": {
+              "skipped": true
+            },
+            "output_key": "monitor_res",
+            "type": "transform"
+          },
+          {
+            "class_path": "room.manifest.update",
+            "depends_on": [
+              "start_log_monitor",
+              "skip_log_monitor"
+            ],
+            "id": "register_room_manifest",
+            "output_key": "manifest_res",
+            "params": {
+              "artifact": {
+                "active_players": [],
+                "broadcast_events": "{{ true if ((steps.parse_launch_args.parsed.broadcast_events is sameas true) or ((steps.parse_launch_args.parsed.broadcast_events | string | trim | lower) in ('true', '1', 'yes', 'on'))) else false }}",
+                "class_path": "gameserver.game",
+                "config_filename": "{{ steps.resolve_engine.output[0].config_filename }}",
+                "config_workflow": "{{ steps.resolve_engine.output[0].config_workflow }}",
+                "container_id": "{{ steps.spawn_game_container.output if steps.spawn_game_container.output is string else (steps.spawn_game_container.output.container_id if (steps.spawn_game_container.output is mapping and steps.spawn_game_container.output.container_id is defined) else '') }}",
+                "container_name": "{{ steps.spawn_game_container.output.name if (steps.spawn_game_container.output is mapping and steps.spawn_game_container.output.name is defined) else ('game_' ~ run.context.room_id ~ '_' ~ steps.parse_launch_args.parsed.game_slug) }}",
+                "engine": "{{ steps.parse_launch_args.parsed.engine }}",
+                "field": "gameserver:{{ steps.parse_launch_args.parsed.game_slug }}",
+                "game_slug": "{{ steps.parse_launch_args.parsed.game_slug }}",
+                "join_address": "{{ (steps.parse_launch_args.parsed.server_ip ~ ':' ~ steps.parse_launch_args.parsed.server_port) if steps.parse_launch_args.parsed.server_ip else '' }}",
+                "last_active_at": "{{ steps.parse_launch_args.parsed.launched_at }}",
+                "player_count": 0,
+                "players": [],
+                "remove": false,
+                "room_id": "{{ run.context.room_id }}",
+                "server_ip": "{{ steps.parse_launch_args.parsed.server_ip }}",
+                "server_name": "{{ steps.parse_launch_args.parsed.server_name }}",
+                "server_port": "{{ steps.parse_launch_args.parsed.server_port }}",
+                "slug": "{{ steps.parse_launch_args.parsed.game_slug }}",
+                "status": "connected",
+                "title": "{{ steps.parse_launch_args.parsed.title }}",
+                "type": "gameserver"
+              }
+            },
+            "tag_or_id": "room.manifest.update",
+            "type": "workflow_call"
+          },
+          {
+            "action": "database.query",
+            "depends_on": [
+              "guard_slug_present"
+            ],
+            "id": "validate_gs_access",
+            "output_key": "gs_access_check",
+            "params": {
+              "params": [
+                "{{ run.principal.role_id }}",
+                "{{ run.principal.principal_id }}",
+                "{{ (run.context.room_id | string | trim) if (run.context.room_id is defined and run.context.room_id is not none) else '' }}",
+                "{{ steps.extract_launch_tokens.parsed_tokens.game_slug }}"
+              ],
+              "query": "SELECT\n                    (trim($3::text) ~ '^[A-Za-z0-9_-]{1,64}$') AS valid_room_id,\n                    (trim($4::text) ~ '^[A-Za-z0-9_-]{1,64}$') AS valid_slug,\n                    (\n    $1::text = 'admin'\n    OR $2::text = 'system'\n    OR EXISTS (\n        SELECT 1 FROM catalog_nodes r\n        WHERE r.kind = 'room' AND r.node_id = trim($3::text)::text\n          AND (\n              r.owner_principal_id = $2::text\n              OR COALESCE(r.data->'metadata'->'room_roles'->>$2::text, '') IN ('owner', 'moderator')\n          )\n    )\n) AS authorized;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "validate_gs_access"
+            ],
+            "expression": "{{ (steps.validate_gs_access.output | length) > 0 and steps.validate_gs_access.output[0].valid_room_id == true and steps.validate_gs_access.output[0].valid_slug == true }}",
+            "id": "guard_gs_identifiers",
+            "on_false": "fail_slug_missing",
+            "on_true": "guard_gs_rbac",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_gs_identifiers"
+            ],
+            "expression": "{{ steps.validate_gs_access.output[0].authorized == true }}",
+            "id": "guard_gs_rbac",
+            "on_false": "fail_gs_rbac",
+            "on_true": "read_existing_meta",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_gs_rbac"
+            ],
+            "error_code": 1003,
+            "error_message": "Gameserver operations require room owner, moderator, or admin permission.",
+            "id": "fail_gs_rbac",
+            "type": "fail"
+          }
+        ],
+        "tag": "launch",
+        "tags": [
+          "component",
+          "command"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_gameserver_launch"
+      },
+      "description": "Engine-driven game server container launcher using gameserver.engine.* catalog specifications.",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {
+        "engine": "string",
+        "game_slug": "string",
+        "room_id": "string"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_gameserver_launch",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "gameserver.instance",
+      "tier": "primitive",
+      "title": "Game Server Container Launcher"
+    },
+    {
+      "allowed_surfaces": [
+        "edge",
+        "http",
+        "uds"
+      ],
+      "class_path": "gameserver.instance.status",
+      "data": {
+        "ai_invokable": true,
+        "aliases": [],
+        "category": "instance",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "depends_on": [],
+            "id": "parse_status_args",
+            "mapping": {
+              "game_slug": "{{ (run.context.game_slug | string | trim) if (run.context.game_slug is defined and run.context.game_slug is not none and (run.context.game_slug | string | trim) != '') else '' }}"
+            },
+            "output_key": "parsed",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "parse_status_args"
+            ],
+            "expression": "{{ (steps.parse_status_args.parsed.game_slug | length) > 0 and (run.context.room_id is defined and run.context.room_id is not none and (run.context.room_id | string | trim | length) > 0) }}",
+            "id": "guard_slug_present",
+            "on_false": "fail_slug_missing",
+            "on_true": "validate_gs_access",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_slug_present"
+            ],
+            "error_code": 1004,
+            "error_message": "Missing required room_id or game_slug for gameserver.instance.status.",
+            "id": "fail_slug_missing",
+            "type": "fail"
+          },
+          {
+            "action": "hypervisor.list_containers",
+            "depends_on": [
+              "guard_gs_rbac"
+            ],
+            "id": "list_containers",
+            "on_error": "continue",
+            "output_key": "containers_out",
+            "params": {},
+            "substrate": "hypervisor",
+            "type": "service_dispatch"
+          },
+          {
+            "action": "hypervisor.list_monitors",
+            "depends_on": [
+              "list_containers"
+            ],
+            "id": "list_monitors",
+            "on_error": "continue",
+            "output_key": "monitors_out",
+            "params": {
+              "prefix": "gameserver:"
+            },
+            "substrate": "hypervisor",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "list_containers"
+            ],
+            "id": "read_instance_meta",
+            "on_error": "continue",
+            "op": "read",
+            "output_key": "inst_meta_raw",
+            "path": "/data/rooms/{{ run.context.room_id }}/games/{{ steps.parse_status_args.parsed.game_slug }}/instance.json",
+            "type": "file_op"
+          },
+          {
+            "depends_on": [
+              "list_containers"
+            ],
+            "id": "read_server_config",
+            "on_error": "continue",
+            "op": "read",
+            "output_key": "server_cfg_raw",
+            "path": "/data/rooms/{{ run.context.room_id }}/games/{{ steps.parse_status_args.parsed.game_slug }}/serverconfig.xml",
+            "type": "file_op"
+          },
+          {
+            "depends_on": [
+              "list_containers"
+            ],
+            "id": "read_log_tail",
+            "on_error": "continue",
+            "op": "read",
+            "output_key": "log_tail_raw",
+            "params": {
+              "tail_lines": 10
+            },
+            "path": "/data/rooms/{{ run.context.room_id }}/games/{{ steps.parse_status_args.parsed.game_slug }}/output.log",
+            "type": "file_op"
+          },
+          {
+            "depends_on": [
+              "list_containers"
+            ],
+            "id": "read_session_state",
+            "key": "gameserver:session:{{ run.context.room_id }}:{{ steps.parse_status_args.parsed.game_slug }}",
+            "on_error": "continue",
+            "op": "get",
+            "output_key": "session_raw",
+            "type": "ephemeral_state"
+          },
+          {
+            "depends_on": [
+              "list_containers",
+              "list_monitors",
+              "read_instance_meta",
+              "read_server_config",
+              "read_log_tail",
+              "read_session_state"
+            ],
+            "id": "format_telemetry",
+            "mapping": {
+              "status": "ok",
+              "telemetry": "{% set gslug = steps.parse_status_args.parsed.game_slug %}{% set r_id = run.context.room_id | string | trim %}{% set im_raw = steps.read_instance_meta.output if (steps.read_instance_meta is defined and steps.read_instance_meta.error is not defined and steps.read_instance_meta.output is defined) else '' %}{% set im = (im_raw | from_json) if (im_raw is string and im_raw.strip().startswith('{')) else (im_raw if im_raw is mapping else {}) %}{% set sess_raw = steps.read_session_state.output if (steps.read_session_state is defined and steps.read_session_state.error is not defined and steps.read_session_state.output is defined) else '' %}{% set sess = (sess_raw | from_json) if (sess_raw is string and sess_raw.strip().startswith('{')) else (sess_raw if sess_raw is mapping else {}) %}{% set cfg_raw = steps.read_server_config.output if (steps.read_server_config is defined and steps.read_server_config.error is not defined and steps.read_server_config.output is string) else '' %}{% set xml_name = cfg_raw | regex_search('name=\"ServerName\"\\s+value=\"([^\"]*)\"') %}{% set xml_sport = cfg_raw | regex_search('name=\"ServerPort\"\\s+value=\"(\\\\d+)\"') %}{% set xml_tport = cfg_raw | regex_search('name=\"TelnetPort\"\\s+value=\"(\\\\d+)\"') %}{% set cname = im.get('container_name') if im.get('container_name') else ('game_' ~ r_id ~ '_' ~ gslug) %}{% set c_list = steps.list_containers.output if (steps.list_containers is defined and steps.list_containers.error is not defined and steps.list_containers.output is sequence and steps.list_containers.output is not string) else [] %}{% set ns_c = namespace(online=false) %}{% for c in c_list %}{% if (c.name == cname or c.name.endswith('_' ~ cname)) and (c.get('state', '') | string | lower) == 'running' %}{% set ns_c.online = true %}{% endif %}{% endfor %}{% set mon_id = 'gameserver:' ~ r_id ~ ':' ~ gslug %}{% set mon_wrap = steps.list_monitors.output if (steps.list_monitors is defined and steps.list_monitors.error is not defined and steps.list_monitors.output is mapping) else {} %}{% set m_list = mon_wrap.get('monitors', []) if (mon_wrap.get('monitors') is sequence and mon_wrap.get('monitors') is not string) else [] %}{% set ns_m = namespace(watching=false) %}{% for m in m_list %}{% if m.monitor_id == mon_id and m.running %}{% set ns_m.watching = true %}{% endif %}{% endfor %}{% set tail_str = steps.read_log_tail.output if (steps.read_log_tail is defined and steps.read_log_tail.error is not defined and steps.read_log_tail.output is string) else '' %}{% set tail_lines = tail_str.splitlines() if tail_str else [] %}{% set players = sess.get('players', []) if (sess.get('players') is sequence and sess.get('players') is not string) else [] %}{{ {'status': 'ok', 'room_id': r_id, 'game_slug': gslug, 'online': ns_c.online, 'watching_logs': ns_m.watching, 'server_name': (im.get('server_name') if im.get('server_name') else xml_name), 'server_port': (im.get('server_port') if im.get('server_port') else xml_sport), 'telnet_port': (sess.get('telnet_port') if sess.get('telnet_port') else xml_tport), 'players': players, 'player_count': (players | length), 'recent_log': tail_lines} }}"
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "action": "database.query",
+            "depends_on": [
+              "guard_slug_present"
+            ],
+            "id": "validate_gs_access",
+            "output_key": "gs_access_check",
+            "params": {
+              "params": [
+                "{{ run.principal.role_id }}",
+                "{{ run.principal.principal_id }}",
+                "{{ (run.context.room_id | string | trim) if (run.context.room_id is defined and run.context.room_id is not none) else '' }}",
+                "{{ steps.parse_status_args.parsed.game_slug }}"
+              ],
+              "query": "SELECT\n                    (trim($3::text) ~ '^[A-Za-z0-9_-]{1,64}$') AS valid_room_id,\n                    (trim($4::text) ~ '^[A-Za-z0-9_-]{1,64}$') AS valid_slug,\n                    (\n    $1::text = 'admin'\n    OR $2::text = 'system'\n    OR EXISTS (\n        SELECT 1 FROM catalog_nodes r\n        WHERE r.kind = 'room' AND r.node_id = trim($3::text)::text\n          AND (\n              r.owner_principal_id = $2::text\n              OR COALESCE(r.data->'metadata'->'room_roles'->>$2::text, '') IN ('owner', 'moderator')\n          )\n    )\n) AS authorized;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "validate_gs_access"
+            ],
+            "expression": "{{ (steps.validate_gs_access.output | length) > 0 and steps.validate_gs_access.output[0].valid_room_id == true and steps.validate_gs_access.output[0].valid_slug == true }}",
+            "id": "guard_gs_identifiers",
+            "on_false": "fail_slug_missing",
+            "on_true": "guard_gs_rbac",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_gs_identifiers"
+            ],
+            "expression": "{{ steps.validate_gs_access.output[0].authorized == true }}",
+            "id": "guard_gs_rbac",
+            "on_false": "fail_gs_rbac",
+            "on_true": "list_containers",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_gs_rbac"
+            ],
+            "error_code": 1003,
+            "error_message": "Gameserver operations require room owner, moderator, or admin permission.",
+            "id": "fail_gs_rbac",
+            "type": "fail"
+          }
+        ],
+        "tag": "status",
+        "tags": [
+          "component",
+          "system"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_gameserver_7dtd_get_telemetry"
+      },
+      "description": "Returns live session status, log health, and player list for a room game server instance.",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {
+        "properties": {
+          "game_slug": {
+            "type": "string"
+          },
+          "room_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "room_id",
+          "game_slug"
+        ],
+        "type": "object"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_gameserver_7dtd_get_telemetry",
+      "output_schema": {
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "telemetry": {
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "owner_principal_id": "principal_system",
+      "parent_class_path": "gameserver.instance",
+      "tier": "primitive",
+      "title": "Get Game Server Instance Status"
+    },
+    {
+      "allowed_surfaces": [
+        "edge",
+        "http",
+        "uds"
+      ],
+      "class_path": "gameserver.instance.stop",
+      "data": {
+        "ai_invokable": true,
+        "aliases": [
+          "game-stop"
+        ],
+        "category": "instance",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "depends_on": [],
+            "id": "parse_stop_args",
+            "mapping": {
+              "game_slug": "{% set parts = (run.context.command_args if (run.context.command_args is defined and run.context.command_args is not none) else '').strip().split() %}{% set arg_slug = (parts[0].split('|')[0] if (parts | length) > 0 else '') %}{{ (run.context.game_slug | string | trim) if (run.context.game_slug is defined and run.context.game_slug is not none and (run.context.game_slug | string | trim) != '') else arg_slug }}"
+            },
+            "output_key": "parsed",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "parse_stop_args"
+            ],
+            "expression": "{{ (steps.parse_stop_args.parsed.game_slug | length) > 0 and (run.context.room_id is defined and run.context.room_id is not none and (run.context.room_id | string | trim | length) > 0) }}",
+            "id": "guard_slug_present",
+            "on_false": "fail_slug_missing",
+            "on_true": "validate_gs_access",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_slug_present"
+            ],
+            "error_code": 1004,
+            "error_message": "Missing required game_slug (or room_id). Usage: /game-stop <game_slug>",
+            "id": "fail_slug_missing",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "guard_gs_rbac"
+            ],
+            "id": "read_instance_meta",
+            "on_error": "continue",
+            "op": "read",
+            "output_key": "inst_meta_raw",
+            "path": "/data/rooms/{{ run.context.room_id }}/games/{{ steps.parse_stop_args.parsed.game_slug }}/instance.json",
+            "type": "file_op"
+          },
+          {
+            "depends_on": [
+              "read_instance_meta"
+            ],
+            "id": "parse_instance_meta",
+            "mapping": {
+              "broadcast_events": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ true if im.get('broadcast_events') else false }}",
+              "container_name": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ im.get('container_name') or ('game_' ~ run.context.room_id ~ '_' ~ steps.parse_stop_args.parsed.game_slug) }}",
+              "engine": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ im.get('engine') if im.get('engine') else (run.context.engine if (run.context.engine is defined and run.context.engine) else '') }}",
+              "join_address": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ im.get('join_address') if im.get('join_address') else '' }}",
+              "server_ip": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ im.get('server_ip') if im.get('server_ip') else '' }}",
+              "server_name": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ im.get('server_name') if im.get('server_name') else steps.parse_stop_args.parsed.game_slug }}",
+              "server_port": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ (im.get('server_port') | string) if im.get('server_port') else '' }}",
+              "stopped_at": "{{ current_epoch() | int }}",
+              "stopped_instance_json": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{% set gslug = steps.parse_stop_args.parsed.game_slug %}{% set eng = im.get('engine') if im.get('engine') else (run.context.engine if (run.context.engine is defined and run.context.engine) else '') %}{% set ttl = im.get('title') if im.get('title') else ('Game Server (' ~ gslug ~ ')') %}{% set sname = im.get('server_name') if im.get('server_name') else gslug %}{% set sport = (im.get('server_port') | string) if im.get('server_port') else '' %}{% set sip = im.get('server_ip') if im.get('server_ip') else '' %}{% set jaddr = im.get('join_address') if im.get('join_address') else '' %}{% set cname = im.get('container_name') if im.get('container_name') else ('game_' ~ run.context.room_id ~ '_' ~ gslug) %}{% set merged = {} %}{% set _ = merged.update(im) %}{% set _ = merged.update({'room_id': run.context.room_id, 'slug': gslug, 'game_slug': gslug, 'type': 'gameserver', 'field': 'gameserver:' ~ gslug, 'engine': eng, 'title': ttl, 'server_name': sname, 'server_port': sport, 'server_ip': sip, 'join_address': jaddr, 'container_name': cname, 'container_id': '', 'broadcast_events': (true if im.get('broadcast_events') else false), 'status': 'stopped', 'players': [], 'active_players': [], 'player_count': 0, 'last_active_at': (current_epoch() | int), 'remove': false}) %}{{ merged | tojson(indent=2) }}",
+              "target_id": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ im.get('container_id') or im.get('container_name') or ('game_' ~ run.context.room_id ~ '_' ~ steps.parse_stop_args.parsed.game_slug) }}",
+              "title": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ im.get('title') if im.get('title') else ('Game Server (' ~ steps.parse_stop_args.parsed.game_slug ~ ')') }}"
+            },
+            "output_key": "meta",
+            "type": "transform"
+          },
+          {
+            "action": "hypervisor.stop_monitor",
+            "depends_on": [
+              "parse_instance_meta"
+            ],
+            "id": "stop_log_monitor",
+            "on_error": "continue",
+            "output_key": "stop_mon_res",
+            "params": {
+              "monitor_id": "gameserver:{{ run.context.room_id }}:{{ steps.parse_stop_args.parsed.game_slug }}"
+            },
+            "substrate": "hypervisor",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "parse_instance_meta"
+            ],
+            "id": "read_existing_session",
+            "key": "gameserver:session:{{ run.context.room_id }}:{{ steps.parse_stop_args.parsed.game_slug }}",
+            "on_error": "continue",
+            "op": "get",
+            "output_key": "existing_session",
+            "type": "ephemeral_state"
+          },
+          {
+            "depends_on": [
+              "read_existing_session"
+            ],
+            "id": "build_stopped_session",
+            "mapping": {
+              "session_json": "{% set raw = steps.read_existing_session.output if (steps.read_existing_session is defined and steps.read_existing_session.error is not defined and steps.read_existing_session.output is defined) else '' %}{% set cur = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{% set gslug = steps.parse_stop_args.parsed.game_slug %}{% set merged = {} %}{% set _ = merged.update(cur) %}{% set _ = merged.update({'room_id': run.context.room_id, 'slug': gslug, 'game_slug': gslug, 'status': 'stopped', 'players': [], 'active_players': [], 'player_count': 0, 'container_id': '', 'disconnected_at': (current_epoch() | int), 'updated_at': (current_epoch() | int)}) %}{{ merged | tojson }}"
+            },
+            "output_key": "stopped_session_wrap",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "build_stopped_session"
+            ],
+            "id": "clear_gameserver_session",
+            "key": "gameserver:session:{{ run.context.room_id }}:{{ steps.parse_stop_args.parsed.game_slug }}",
+            "on_error": "continue",
+            "op": "set",
+            "output_key": "session_cleared",
+            "type": "ephemeral_state",
+            "value": "{{ steps.build_stopped_session.stopped_session_wrap.session_json }}"
+          },
+          {
+            "depends_on": [
+              "parse_instance_meta"
+            ],
+            "id": "read_active_slug",
+            "key": "gameserver:active_slug:{{ run.context.room_id }}",
+            "on_error": "continue",
+            "op": "get",
+            "output_key": "active_slug_cur",
+            "type": "ephemeral_state"
+          },
+          {
+            "depends_on": [
+              "read_active_slug"
+            ],
+            "expression": "{% set act = (steps.read_active_slug.output | string | trim) if (steps.read_active_slug is defined and steps.read_active_slug.error is not defined and steps.read_active_slug.output is defined and steps.read_active_slug.output is not none) else '' %}{{ (act == '') or (act == steps.parse_stop_args.parsed.game_slug) }}",
+            "id": "guard_clear_active_slug",
+            "on_false": "skip_clear_active_slug",
+            "on_true": "clear_active_slug",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_clear_active_slug"
+            ],
+            "id": "clear_active_slug",
+            "key": "gameserver:active_slug:{{ run.context.room_id }}",
+            "on_error": "continue",
+            "op": "del",
+            "output_key": "active_slug_deleted",
+            "type": "ephemeral_state"
+          },
+          {
+            "depends_on": [
+              "guard_clear_active_slug"
+            ],
+            "id": "skip_clear_active_slug",
+            "mapping": {
+              "skipped": true
+            },
+            "output_key": "active_slug_kept",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "parse_instance_meta"
+            ],
+            "id": "clear_gameserver_players",
+            "key": "gameserver:players:{{ run.context.room_id }}:{{ steps.parse_stop_args.parsed.game_slug }}",
+            "on_error": "continue",
+            "op": "del",
+            "output_key": "players_cleared",
+            "type": "ephemeral_state"
+          },
+          {
+            "action": "hypervisor.destroy_container",
+            "depends_on": [
+              "stop_log_monitor",
+              "clear_gameserver_session",
+              "clear_gameserver_players"
+            ],
+            "id": "stop_container",
+            "on_error": "continue",
+            "output_key": "stop_res",
+            "params": {
+              "name": "{{ steps.parse_instance_meta.meta.target_id }}"
+            },
+            "substrate": "hypervisor",
+            "type": "service_dispatch"
+          },
+          {
+            "content": "{{ steps.parse_instance_meta.meta.stopped_instance_json }}",
+            "depends_on": [
+              "stop_container"
+            ],
+            "id": "mark_instance_stopped",
+            "op": "write",
+            "output_key": "marked_stopped",
+            "path": "/data/rooms/{{ run.context.room_id }}/games/{{ steps.parse_stop_args.parsed.game_slug }}/instance.json",
+            "type": "file_op"
+          },
+          {
+            "class_path": "room.manifest.update",
+            "depends_on": [
+              "mark_instance_stopped"
+            ],
+            "id": "update_manifest_stopped",
+            "output_key": "manifest_updated",
+            "params": {
+              "artifact": {
+                "active_players": [],
+                "broadcast_events": "{{ steps.parse_instance_meta.meta.broadcast_events }}",
+                "class_path": "gameserver.game",
+                "container_id": "",
+                "container_name": "{{ steps.parse_instance_meta.meta.container_name }}",
+                "engine": "{{ steps.parse_instance_meta.meta.engine }}",
+                "field": "gameserver:{{ steps.parse_stop_args.parsed.game_slug }}",
+                "game_slug": "{{ steps.parse_stop_args.parsed.game_slug }}",
+                "join_address": "{{ steps.parse_instance_meta.meta.join_address }}",
+                "last_active_at": "{{ steps.parse_instance_meta.meta.stopped_at }}",
+                "player_count": 0,
+                "players": [],
+                "remove": false,
+                "room_id": "{{ run.context.room_id }}",
+                "server_ip": "{{ steps.parse_instance_meta.meta.server_ip }}",
+                "server_name": "{{ steps.parse_instance_meta.meta.server_name }}",
+                "server_port": "{{ steps.parse_instance_meta.meta.server_port }}",
+                "slug": "{{ steps.parse_stop_args.parsed.game_slug }}",
+                "status": "stopped",
+                "title": "{{ steps.parse_instance_meta.meta.title }}",
+                "type": "gameserver"
+              },
+              "room_id": "{{ run.context.room_id }}"
+            },
+            "tag_or_id": "room.manifest.update",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "update_manifest_stopped"
+            ],
+            "id": "format_stop_output",
+            "mapping": {
+              "container_name": "{{ steps.parse_instance_meta.meta.container_name }}",
+              "game_slug": "{{ steps.parse_stop_args.parsed.game_slug }}",
+              "server_name": "{{ steps.parse_instance_meta.meta.server_name }}",
+              "status": "stopped"
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "action": "database.query",
+            "depends_on": [
+              "guard_slug_present"
+            ],
+            "id": "validate_gs_access",
+            "output_key": "gs_access_check",
+            "params": {
+              "params": [
+                "{{ run.principal.role_id }}",
+                "{{ run.principal.principal_id }}",
+                "{{ (run.context.room_id | string | trim) if (run.context.room_id is defined and run.context.room_id is not none) else '' }}",
+                "{{ steps.parse_stop_args.parsed.game_slug }}"
+              ],
+              "query": "SELECT\n                    (trim($3::text) ~ '^[A-Za-z0-9_-]{1,64}$') AS valid_room_id,\n                    (trim($4::text) ~ '^[A-Za-z0-9_-]{1,64}$') AS valid_slug,\n                    (\n    $1::text = 'admin'\n    OR $2::text = 'system'\n    OR EXISTS (\n        SELECT 1 FROM catalog_nodes r\n        WHERE r.kind = 'room' AND r.node_id = trim($3::text)::text\n          AND (\n              r.owner_principal_id = $2::text\n              OR COALESCE(r.data->'metadata'->'room_roles'->>$2::text, '') IN ('owner', 'moderator')\n          )\n    )\n) AS authorized;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "validate_gs_access"
+            ],
+            "expression": "{{ (steps.validate_gs_access.output | length) > 0 and steps.validate_gs_access.output[0].valid_room_id == true and steps.validate_gs_access.output[0].valid_slug == true }}",
+            "id": "guard_gs_identifiers",
+            "on_false": "fail_slug_missing",
+            "on_true": "guard_gs_rbac",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_gs_identifiers"
+            ],
+            "expression": "{{ steps.validate_gs_access.output[0].authorized == true }}",
+            "id": "guard_gs_rbac",
+            "on_false": "fail_gs_rbac",
+            "on_true": "read_instance_meta",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_gs_rbac"
+            ],
+            "error_code": 1003,
+            "error_message": "Gameserver operations require room owner, moderator, or admin permission.",
+            "id": "fail_gs_rbac",
+            "type": "fail"
+          }
+        ],
+        "tag": "stop",
+        "tags": [
+          "component",
+          "command"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_gameserver_stop"
+      },
+      "description": "Terminates an active dedicated game server container",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {
+        "game_slug": "string",
+        "room_id": "string"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_gameserver_stop",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "gameserver.instance",
+      "tier": "primitive",
+      "title": "Stop Game Server Container"
+    },
+    {
+      "allowed_surfaces": [
+        "edge",
+        "http",
+        "uds"
+      ],
+      "class_path": "gameserver.instance.telemetry",
+      "data": {
+        "ai_invokable": false,
+        "aliases": [
+          "game-telemetry"
+        ],
+        "category": "instance",
+        "cron_expression": "",
+        "default_role": "member",
+        "event_channel": "",
+        "is_template": false,
+        "personality_override_json": {},
+        "render_mode": "standard",
+        "steps": [
+          {
+            "depends_on": [],
+            "id": "parse_args",
+            "mapping": {
+              "enabled": "{% set parts = (run.context.command_args if (run.context.command_args is defined and run.context.command_args is not none) else '').strip().split() %}{% set has_en = (run.context.enabled is defined and run.context.enabled is not none and (run.context.enabled | string) != '') %}{% set has_be = (run.context.broadcast_events is defined and run.context.broadcast_events is not none and (run.context.broadcast_events | string) != '') %}{% set cmd_low = (parts | join(' ') | lower) %}{{ ((run.context.enabled is sameas true) or ((run.context.enabled | string | lower) in ('true', '1', 'yes', 'on'))) if has_en else (((run.context.broadcast_events is sameas true) or ((run.context.broadcast_events | string | lower) in ('true', '1', 'yes', 'on'))) if has_be else (false if ('off' in cmd_low or 'false' in cmd_low) else true)) }}",
+              "game_slug": "{% set parts = (run.context.command_args if (run.context.command_args is defined and run.context.command_args is not none) else '').strip().split() %}{% set toggles = ('on', 'off', 'true', 'false', '1', '0') %}{% set slug_toks = [] %}{% for p in parts %}{% if (p | lower) not in toggles %}{% set _ = slug_toks.append(p.split('|')[0]) %}{% endif %}{% endfor %}{{ (run.context.game_slug | string | trim) if (run.context.game_slug is defined and run.context.game_slug is not none and (run.context.game_slug | string | trim) != '') else (slug_toks[0] if (slug_toks | length) > 0 else '') }}"
+            },
+            "output_key": "parsed",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "parse_args"
+            ],
+            "expression": "{{ (steps.parse_args.parsed.game_slug | length) > 0 and (run.context.room_id is defined and run.context.room_id is not none and (run.context.room_id | string | trim | length) > 0) }}",
+            "id": "guard_slug_present",
+            "on_false": "fail_slug_missing",
+            "on_true": "validate_gs_access",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_slug_present"
+            ],
+            "error_code": 1004,
+            "error_message": "Missing required game_slug (or room_id). Usage: /game-telemetry <game_slug> [on|off]",
+            "id": "fail_slug_missing",
+            "type": "fail"
+          },
+          {
+            "depends_on": [
+              "guard_gs_rbac"
+            ],
+            "id": "read_instance_meta",
+            "on_error": "continue",
+            "op": "read",
+            "output_key": "inst_meta_raw",
+            "path": "/data/rooms/{{ run.context.room_id }}/games/{{ steps.parse_args.parsed.game_slug }}/instance.json",
+            "type": "file_op"
+          },
+          {
+            "depends_on": [
+              "read_instance_meta"
+            ],
+            "id": "prepare_telemetry_update",
+            "mapping": {
+              "broadcast_events": "{{ true if ((steps.parse_args.parsed.enabled is sameas true) or ((steps.parse_args.parsed.enabled | string | trim | lower) in ('true', '1', 'yes', 'on'))) else false }}",
+              "container_id": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ im.get('container_id') if im.get('container_id') else '' }}",
+              "container_name": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ im.get('container_name') if im.get('container_name') else ('game_' ~ run.context.room_id ~ '_' ~ steps.parse_args.parsed.game_slug) }}",
+              "engine": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ im.get('engine') if im.get('engine') else (run.context.engine if (run.context.engine is defined and run.context.engine) else '') }}",
+              "join_address": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ im.get('join_address') if im.get('join_address') else '' }}",
+              "server_ip": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ im.get('server_ip') if im.get('server_ip') else '' }}",
+              "server_name": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ im.get('server_name') if im.get('server_name') else steps.parse_args.parsed.game_slug }}",
+              "server_port": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ (im.get('server_port') | string) if im.get('server_port') else '' }}",
+              "status": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ im.get('status') if im.get('status') else 'connected' }}",
+              "title": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{{ im.get('title') if im.get('title') else ('Game Server (' ~ steps.parse_args.parsed.game_slug ~ ')') }}",
+              "updated_at": "{{ current_epoch() | int }}",
+              "updated_instance_json": "{% set raw = steps.read_instance_meta.inst_meta_raw if (steps.read_instance_meta is defined and steps.read_instance_meta.inst_meta_raw is defined) else '' %}{% set im = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{% set gslug = steps.parse_args.parsed.game_slug %}{% set be = true if ((steps.parse_args.parsed.enabled is sameas true) or ((steps.parse_args.parsed.enabled | string | trim | lower) in ('true', '1', 'yes', 'on'))) else false %}{% set eng = im.get('engine') if im.get('engine') else (run.context.engine if (run.context.engine is defined and run.context.engine) else '') %}{% set ttl = im.get('title') if im.get('title') else ('Game Server (' ~ gslug ~ ')') %}{% set sname = im.get('server_name') if im.get('server_name') else gslug %}{% set merged = {} %}{% set _ = merged.update(im) %}{% set _ = merged.update({'room_id': run.context.room_id, 'slug': gslug, 'game_slug': gslug, 'engine': eng, 'title': ttl, 'server_name': sname, 'broadcast_events': be, 'last_active_at': (current_epoch() | int)}) %}{{ merged | tojson(indent=2) }}"
+            },
+            "output_key": "meta",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "prepare_telemetry_update"
+            ],
+            "id": "read_telemetry_session",
+            "key": "gameserver:session:{{ run.context.room_id }}:{{ steps.parse_args.parsed.game_slug }}",
+            "on_error": "continue",
+            "op": "get",
+            "output_key": "tele_session_raw",
+            "type": "ephemeral_state"
+          },
+          {
+            "depends_on": [
+              "read_telemetry_session"
+            ],
+            "id": "merge_telemetry_session",
+            "mapping": {
+              "broadcast_events": "{{ true if ((steps.parse_args.parsed.enabled is sameas true) or ((steps.parse_args.parsed.enabled | string | trim | lower) in ('true', '1', 'yes', 'on'))) else false }}",
+              "session_json": "{% set raw = steps.read_telemetry_session.output if (steps.read_telemetry_session is defined and steps.read_telemetry_session.error is not defined and steps.read_telemetry_session.output is defined) else '' %}{% set cur = (raw | from_json) if (raw is string and raw.strip().startswith('{')) else (raw if raw is mapping else {}) %}{% set gslug = steps.parse_args.parsed.game_slug %}{% set en_b = true if ((steps.parse_args.parsed.enabled is sameas true) or ((steps.parse_args.parsed.enabled | string | trim | lower) in ('true', '1', 'yes', 'on'))) else false %}{% set merged = {} %}{% set _ = merged.update(cur) %}{% set _ = merged.update({'room_id': run.context.room_id, 'slug': gslug, 'game_slug': gslug, 'sync_chat': true, 'sync_joins': en_b, 'sync_deaths': en_b, 'broadcast_events': en_b, 'updated_at': (current_epoch() | int)}) %}{{ merged | tojson }}"
+            },
+            "output_key": "merged_tele",
+            "type": "transform"
+          },
+          {
+            "depends_on": [
+              "merge_telemetry_session"
+            ],
+            "id": "write_telemetry_session",
+            "key": "gameserver:session:{{ run.context.room_id }}:{{ steps.parse_args.parsed.game_slug }}",
+            "on_error": "continue",
+            "op": "set",
+            "output_key": "cfg_res",
+            "type": "ephemeral_state",
+            "value": "{{ steps.merge_telemetry_session.merged_tele.session_json }}"
+          },
+          {
+            "content": "{{ steps.prepare_telemetry_update.meta.updated_instance_json }}",
+            "depends_on": [
+              "write_telemetry_session"
+            ],
+            "id": "write_instance_meta",
+            "op": "write",
+            "output_key": "meta_written",
+            "path": "/data/rooms/{{ run.context.room_id }}/games/{{ steps.parse_args.parsed.game_slug }}/instance.json",
+            "type": "file_op"
+          },
+          {
+            "class_path": "room.manifest.update",
+            "depends_on": [
+              "write_instance_meta"
+            ],
+            "id": "update_room_manifest",
+            "output_key": "manifest_res",
+            "params": {
+              "artifact": {
+                "broadcast_events": "{{ steps.prepare_telemetry_update.meta.broadcast_events }}",
+                "class_path": "gameserver.game",
+                "container_id": "{{ steps.prepare_telemetry_update.meta.container_id }}",
+                "container_name": "{{ steps.prepare_telemetry_update.meta.container_name }}",
+                "engine": "{{ steps.prepare_telemetry_update.meta.engine }}",
+                "field": "gameserver:{{ steps.parse_args.parsed.game_slug }}",
+                "game_slug": "{{ steps.parse_args.parsed.game_slug }}",
+                "join_address": "{{ steps.prepare_telemetry_update.meta.join_address }}",
+                "last_active_at": "{{ steps.prepare_telemetry_update.meta.updated_at }}",
+                "remove": false,
+                "room_id": "{{ run.context.room_id }}",
+                "server_ip": "{{ steps.prepare_telemetry_update.meta.server_ip }}",
+                "server_name": "{{ steps.prepare_telemetry_update.meta.server_name }}",
+                "server_port": "{{ steps.prepare_telemetry_update.meta.server_port }}",
+                "slug": "{{ steps.parse_args.parsed.game_slug }}",
+                "status": "{{ steps.prepare_telemetry_update.meta.status }}",
+                "title": "{{ steps.prepare_telemetry_update.meta.title }}",
+                "type": "gameserver"
+              },
+              "room_id": "{{ run.context.room_id }}"
+            },
+            "tag_or_id": "room.manifest.update",
+            "type": "workflow_call"
+          },
+          {
+            "depends_on": [
+              "update_room_manifest"
+            ],
+            "id": "format_telemetry_result",
+            "mapping": {
+              "broadcast_events": "{{ steps.merge_telemetry_session.merged_tele.broadcast_events }}",
+              "game_slug": "{{ steps.parse_args.parsed.game_slug }}",
+              "room_id": "{{ run.context.room_id }}",
+              "status": "ok",
+              "telemetry": "{{ steps.merge_telemetry_session.merged_tele }}"
+            },
+            "output_key": "result",
+            "type": "transform"
+          },
+          {
+            "action": "database.query",
+            "depends_on": [
+              "guard_slug_present"
+            ],
+            "id": "validate_gs_access",
+            "output_key": "gs_access_check",
+            "params": {
+              "params": [
+                "{{ run.principal.role_id }}",
+                "{{ run.principal.principal_id }}",
+                "{{ (run.context.room_id | string | trim) if (run.context.room_id is defined and run.context.room_id is not none) else '' }}",
+                "{{ steps.parse_args.parsed.game_slug }}"
+              ],
+              "query": "SELECT\n                    (trim($3::text) ~ '^[A-Za-z0-9_-]{1,64}$') AS valid_room_id,\n                    (trim($4::text) ~ '^[A-Za-z0-9_-]{1,64}$') AS valid_slug,\n                    (\n    $1::text = 'admin'\n    OR $2::text = 'system'\n    OR EXISTS (\n        SELECT 1 FROM catalog_nodes r\n        WHERE r.kind = 'room' AND r.node_id = trim($3::text)::text\n          AND (\n              r.owner_principal_id = $2::text\n              OR COALESCE(r.data->'metadata'->'room_roles'->>$2::text, '') IN ('owner', 'moderator')\n          )\n    )\n) AS authorized;"
+            },
+            "substrate": "database",
+            "type": "service_dispatch"
+          },
+          {
+            "depends_on": [
+              "validate_gs_access"
+            ],
+            "expression": "{{ (steps.validate_gs_access.output | length) > 0 and steps.validate_gs_access.output[0].valid_room_id == true and steps.validate_gs_access.output[0].valid_slug == true }}",
+            "id": "guard_gs_identifiers",
+            "on_false": "fail_slug_missing",
+            "on_true": "guard_gs_rbac",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_gs_identifiers"
+            ],
+            "expression": "{{ steps.validate_gs_access.output[0].authorized == true }}",
+            "id": "guard_gs_rbac",
+            "on_false": "fail_gs_rbac",
+            "on_true": "read_instance_meta",
+            "type": "condition"
+          },
+          {
+            "depends_on": [
+              "guard_gs_rbac"
+            ],
+            "error_code": 1003,
+            "error_message": "Gameserver operations require room owner, moderator, or admin permission.",
+            "id": "fail_gs_rbac",
+            "type": "fail"
+          }
+        ],
+        "tag": "telemetry",
+        "tags": [
+          "component",
+          "command"
+        ],
+        "tier": "primitive",
+        "workflow_id": "wf_gameserver_telemetry_config"
+      },
+      "description": "Enables or disables player join, disconnect, and death notifications in room chat and syncs instance/manifest state.",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {
+        "enabled": "boolean",
+        "game_slug": "string",
+        "room_id": "string"
+      },
+      "is_locked": true,
+      "kind": "workflow",
+      "node_id": "wf_gameserver_telemetry_config",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "gameserver.instance",
+      "tier": "primitive",
+      "title": "Configure Game Server Telemetry Sync"
+    }
+  ],
+  "profiles": [],
+  "scope_mode": "domains",
+  "seed_skills": [],
+  "settings": [
+    {
+      "class_path": "gameserver.engines_host_dir",
+      "data": {
+        "value": "${FLOCK_HOST_ROOT}/data/gameserver",
+        "value_type": "string"
+      },
+      "description": "Host-side directory containing pre-installed game server binaries for engines with requires_host_binaries=true.",
+      "domain": "gameserver",
+      "enabled": true,
+      "input_schema": {},
+      "is_locked": false,
+      "kind": "setting",
+      "node_id": "set_gameserver_engines_host_dir",
+      "output_schema": {},
+      "owner_principal_id": "principal_operator",
+      "parent_class_path": "gameserver",
+      "tier": "system",
+      "title": "Gameserver Engines Host Directory"
+    }
+  ],
+  "workpools": []
+}

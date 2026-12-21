@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlockV News Digest</title>
+  <link rel="stylesheet" href="/styles.css?v=4" />
+</head>
+<body>
+  <div class="reader-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">📰</span>
+        <div>
+          <h1>FlockV News Digest</h1>
+          <p class="subtitle">Multi-source factual reporting — clickbait &amp; emotional framing stripped</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="status-pill" class="status-pill">Loading…</span>
+        <button id="theme-toggle" class="btn btn-quiet theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle light/dark theme">🌙 Dark</button>
+        <button id="refresh-btn" class="btn btn-quiet" type="button" title="Reload latest story briefs">↻ Refresh</button>
+      </div>
+    </header>
+
+    <section class="summary-strip" aria-label="Digest overview">
+      <div class="summary-item">
+        <span class="summary-label">Story Briefs</span>
+        <strong class="summary-value" id="stat-stories">—</strong>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Ingested Articles</span>
+        <strong class="summary-value" id="stat-articles">—</strong>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">View</span>
+        <strong class="summary-value" id="stat-mode">Chronological Feed</strong>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Updated</span>
+        <strong class="summary-value" id="stat-updated">—</strong>
+      </div>
+    </section>
+
+    <section class="controls-panel" aria-label="Search and topic filters">
+      <form id="search-form" class="search-row">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Semantic search across neutral summaries, facts, and source headlines…"
+          autocomplete="off"
+        />
+        <select id="search-scope" aria-label="Search scope">
+          <option value="stories" selected>Synthesized Stories</option>
+          <option value="articles">Ingested Articles</option>
+          <option value="all">All News</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Search</button>
+        <button id="clear-search-btn" class="btn btn-quiet hidden" type="button">Clear</button>
+      </form>
+
+      <div class="filter-bar">
+        <div id="category-chips" class="chip-row" aria-label="Topic categories"></div>
+        <div class="select-pair">
+          <label class="inline-label" for="min-importance-select">Importance</label>
+          <select id="min-importance-select">
+            <option value="" selected>All Levels</option>
+            <option value="50">50+ Notable</option>
+            <option value="65">65+ Digest Level</option>
+            <option value="80">80+ Major</option>
+          </select>
+          <label class="inline-label" for="sort-select">Order</label>
+          <select id="sort-select">
+            <option value="observed_at" selected>Latest</option>
+            <option value="importance_score">Highest Importance</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+    <main id="feed-container" class="story-list" aria-live="polite"></main>
+
+    <nav id="pagination-bar" class="pagination-bar hidden" aria-label="Story pagination">
+      <button id="page-prev-btn" class="btn btn-quiet" type="button" disabled>← Previous</button>
+      <span id="page-info" class="pagination-info"></span>
+      <button id="page-next-btn" class="btn btn-quiet" type="button" disabled>Next →</button>
+    </nav>
+
+    <div id="empty-state" class="empty-state hidden">
+      <p id="empty-message">No matching briefs found.</p>
+    </div>
+  </div>
+
+  <div id="drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="detail-drawer" class="detail-drawer hidden" aria-label="Story Brief Detail" tabindex="-1">
+    <div class="drawer-header">
+      <div class="drawer-badges">
+        <span id="drawer-cat-badge" class="pill pill-cat"></span>
+        <span id="drawer-source-badge" class="pill"></span>
+        <span id="drawer-imp-badge" class="pill"></span>
+        <span id="drawer-hype-badge" class="pill pill-calm"></span>
+        <span id="drawer-date" class="drawer-date"></span>
+      </div>
+      <button id="drawer-close-btn" class="btn btn-quiet" type="button" aria-label="Close detail drawer">✕ Close</button>
+    </div>
+
+    <h2 id="drawer-title" class="drawer-title"></h2>
+    <p id="drawer-factual-summary" class="drawer-lead"></p>
+
+    <section class="drawer-section">
+      <h3>Key Facts</h3>
+      <ul id="drawer-key-facts" class="calm-list"></ul>
+    </section>
+
+    <section class="drawer-section">
+      <h3>What Is Confirmed</h3>
+      <ul id="drawer-confirmed" class="calm-list"></ul>
+    </section>
+
+    <section id="drawer-uncertain-section" class="drawer-section hidden">
+      <h3>What Is Uncertain / Developing</h3>
+      <ul id="drawer-uncertain" class="calm-list"></ul>
+    </section>
+
+    <section id="drawer-framing-section" class="drawer-section calm-callout hidden">
+      <h3>Framing &amp; Sensationalism Removed</h3>
+      <p id="drawer-framing-note"></p>
+    </section>
+
+    <section class="drawer-section">
+      <details id="drawer-sources-details" class="raw-sources-details">
+        <summary id="drawer-sources-summary">Raw Headlines &amp; Original Source Links</summary>
+        <div id="drawer-sources-list" class="raw-sources-list"></div>
+      </details>
+    </section>
+
+    <section id="drawer-policy-section" class="drawer-section hidden">
+      <h3>Related Federal Policy</h3>
+      <div id="drawer-policy-list" class="linked-list"></div>
+    </section>
+
+    <section id="drawer-similar-section" class="drawer-section hidden">
+      <h3>Related Briefs</h3>
+      <div id="drawer-similar-list" class="linked-list"></div>
+    </section>
+  </aside>
+
+  <script src="/app.js?v=4"></script>
+</body>
+</html>
