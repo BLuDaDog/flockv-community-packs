@@ -9,7 +9,7 @@
       "tier": "community",
       "sealed": false,
       "publisher_id": "flockv-community",
-      "description": "Declarative game server engine contracts, lifecycle workflows, and 7 Days to Die (Undead Legacy) diagnostic skill.",
+      "description": "Generic self-hosted game server orchestrator with pluggable engine contracts (e.g. RimWorld, 7 Days to Die), lifecycle workflows, and diagnostic skills.",
       "bundle_url": "https://raw.githubusercontent.com/BLuDaDog/flockv-community-packs/main/gameserver/gameserver.flock.json",
       "sha256": "9a9c4c097e8f5e40ea38021567c7ecd1ca9fc9ce70e8e0d3968ed3cd573dfb01",
       "requires_core_min": "0.13.0",
